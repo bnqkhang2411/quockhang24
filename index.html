@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
+  <title>Bùi Nguyễn Quốc Khang | Web Developer Portfolio</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="quockhang">
+  <meta property="og:url" content="https://quockhang-portfolio.vercel.app/">
+  <meta property="og:title" content="Bùi Nguyễn Quốc Khang | Web Developer Portfolio">
+  <meta property="og:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bùi Nguyễn Quốc Khang | Web Developer Portfolio">
+  <meta name="twitter:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
+
+  <!-- Lớp nền tối khí quyển (Ambient Background) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-teal"></div>
+    <div class="ambient-blob blob-amber"></div>
+    <div class="ambient-blob blob-deep"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Thanh điều hướng cố định -->
+  <header class="site-header" id="top">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Trang chủ Quốc Khang">
+        QK<span class="nav-logo-dot">.</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Điều hướng chính">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#hero" class="nav-pill active" data-section="hero" data-i18n="nav.home">TRANG CHỦ</a>
+        <a href="#about" class="nav-pill" data-section="about" data-i18n="nav.about">GIỚI THIỆU</a>
+        <a href="#projects" class="nav-pill" data-section="projects" data-i18n="nav.projects">DỰ ÁN</a>
+        <a href="#interests" class="nav-pill" data-section="interests" data-i18n="nav.services">CHUYÊN MÔN</a>
+        <a href="#contact" class="nav-pill" data-section="contact" data-i18n="nav.contact">LIÊN HỆ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="nav-resume-btn" id="open-resume-btn">
+          <span data-i18n="nav.cv">XEM CV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Mở menu điều hướng"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu trượt trên thiết bị di động -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Điều hướng di động">
+        <a href="#hero" data-i18n="nav.home">TRANG CHỦ</a>
+        <a href="#about" data-i18n="nav.about">GIỚI THIỆU</a>
+        <a href="#projects" data-i18n="nav.projects">DỰ ÁN</a>
+        <a href="#interests" data-i18n="nav.services">CHUYÊN MÔN</a>
+        <a href="#contact" data-i18n="nav.contact">LIÊN HỆ</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="lang-switch lang-switch-mobile" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nav-resume-btn mobile-resume-btn" id="open-resume-mobile-btn">
+          <span data-i18n="nav.cv">XEM CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 01. HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-heading parallax-text" data-speed="0.08" aria-hidden="true">PORTFOLIO</div>
+
+      <div class="hero-container">
+        <div class="hero-left-content">
+          <div class="hero-badges">
+            <span class="hero-eyebrow-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <span data-i18n="hero.badge1">2+ năm thực hành Web</span>
+            </span>
+            <span class="hero-eyebrow-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span data-i18n="hero.badge2">10+ dự án cá nhân</span>
+            </span>
+          </div>
+
+          <h1 class="hero-greeting">
+            <span class="greeting-strong" data-i18n="hero.greeting1">Xin chào,</span>
+            <span class="greeting-muted" data-i18n="hero.greeting2">tôi là</span>
+          </h1>
+          <h2 class="hero-name">Bùi Nguyễn Quốc Khang</h2>
+
+          <p class="hero-description-text" data-i18n="hero.bio">
+            Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện gọn gàng, tốc độ cao, trải nghiệm mượt mà trên mọi thiết bị và mã nguồn dễ bảo trì.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="hero-resume-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span data-i18n="hero.ctaContact">Liên hệ</span>
+            </a>
+            <a href="#projects" class="hero-resume-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span data-i18n="hero.ctaProjects">Xem dự án</span>
+            </a>
+          </div>
+
+          <div class="hero-tech-chips" aria-label="Công nghệ cốt lõi">
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              HTML5 &amp; CSS3
+            </span>
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 17v-5"></path><path d="M15 17a2 2 0 1 0 0-4 2 2 0 0 1 0-4"></path></svg>
+              JavaScript &amp; TypeScript
+            </span>
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><ellipse cx="12" cy="12" rx="10" ry="4"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse></svg>
+              React &amp; Next.js
+            </span>
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              Node.js &amp; Python
+            </span>
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              PostgreSQL &amp; MongoDB
+            </span>
+            <span class="tech-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>
+              UI/UX &amp; Git
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-portrait-layer">
+          <div class="portrait-glow" aria-hidden="true"></div>
+
+          <figure class="hero-portrait-figure">
+            <img src="hero-portrait.png" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
+          </figure>
+
+          <div class="hero-right-content" aria-hidden="true">
+            <span class="hero-role-kicker">WEB &amp; FRONTEND</span>
+            <span class="hero-role-stack">FULL-STACK</span>
+            <span class="hero-role-stack">DEVELOPER</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Cuộn xuống phần Giới thiệu">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-label" data-i18n="hero.scroll">CUỘN XUỐNG</span>
+      </a>
+    </section>
+
+    <!-- 02. ABOUT & JOURNEY SECTION -->
+    <section class="about-section" id="about">
+      <div class="about-bg-title parallax-text" data-speed="0.06" aria-hidden="true" data-i18n="about.watermark">GIỚI THIỆU</div>
+
+      <div class="about-container">
+        <div class="about-left">
+          <div class="about-orb" aria-hidden="true"></div>
+          <div class="about-portrait">
+            <div class="about-profile-card">
+              <div class="about-monogram-badge about-avatar-badge">
+                <img src="hero-portrait.png" alt="Bùi Nguyễn Quốc Khang">
+              </div>
+              <p class="about-card-name">Bùi Nguyễn Quốc Khang</p>
+              <p class="about-card-sub" data-i18n="about.cardRole">Sinh viên CNTT &amp; Web Developer</p>
+
+              <div class="about-mini-stats">
+                <div class="about-mini-stat">
+                  <strong>10+</strong>
+                  <span data-i18n="about.stat1">Dự án cá nhân</span>
+                </div>
+                <div class="about-mini-stat">
+                  <strong>2+</strong>
+                  <span data-i18n="about.stat2">Năm tự học Web</span>
+                </div>
+                <div class="about-mini-stat">
+                  <strong>100%</strong>
+                  <span data-i18n="about.stat3">Tinh thần cầu tiến</span>
+                </div>
+              </div>
+
+              <div class="about-card-tags">
+                <span>TP. Hồ Chí Minh</span>
+                <span>React / Next.js</span>
+                <span>Node.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="about-heading-row">
+            <div class="about-title-block">
+              <span class="about-title-line1" data-i18n="about.title1">GIỚI</span>
+              <span class="about-title-line2" data-i18n="about.title2">THIỆU.</span>
+            </div>
+            <p class="about-tagline-block" data-i18n="about.tagline">
+              Tập trung vào trải nghiệm người dùng, cấu trúc mã nguồn rõ ràng và khả năng bảo trì lâu dài.
+            </p>
+          </div>
+
+          <div class="about-para">
+            <p data-i18n="about.p1">
+              Mình thích biến những ý tưởng phức tạp thành sản phẩm web trực quan, mượt mà trên cả máy tính lẫn điện thoại. Trong quá trình học tập và làm dự án cá nhân, mình luôn ưu tiên giao diện sạch sẽ, khả năng truy cập và hiệu năng trình duyệt.
+            </p>
+            <p data-i18n="about.p2">
+              Ngoài việc lập trình, mình thích tìm hiểu về thiết kế hệ thống, tối ưu tốc độ tải trang và chia sẻ kiến thức học tập cùng cộng đồng sinh viên IT.
+            </p>
+          </div>
+
+          <div class="about-skill-cards">
+            <article class="about-skill-card">
+              <div class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <h4>FRONTEND DEV</h4>
+              <p data-i18n="about.skill1">HTML5/CSS3, TypeScript, React, Next.js &amp; Tailwind CSS.</p>
+            </article>
+
+            <article class="about-skill-card">
+              <div class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <h4>BACKEND &amp; API</h4>
+              <p data-i18n="about.skill2">Node.js, Express, Python, thiết kế RESTful API &amp; xác thực.</p>
+            </article>
+
+            <article class="about-skill-card">
+              <div class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </div>
+              <h4>DATABASE</h4>
+              <p data-i18n="about.skill3">PostgreSQL, MongoDB, IndexedDB &amp; lưu trữ dữ liệu cục bộ.</p>
+            </article>
+
+            <article class="about-skill-card">
+              <div class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+              </div>
+              <h4>UI/UX &amp; TOOLS</h4>
+              <p data-i18n="about.skill4">Figma, Git &amp; GitHub, VS Code và làm việc nhóm hiệu quả.</p>
+            </article>
+          </div>
+
+          <div class="about-languages">
+            <h3 class="about-sub-heading" data-i18n="about.langTitle">Ngôn ngữ</h3>
+            <div class="about-languages-grid">
+              <div class="about-lang-item">
+                <div class="lang-item-top">
+                  <strong data-i18n="about.langVi">Tiếng Việt</strong>
+                  <span data-i18n="about.langViLevel">Bản ngữ</span>
+                </div>
+                <div class="about-lang-bar native"></div>
+              </div>
+              <div class="about-lang-item">
+                <div class="lang-item-top">
+                  <strong data-i18n="about.langEn">Tiếng Anh</strong>
+                  <span data-i18n="about.langEnLevel">Đọc tài liệu kỹ thuật &amp; giao tiếp cơ bản</span>
+                </div>
+                <div class="about-lang-bar intermediate"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hành trình học vấn & kinh nghiệm (tích hợp gọn cùng phong cách) -->
+          <div class="about-journey" id="journey">
+            <h3 class="about-sub-heading" data-i18n="journey.title">Hành trình &amp; Học vấn</h3>
+            <div class="journey-cards">
+              <article class="journey-card">
+                <span class="journey-date" data-i18n="journey.j1Date">2024 — Hiện tại</span>
+                <h4 data-i18n="journey.j1Title">Cử nhân Công nghệ Thông tin</h4>
+                <p class="journey-place" data-i18n="journey.j1Place">Trường Đại học (Cập nhật tên trường)</p>
+                <p class="journey-desc" data-i18n="journey.j1Desc">Tập trung Phát triển Web, Cấu trúc dữ liệu &amp; Giải thuật và Tương tác người - máy.</p>
+              </article>
+
+              <article class="journey-card">
+                <span class="journey-date" data-i18n="journey.j2Date">Hè 2026</span>
+                <h4 data-i18n="journey.j2Title">Frontend Intern (Định hướng)</h4>
+                <p class="journey-place" data-i18n="journey.j2Place">Doanh nghiệp / Nhóm dự án thực tế</p>
+                <p class="journey-desc" data-i18n="journey.j2Desc">Xây dựng giao diện trang quản trị, tối ưu responsive mobile và viết component tái sử dụng.</p>
+              </article>
+
+              <article class="journey-card">
+                <span class="journey-date">2025</span>
+                <h4 data-i18n="journey.j3Title">Thành viên CLB Lập trình</h4>
+                <p class="journey-place" data-i18n="journey.j3Place">CLB IT Sinh viên</p>
+                <p class="journey-desc" data-i18n="journey.j3Desc">Cùng đồng đội tổ chức workshop HTML/CSS cơ bản và tham gia Hackathon cấp trường.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. PROJECTS SECTION (Sticky Stacked Deck + Technical Apps Grid) -->
+    <section class="projects-section" id="projects">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">WORK</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline" data-i18n="projects.eyebrow">// DỰ ÁN TIÊU BIỂU</span>
+            <h2 class="section-title" data-i18n="projects.title">Sản phẩm đã thực hiện</h2>
+          </div>
+
+          <div class="project-filters" role="tablist" aria-label="Lọc dự án theo danh mục">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">Tất cả</button>
+            <button type="button" class="filter-btn" data-filter="webapp" role="tab" aria-selected="false" data-i18n="filter.webapp">Web App</button>
+            <button type="button" class="filter-btn" data-filter="ui" role="tab" aria-selected="false" data-i18n="filter.ui">UI / Landing</button>
+            <button type="button" class="filter-btn" data-filter="tool" role="tab" aria-selected="false" data-i18n="filter.tool">Công cụ</button>
+          </div>
+        </div>
+
+        <!-- Sticky Stacked Cards (.pst) -->
+        <div class="pst" id="pst-stack">
+          <!-- Card 01 -->
+          <div class="pst-item" data-category="webapp">
+            <article class="pst-card" style="--index: 0;">
+              <div class="pst-head">
+                <div class="pst-head-left">
+                  <span class="pst-num">01</span>
+                  <div class="pst-meta">
+                    <span class="pst-cat" data-i18n="projects.p1Cat">WEB APP · 2026</span>
+                    <h3 data-i18n="projects.p1Title">TaskFlow — Quản lý công việc cá nhân</h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="pst-pill open-modal-btn"
+                  data-project-id="taskflow"
+                  data-title="TaskFlow — Quản lý công việc cá nhân"
+                  data-category="Web App"
+                  data-year="2026"
+                  data-tech="React, TypeScript, CSS Modules, LocalStorage"
+                  data-summary="TaskFlow giúp sinh viên và người đi làm phân chia đầu việc theo ngày, ưu tiên mục tiêu quan trọng và theo dõi tiến độ trực quan theo bảng Kanban."
+                  data-highlights="Kéo thả thẻ mượt giữa các cột trạng thái|Tích hợp đồng hồ tập trung Pomodoro|Lưu trạng thái tự động trên trình duyệt bằng LocalStorage"
+                  data-demo="#"
+                  data-repo="#"
+                  data-i18n="projects.viewDetail"
+                >
+                  XEM CHI TIẾT
+                </button>
+              </div>
+
+              <div class="pst-body">
+                <div class="pst-desc">
+                  <p data-i18n="projects.p1Desc">
+                    Ứng dụng theo dõi việc cần làm theo phương pháp Kanban với kéo thả trực quan, bộ lọc trạng thái thông minh và lưu dữ liệu cục bộ không cần đăng nhập.
+                  </p>
+                  <div class="pst-tech">
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>CSS Modules</span>
+                    <span>LocalStorage</span>
+                  </div>
+                  <div class="pst-domain">TASKFLOW.WEB.APP</div>
+                </div>
+
+                <div class="pst-img pst-img-taskflow" aria-hidden="true">
+                  <div class="mockup-window">
+                    <div class="mockup-bar">
+                      <span></span><span></span><span></span>
+                      <small>TaskFlow Kanban Board</small>
+                    </div>
+                    <div class="mockup-kanban">
+                      <div class="kanban-col">
+                        <div class="kanban-col-head">Cần làm · 3</div>
+                        <div class="kanban-card">Thiết kế UI Hero</div>
+                        <div class="kanban-card">Kiểm thử Responsive</div>
+                      </div>
+                      <div class="kanban-col active">
+                        <div class="kanban-col-head">Đang làm · 2</div>
+                        <div class="kanban-card highlight">Kéo thả Drag &amp; Drop</div>
+                        <div class="kanban-card">Bộ đếm Pomodoro</div>
+                      </div>
+                      <div class="kanban-col">
+                        <div class="kanban-col-head">Hoàn thành · 4</div>
+                        <div class="kanban-card done">Lưu LocalStorage</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="pst-item" data-category="ui">
+            <article class="pst-card" style="--index: 1;">
+              <div class="pst-head">
+                <div class="pst-head-left">
+                  <span class="pst-num">02</span>
+                  <div class="pst-meta">
+                    <span class="pst-cat" data-i18n="projects.p2Cat">UI / LANDING · 2026</span>
+                    <h3 data-i18n="projects.p2Title">Roast &amp; Co. — Website tiệm cà phê đặc sản</h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="pst-pill open-modal-btn"
+                  data-project-id="roast"
+                  data-title="Roast & Co. — Website tiệm cà phê đặc sản"
+                  data-category="UI / Landing"
+                  data-year="2026"
+                  data-tech="HTML5, Modern CSS Grid, Vanilla JavaScript"
+                  data-summary="Thiết kế giao diện ấm áp mang phong cách biên tập tạp chí, hiển thị thực đơn đồ uống theo bộ lọc và biểu mẫu đặt bàn trực tuyến tối ưu tốc độ tải."
+                  data-highlights="Responsive mượt mà từ mobile đến màn hình lớn|Lọc thực đơn trực quan theo loại đồ uống|Đạt điểm hiệu năng Lighthouse tối ưu"
+                  data-demo="#"
+                  data-repo="#"
+                  data-i18n="projects.viewDetail"
+                >
+                  XEM CHI TIẾT
+                </button>
+              </div>
+
+              <div class="pst-body">
+                <div class="pst-desc">
+                  <p data-i18n="projects.p2Desc">
+                    Trang giới thiệu thương hiệu cà phê rang xay với bố cục tạp chí hiện đại, thực đơn lọc tương tác, đặt bàn nhanh và tối ưu điểm hiệu năng Lighthouse.
+                  </p>
+                  <div class="pst-tech">
+                    <span>HTML5</span>
+                    <span>CSS Grid</span>
+                    <span>JavaScript</span>
+                    <span>Lighthouse 99+</span>
+                  </div>
+                  <div class="pst-domain">ROASTANDCO.UI</div>
+                </div>
+
+                <div class="pst-img pst-img-roast" aria-hidden="true">
+                  <div class="mockup-window">
+                    <div class="mockup-bar">
+                      <span></span><span></span><span></span>
+                      <small>Roast &amp; Co. — Specialty Coffee</small>
+                    </div>
+                    <div class="mockup-editorial">
+                      <div class="editorial-hero">
+                        <span class="ed-tag">HANDCRAFTED ROASTERY</span>
+                        <div class="ed-title">Hương vị rang xay nguyên bản</div>
+                        <div class="ed-pills">
+                          <span>Espresso</span>
+                          <span>Pour Over</span>
+                          <span>Cold Brew</span>
+                        </div>
+                      </div>
+                      <div class="editorial-menu">
+                        <div class="ed-item"><span>Ethiopia V60</span><strong>65K</strong></div>
+                        <div class="ed-item"><span>Signature Latte</span><strong>55K</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="pst-item" data-category="tool">
+            <article class="pst-card" style="--index: 2;">
+              <div class="pst-head">
+                <div class="pst-head-left">
+                  <span class="pst-num">03</span>
+                  <div class="pst-meta">
+                    <span class="pst-cat" data-i18n="projects.p3Cat">CÔNG CỤ HỌC TẬP · 2025</span>
+                    <h3 data-i18n="projects.p3Title">VocabDeck — Ôn tập từ vựng Flashcard</h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="pst-pill open-modal-btn"
+                  data-project-id="vocab"
+                  data-title="VocabDeck — Ôn tập từ vựng Flashcard"
+                  data-category="Công cụ"
+                  data-year="2025"
+                  data-tech="Vanilla JS, Web Speech API, IndexedDB, CSS3"
+                  data-summary="Ứng dụng học từ vựng nhẹ gọn giúp tự tạo bộ thẻ từ mới, luyện nghe phát âm chuẩn qua trình duyệt và nhắc ôn tập ngắt quãng theo mức độ ghi nhớ."
+                  data-highlights="Lật thẻ mượt bằng phím tắt hoặc thao tác chạm|Đọc phát âm tiếng Anh trực tiếp qua Web Speech API|Xuất và nhập bộ từ vựng dạng JSON lưu cục bộ bằng IndexedDB"
+                  data-demo="#"
+                  data-repo="#"
+                  data-i18n="projects.viewDetail"
+                >
+                  XEM CHI TIẾT
+                </button>
+              </div>
+
+              <div class="pst-body">
+                <div class="pst-desc">
+                  <p data-i18n="projects.p3Desc">
+                    Công cụ ôn tập từ vựng tiếng Anh theo phương pháp lặp lại ngắt quãng, hỗ trợ phát âm trực tiếp qua Web Speech API và thống kê tiến độ học mỗi ngày.
+                  </p>
+                  <div class="pst-tech">
+                    <span>JavaScript</span>
+                    <span>Web Speech API</span>
+                    <span>IndexedDB</span>
+                    <span>CSS3</span>
+                  </div>
+                  <div class="pst-domain">VOCABDECK.TOOL</div>
+                </div>
+
+                <div class="pst-img pst-img-vocab" aria-hidden="true">
+                  <div class="mockup-window">
+                    <div class="mockup-bar">
+                      <span></span><span></span><span></span>
+                      <small>VocabDeck — Spaced Repetition</small>
+                    </div>
+                    <div class="mockup-flashcard">
+                      <div class="fc-card">
+                        <span class="fc-badge">Spaced Repetition · Deck #1</span>
+                        <div class="fc-word">Resilient</div>
+                        <div class="fc-ipa">/rɪˈzɪl.jənt/ · Kiên cường, bền bỉ</div>
+                      </div>
+                      <div class="fc-actions">
+                        <span class="fc-btn">Khó</span>
+                        <span class="fc-btn mid">Nhớ vừa</span>
+                        <span class="fc-btn good">Thành thạo</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Secondary Grid: Thực hành & Hệ thống kỹ thuật (.apps-section) -->
+        <div class="apps-section">
+          <div class="apps-header">
+            <h3 data-i18n="apps.title">Thực hành kỹ thuật &amp; Mini-Projects</h3>
+          </div>
+
+          <div class="apps-grid">
+            <article class="app-card">
+              <div class="app-head">
+                <div class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+                </div>
+                <h4 data-i18n="apps.a1Title">Personal Portfolio &amp; Design System</h4>
+              </div>
+              <div class="app-tags">
+                <span class="tag-teal">HTML5 &amp; CSS3</span>
+                <span class="tag-teal">Glassmorphism</span>
+                <span class="tag-muted">Responsive UI</span>
+              </div>
+              <p data-i18n="apps.a1Desc">
+                Thiết kế và tối ưu portfolio cá nhân theo phong cách Dark Glassmorphism hiện đại, hỗ trợ song ngữ VI/EN và hiệu ứng cuộn mượt.
+              </p>
+            </article>
+
+            <article class="app-card">
+              <div class="app-head">
+                <div class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                </div>
+                <h4 data-i18n="apps.a2Title">RESTful API &amp; Authentication Boilerplate</h4>
+              </div>
+              <div class="app-tags">
+                <span class="tag-teal">Node.js / Express</span>
+                <span class="tag-teal">PostgreSQL</span>
+                <span class="tag-muted">Thực hành Backend</span>
+              </div>
+              <p data-i18n="apps.a2Desc">
+                Xây dựng bộ API chuẩn REST với kiểm tra dữ liệu đầu vào, phân quyền JWT, quản lý CRUD và kết nối cơ sở dữ liệu có cấu trúc.
+              </p>
+            </article>
+
+            <article class="app-card">
+              <div class="app-head">
+                <div class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                </div>
+                <h4 data-i18n="apps.a3Title">UI Component Kits &amp; Landing Pages</h4>
+              </div>
+              <div class="app-tags">
+                <span class="tag-teal">React / Next.js</span>
+                <span class="tag-teal">Tailwind CSS</span>
+                <span class="tag-muted">Figma to Code</span>
+              </div>
+              <p data-i18n="apps.a3Desc">
+                Thực hành chuyển đổi thiết kế từ Figma sang component tái sử dụng, tối ưu khả năng truy cập bàn phím (a11y) và bố cục đa màn hình.
+              </p>
+            </article>
+
+            <article class="app-card">
+              <div class="app-head">
+                <div class="app-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </div>
+                <h4 data-i18n="apps.a4Title">Python Utilities &amp; Automation Scripts</h4>
+              </div>
+              <div class="app-tags">
+                <span class="tag-teal">Python</span>
+                <span class="tag-teal">REST API</span>
+                <span class="tag-muted">Tự nghiên cứu</span>
+              </div>
+              <p data-i18n="apps.a4Desc">
+                Viết script hỗ trợ xử lý dữ liệu JSON/CSV, tự động hóa tác vụ học tập và rèn luyện tư duy giải thuật qua bài tập thực hành.
+              </p>
+            </article>
+          </div>
+
+          <p class="apps-note" data-i18n="apps.note">
+            * Một số dự án thực hành đang được hoàn thiện mã nguồn trên GitHub và sẽ sớm cập nhật đường dẫn demo trực tiếp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SERVICES / EXPERTISE SECTION (3x2 Grid Capsules) -->
+    <section class="beyond-code" id="interests">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">SERVICES</div>
+
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tagline" data-i18n="services.eyebrow">// CHUYÊN MÔN</span>
+          <h2 class="section-title" data-i18n="services.title">Tôi có thể giúp gì</h2>
+        </div>
+
+        <div class="interests-accordion">
+          <article class="interest-accordion-item" data-index="0">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s1Title">Giao diện Frontend hiện đại</h3>
+                <p data-i18n="services.s1Desc">
+                  Xây dựng website mượt mà bằng HTML5, CSS3, TypeScript, React và Next.js với bố cục sắc nét từ màn hình lớn đến điện thoại.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-accordion-item" data-index="1">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s2Title">Ứng dụng Web tương tác</h3>
+                <p data-i18n="services.s2Desc">
+                  Phát triển công cụ web app như quản lý công việc Kanban, bộ lọc dữ liệu trực quan, modal chi tiết và lưu trữ trạng thái cục bộ.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-accordion-item" data-index="2">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s3Title">Backend &amp; Cơ sở dữ liệu</h3>
+                <p data-i18n="services.s3Desc">
+                  Thiết kế API RESTful với Node.js / Express hoặc Python, tích hợp xác thực người dùng và quản lý dữ liệu PostgreSQL, MongoDB.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-accordion-item" data-index="3">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s4Title">Tối ưu Hiệu năng &amp; Chuẩn SEO</h3>
+                <p data-i18n="services.s4Desc">
+                  Cấu trúc HTML ngữ nghĩa, tối ưu tốc độ tải trang, hình ảnh, Open Graph và trải nghiệm điều hướng cho người dùng lẫn công cụ tìm kiếm.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-accordion-item" data-index="4">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s5Title">Chuyển đổi Figma sang Code</h3>
+                <p data-i18n="services.s5Desc">
+                  Hiện thực hóa bản thiết kế UI/UX từ Figma thành hệ thống component nhất quán, dễ tái sử dụng và giữ đúng khoảng cách, tỷ lệ.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-accordion-item" data-index="5">
+            <div class="interest-accordion-content">
+              <div class="interest-details">
+                <h3 data-i18n="services.s6Title">Phối hợp nhóm &amp; Git Workflow</h3>
+                <p data-i18n="services.s6Desc">
+                  Quản lý phiên bản mạch lạc bằng Git &amp; GitHub, chủ động nghiên cứu tài liệu kỹ thuật và sẵn sàng tiếp thu góp ý để hoàn thiện sản phẩm.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">CONNECT</div>
+
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="section-tagline" data-i18n="contact.eyebrow">// HỢP TÁC</span>
+          <h2 class="section-title" data-i18n="contact.title">Liên hệ</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 data-i18n="contact.subtitle">Cùng trao đổi về dự án của bạn</h3>
+            <p class="contact-intro" data-i18n="contact.intro">
+              Nếu bạn muốn trao đổi về cơ hội thực tập, dự án freelance hoặc cùng hợp tác làm sản phẩm web, đừng ngần ngại nhắn tin cho mình nhé.
+            </p>
+
+            <div class="contact-methods">
+              <div class="method-card method-card-email">
+                <div class="method-main">
+                  <span class="method-label">EMAIL</span>
+                  <a href="mailto:quockhang.dev@example.com" id="email-value" class="method-value">quockhang.dev@example.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-i18n="contact.copy">Sao chép</button>
+              </div>
+
+              <div class="method-card">
+                <span class="method-label" data-i18n="contact.focusLabel">ĐỊNH HƯỚNG</span>
+                <span class="method-value" data-i18n="contact.focusValue">Frontend / Full-stack Web</span>
+              </div>
+
+              <div class="method-card">
+                <span class="method-label" data-i18n="contact.locationLabel">ĐỊA ĐIỂM</span>
+                <span class="method-value" data-i18n="contact.locationValue">TP. Hồ Chí Minh</span>
+              </div>
+            </div>
+
+            <div class="contact-social-block">
+              <span class="method-label" data-i18n="contact.connectLabel">KẾT NỐI VỚI TÔI</span>
+              <div class="social-links-row">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.334-1.755-1.334-1.755-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-container">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sender-name" data-i18n="form.nameLabel">Họ và tên</label>
+                  <input type="text" id="sender-name" name="name" placeholder="Ví dụ: Trần Văn An" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="sender-email" data-i18n="form.emailLabel">Email của bạn</label>
+                  <input type="email" id="sender-email" name="email" placeholder="ban@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="sender-message" data-i18n="form.msgLabel">Nội dung tin nhắn</label>
+                <textarea id="sender-message" name="message" rows="5" placeholder="Nội dung bạn muốn trao đổi..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit" data-i18n="form.submit">Gửi tin nhắn</button>
+              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container footer-centered">
+      <a href="#hero" class="footer-logo-link">Bùi Nguyễn Quốc Khang</a>
+      <p class="footer-tagline" data-i18n="footer.tagline">SINH VIÊN CNTT · WEB DEVELOPER · FRONTEND &amp; FULL-STACK</p>
+
+      <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+        <a href="#about" data-i18n="nav.about">Giới thiệu</a>
+        <a href="#projects" data-i18n="nav.projects">Dự án</a>
+        <a href="#interests" data-i18n="nav.services">Chuyên môn</a>
+        <a href="#journey" data-i18n="footer.journey">Hành trình</a>
+        <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+      </nav>
+
+      <div class="footer-contact">
+        <a href="mailto:quockhang.dev@example.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          quockhang.dev@example.com
+        </a>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span data-i18n="contact.locationValue">TP. Hồ Chí Minh</span>
+        </span>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.334-1.755-1.334-1.755-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-bottom-centered">
+        <p>&copy; <span id="current-year"></span> Bùi Nguyễn Quốc Khang. All rights reserved.</p>
+        <a href="#hero" class="footer-top-btn">
+          <span>&uarr;</span>
+          <span data-i18n="footer.top">Lên đầu trang</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal chi tiết dự án -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Đóng cửa sổ chi tiết">&times;</button>
+      <span class="modal-eyebrow" id="modal-meta"></span>
+      <h2 id="modal-title"></h2>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-block">
+        <h3 data-i18n="modal.highlights">Điểm nổi bật</h3>
+        <ul id="modal-highlights" class="modal-list"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h3 data-i18n="modal.tech">Công nghệ sử dụng</h3>
+        <p class="mono-text" id="modal-tech"></p>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#" id="modal-demo" target="_blank" rel="noopener noreferrer" class="btn-modal-primary" data-i18n="modal.demo">Xem Demo</a>
+        <a href="#" id="modal-repo" target="_blank" rel="noopener noreferrer" class="btn-modal-secondary" data-i18n="modal.repo">Mã nguồn GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal tóm tắt CV / Hồ sơ năng lực -->
+  <div class="modal-backdrop" id="resume-modal" hidden>
+    <div class="modal-dialog modal-resume" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <button type="button" class="modal-close" id="resume-modal-close" aria-label="Đóng hồ sơ">&times;</button>
+      <span class="modal-eyebrow" data-i18n="cv.eyebrow">HỒ SƠ NĂNG LỰC · 2026</span>
+      <h2 id="resume-modal-title">Bùi Nguyễn Quốc Khang</h2>
+      <p class="modal-summary" data-i18n="cv.summary">
+        Sinh viên Công nghệ Thông tin định hướng Frontend / Full-stack Web Developer tại TP. Hồ Chí Minh. Sẵn sàng cho cơ hội thực tập và dự án web thực tế.
+      </p>
+
+      <div class="modal-block">
+        <h3 data-i18n="cv.skillsTitle">Kỹ năng chính</h3>
+        <p class="mono-text">HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, Python, PostgreSQL, MongoDB, Git &amp; Figma</p>
+      </div>
+
+      <div class="modal-block">
+        <h3 data-i18n="cv.eduTitle">Học vấn &amp; Hoạt động</h3>
+        <ul class="modal-list">
+          <li data-i18n="cv.edu1">Cử nhân Công nghệ Thông tin (2024 — Hiện tại)</li>
+          <li data-i18n="cv.edu2">Thành viên Câu lạc bộ Lập trình Sinh viên (2025) — Workshop HTML/CSS &amp; Hackathon</li>
+          <li data-i18n="cv.edu3">Thực hành hơn 10 dự án web cá nhân (TaskFlow, Roast &amp; Co., VocabDeck)</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#contact" class="btn-modal-primary" id="resume-contact-link" data-i18n="cv.contactBtn">Liên hệ trao đổi</a>
+        <button type="button" class="btn-modal-secondary" id="resume-print-btn" data-i18n="cv.printBtn">In / Lưu PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
