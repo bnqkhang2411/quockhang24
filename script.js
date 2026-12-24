@@ -1,6 +1,8 @@
 (() => {
+  const THEME_STORAGE_KEY = "quockhang-theme-v1";
   const LANG_STORAGE_KEY = "portfolio-lang";
-  const PLANNER_STORAGE_KEY = "quockhang-planner-tasks-v1";
+  const PLANNER_STORAGE_KEY_V1 = "quockhang-planner-tasks-v1";
+  const PLANNER_STORAGE_KEY = "quockhang-planner-tasks-v2";
   const FOCUS_STORAGE_KEY = "quockhang-planner-focus-v1";
   const READER_STORAGE_KEY = "quockhang-reader-text-v1";
 
@@ -15,27 +17,52 @@
       "nav.services": "CHUYÊN MÔN",
       "nav.contact": "LIÊN HỆ",
       "nav.cv": "XEM CV",
+      "theme.light": "Sáng",
+      "theme.dark": "Tối",
       "hero.badge1": "2+ năm thực hành Web",
       "hero.badge2": "Không gian cá nhân & Công cụ",
       "hero.greeting1": "Xin chào,",
       "hero.greeting2": "tôi là",
       "hero.bio":
-        "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện nổi bật, tốc độ cao, quản lý lịch biểu cá nhân và công cụ luyện nghe Tiếng Anh thông minh.",
-      "hero.ctaPlanner": "Lịch biểu tuần & tháng",
+        "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và công cụ luyện nghe Tiếng Anh không giới hạn.",
+      "hero.ctaPlanner": "Mở quyển lịch",
+      "hero.ctaToday": "Việc hôm nay",
       "hero.ctaReader": "Đọc Tiếng Anh",
-      "hero.ctaProjects": "Xem dự án",
       "hero.scroll": "CUỘN XUỐNG",
       "planner.eyebrow": "// KHÔNG GIAN CÁ NHÂN HÓA",
-      "planner.title": "Lịch biểu Tuần & Tháng tới",
+      "planner.title": "Quyển Lịch & Thông Báo Hàng Ngày",
       "planner.subtitle":
-        "Ghi chú, sắp xếp và theo dõi toàn bộ kế hoạch học tập, dự án và công việc cá nhân trong những tuần tới và tháng tới. Dữ liệu tự động lưu trên trình duyệt của bạn.",
+        "Theo dõi hôm nay có lịch gì, bấm chọn bất kỳ ngày nào trong quyển lịch tháng để xem hoặc cập nhật việc cần làm cho hôm nay, các tuần tới và các tháng tới.",
+      "today.badge": "THÔNG BÁO HÔM NAY",
+      "today.openBtn": "Việc cần làm hôm nay",
+      "today.modalEyebrow": "THÔNG BÁO LỊCH HÔM NAY",
+      "today.modalTitle": "Việc cần làm hôm nay",
+      "today.quickPlaceholder": "Nhập nhanh việc cần làm cho hôm nay...",
+      "today.quickAdd": "+ Thêm",
+      "today.jumpCal": "Xem trên quyển lịch",
+      "today.emptyModal": "Hôm nay bạn chưa có lịch trình nào. Hãy nhập nhanh việc cần làm ở bên dưới!",
+      "cal.eyebrow": "QUYỂN LỊCH THÁNG",
+      "cal.jumpToday": "Hôm nay",
+      "cal.mon": "T2",
+      "cal.tue": "T3",
+      "cal.wed": "T4",
+      "cal.thu": "T5",
+      "cal.fri": "T6",
+      "cal.sat": "T7",
+      "cal.sun": "CN",
+      "cal.legendToday": "Hôm nay",
+      "cal.legendHigh": "Ưu tiên cao",
+      "cal.legendNormal": "Có lịch",
+      "cal.legendDone": "Xong hết",
+      "cal.addForDay": "+ Thêm / Cập nhật việc cho ngày này",
+      "cal.dayEmpty": "Chưa có việc nào trong ngày này. Bấm nút bên dưới để thêm hoặc cập nhật!",
       "planner.focusBadge": "MỤC TIÊU CÁ NHÂN",
       "planner.editFocus": "Đổi mục tiêu",
-      "planner.statTotal": "Tổng kế hoạch",
+      "planner.statToday": "Hôm nay",
       "planner.statWeeks": "Các tuần tới",
       "planner.statMonths": "Các tháng tới",
       "planner.statDone": "Đã hoàn thành",
-      "planner.formTitle": "Thêm lịch biểu mới",
+      "planner.formTitle": "Thêm / Cập nhật lịch biểu",
       "planner.editFormTitle": "Chỉnh sửa lịch biểu",
       "planner.autoSaved": "Tự động lưu",
       "planner.labelTitle": "Việc cần làm / Sự kiện *",
@@ -69,6 +96,8 @@
       "planner.updateBtn": "Cập nhật lịch biểu",
       "planner.cancelEdit": "Hủy sửa",
       "planner.fAll": "Tất cả",
+      "planner.fToday": "Hôm nay",
+      "planner.fSelected": "Ngày đang chọn",
       "planner.fWeeks": "Tuần tới",
       "planner.fMonths": "Tháng tới",
       "planner.fHigh": "Ưu tiên cao",
@@ -178,7 +207,7 @@
       "apps.title": "Thực hành kỹ thuật & Mini-Projects",
       "apps.a1Title": "Personal Portfolio & Design System",
       "apps.a1Desc":
-        "Thiết kế và tối ưu portfolio cá nhân theo phong cách Dark Glassmorphism hiện đại, hỗ trợ song ngữ VI/EN và hiệu ứng cuộn mượt.",
+        "Thiết kế và tối ưu portfolio cá nhân theo tone Xanh Nước Biển hỗ trợ chế độ Sáng/Tối, song ngữ VI/EN và công cụ lịch biểu cá nhân.",
       "apps.a2Title": "RESTful API & Authentication Boilerplate",
       "apps.a2Desc":
         "Xây dựng bộ API chuẩn REST với kiểm tra dữ liệu đầu vào, phân quyền JWT, quản lý CRUD và kết nối cơ sở dữ liệu có cấu trúc.",
@@ -253,34 +282,59 @@
     en: {
       skip: "Skip to main content",
       "nav.home": "HOME",
-      "nav.planner": "PLANNER",
+      "nav.planner": "CALENDAR",
       "nav.reader": "EN READER",
       "nav.about": "ABOUT",
       "nav.projects": "PROJECTS",
       "nav.services": "EXPERTISE",
       "nav.contact": "CONTACT",
       "nav.cv": "RESUME",
+      "theme.light": "Light",
+      "theme.dark": "Dark",
       "hero.badge1": "2+ years Web practice",
       "hero.badge2": "Personal Workspace & Tools",
       "hero.greeting1": "Hello,",
       "hero.greeting2": "I am",
       "hero.bio":
-        "IT Student & Web Developer based in Ho Chi Minh City. Focused on crafting vibrant, high-contrast interfaces, personal weekly/monthly planning tools, and smart English reading aids.",
-      "hero.ctaPlanner": "Weekly & Monthly Planner",
-      "hero.ctaReader": "English Voice Reader",
-      "hero.ctaProjects": "View projects",
+        "IT Student & Web Developer based in Ho Chi Minh City. Focused on vibrant Ocean Blue Light & Dark UI, an interactive physical desk calendar, and an unlimited English voice reader.",
+      "hero.ctaPlanner": "Open Calendar",
+      "hero.ctaToday": "Today's Tasks",
+      "hero.ctaReader": "English Reader",
       "hero.scroll": "SCROLL DOWN",
       "planner.eyebrow": "// PERSONALIZED WORKSPACE",
-      "planner.title": "Upcoming Weeks & Months Planner",
+      "planner.title": "Desk Calendar & Daily Briefing",
       "planner.subtitle":
-        "Capture, organize, and track your study goals, web projects, and personal schedule across upcoming weeks and months. Automatically saved in your browser.",
+        "See what's scheduled today at a glance, click any day in the monthly calendar book to view or update tasks for today, upcoming weeks, and upcoming months.",
+      "today.badge": "TODAY'S BRIEFING",
+      "today.openBtn": "Today's Tasks",
+      "today.modalEyebrow": "TODAY'S NOTIFICATION",
+      "today.modalTitle": "Today's To-Do & Schedule",
+      "today.quickPlaceholder": "Quickly add a task for today...",
+      "today.quickAdd": "+ Add",
+      "today.jumpCal": "View on Calendar",
+      "today.emptyModal": "Nothing scheduled for today yet. Add a quick task below!",
+      "cal.eyebrow": "MONTHLY CALENDAR BOOK",
+      "cal.jumpToday": "Today",
+      "cal.mon": "Mon",
+      "cal.tue": "Tue",
+      "cal.wed": "Wed",
+      "cal.thu": "Thu",
+      "cal.fri": "Fri",
+      "cal.sat": "Sat",
+      "cal.sun": "Sun",
+      "cal.legendToday": "Today",
+      "cal.legendHigh": "High priority",
+      "cal.legendNormal": "Scheduled",
+      "cal.legendDone": "All done",
+      "cal.addForDay": "+ Add / Update task for this day",
+      "cal.dayEmpty": "No tasks on this day yet. Click below to add or update!",
       "planner.focusBadge": "PERSONAL GOAL",
       "planner.editFocus": "Edit goal",
-      "planner.statTotal": "Total Plans",
+      "planner.statToday": "Today",
       "planner.statWeeks": "Upcoming Weeks",
       "planner.statMonths": "Upcoming Months",
       "planner.statDone": "Completed",
-      "planner.formTitle": "Add New Schedule",
+      "planner.formTitle": "Add / Update Schedule",
       "planner.editFormTitle": "Edit Schedule",
       "planner.autoSaved": "Auto-saved",
       "planner.labelTitle": "Task / Event *",
@@ -310,10 +364,12 @@
       "planner.catPersonal": "Personal",
       "planner.labelNotes": "Notes",
       "planner.notesPlaceholder": "Links, location, or reminders...",
-      "planner.addBtn": "+ Save to Planner",
+      "planner.addBtn": "+ Save to Calendar",
       "planner.updateBtn": "Update Schedule",
       "planner.cancelEdit": "Cancel edit",
       "planner.fAll": "All",
+      "planner.fToday": "Today",
+      "planner.fSelected": "Selected day",
       "planner.fWeeks": "Next weeks",
       "planner.fMonths": "Next months",
       "planner.fHigh": "High priority",
@@ -423,7 +479,7 @@
       "apps.title": "Technical Practice & Mini-Projects",
       "apps.a1Title": "Personal Portfolio & Design System",
       "apps.a1Desc":
-        "Designed and engineered a Dark Glassmorphism personal portfolio with bilingual VI/EN switching and smooth scroll interactions.",
+        "Designed an Ocean Blue Light & Dark personal portfolio featuring bilingual VI/EN switching, desk calendar, and study tools.",
       "apps.a2Title": "RESTful API & Authentication Boilerplate",
       "apps.a2Desc":
         "Built structured REST endpoints with input validation, JWT authentication, CRUD operations, and relational database integration.",
@@ -534,7 +590,8 @@
   };
 
   let currentLang = "vi";
-  let onLanguageChangedCallbacks = [];
+  let currentTheme = "light";
+  const onLanguageChangedCallbacks = [];
 
   function t(key) {
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.vi[key] || key;
@@ -547,16 +604,70 @@
     return `${y}-${m}-${d}`;
   }
 
+  function parseYMD(ymd) {
+    if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+    const [y, m, d] = ymd.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
   function addDays(base, days) {
-    const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
-    return next;
+    return new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
   }
 
   function addMonths(base, months) {
-    const next = new Date(base.getFullYear(), base.getMonth() + months, base.getDate());
-    return next;
+    return new Date(base.getFullYear(), base.getMonth() + months, base.getDate());
   }
 
+  /* =========================================================
+     THEME TOGGLE (LIGHT / DARK)
+  ========================================================= */
+  function updateThemeUI() {
+    const label = document.getElementById("theme-label");
+    const mobileLabel = document.querySelector(".theme-label-mobile");
+    const desktopBtn = document.getElementById("theme-toggle");
+    const mobileBtn = document.getElementById("mobile-theme-toggle");
+
+    const text = currentTheme === "dark" ? t("theme.dark") : t("theme.light");
+    if (label) label.textContent = text;
+    if (mobileLabel) mobileLabel.textContent = `${t("theme.light")} / ${t("theme.dark")}: ${text}`;
+    [desktopBtn, mobileBtn].forEach((btn) => {
+      if (btn) btn.setAttribute("aria-pressed", String(currentTheme === "dark"));
+    });
+  }
+
+  function applyTheme(theme) {
+    currentTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+    } catch {
+      // Ignore storage errors
+    }
+    updateThemeUI();
+  }
+
+  function initThemeToggle() {
+    let initial = "light";
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") {
+        initial = saved;
+      }
+    } catch {
+      // Default to light mode
+    }
+    applyTheme(initial);
+
+    const toggle = () => applyTheme(currentTheme === "dark" ? "light" : "dark");
+    const desktopBtn = document.getElementById("theme-toggle");
+    const mobileBtn = document.getElementById("mobile-theme-toggle");
+    if (desktopBtn) desktopBtn.addEventListener("click", toggle);
+    if (mobileBtn) mobileBtn.addEventListener("click", toggle);
+  }
+
+  /* =========================================================
+     LANGUAGE SWITCH
+  ========================================================= */
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "vi";
     document.documentElement.setAttribute("lang", currentLang);
@@ -580,7 +691,8 @@
       ["task-title", "planner.titlePlaceholder"],
       ["task-notes", "planner.notesPlaceholder"],
       ["planner-search", "planner.searchPlaceholder"],
-      ["reader-input", "reader.placeholder"]
+      ["reader-input", "reader.placeholder"],
+      ["today-quick-title", "today.quickPlaceholder"]
     ];
     placeholderMap.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -593,6 +705,7 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
+    updateThemeUI();
     updateNavIndicator();
     onLanguageChangedCallbacks.forEach((cb) => cb());
   }
@@ -688,7 +801,7 @@
       el.addEventListener("click", () => setOpen(false));
     });
 
-    const desktopQuery = window.matchMedia("(min-width: 1141px)");
+    const desktopQuery = window.matchMedia("(min-width: 1181px)");
     const handleViewportChange = (e) => {
       if (e.matches) setOpen(false);
     };
@@ -696,13 +809,59 @@
       desktopQuery.addEventListener("change", handleViewportChange);
     } else {
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 1140) setOpen(false);
+        if (window.innerWidth > 1180) setOpen(false);
       });
     }
   }
 
   /* =========================================================
-     PERSONAL SCHEDULE PLANNER (TUẦN TỚI & THÁNG TỚI)
+     MODAL HELPER
+  ========================================================= */
+  function setupModal({ backdropId, closeBtnId, openTriggerSelector, onOpen }) {
+    const backdrop = document.getElementById(backdropId);
+    const closeBtn = document.getElementById(closeBtnId);
+    if (!backdrop || !closeBtn) return null;
+
+    let lastTrigger = null;
+
+    const close = () => {
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+      if (lastTrigger instanceof HTMLElement) {
+        lastTrigger.focus();
+      }
+    };
+
+    const open = (trigger) => {
+      lastTrigger = trigger || null;
+      if (onOpen) onOpen(trigger);
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    };
+
+    if (openTriggerSelector) {
+      document.querySelectorAll(openTriggerSelector).forEach((trigger) => {
+        trigger.addEventListener("click", () => open(trigger));
+      });
+    }
+
+    closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !backdrop.hidden) {
+        close();
+      }
+    });
+
+    return { open, close };
+  }
+
+  /* =========================================================
+     PHYSICAL CALENDAR, TODAY BRIEFING & SCHEDULE PLANNER
   ========================================================= */
   function initSchedulePlanner() {
     const form = document.getElementById("planner-form");
@@ -723,7 +882,7 @@
     const filterButtons = Array.from(document.querySelectorAll(".p-filter-btn"));
     const presetButtons = Array.from(document.querySelectorAll(".quick-chip"));
 
-    const statTotal = document.getElementById("stat-total-tasks");
+    const statToday = document.getElementById("stat-today-tasks");
     const statWeek = document.getElementById("stat-week-tasks");
     const statMonth = document.getElementById("stat-month-tasks");
     const statDone = document.getElementById("stat-done-tasks");
@@ -736,65 +895,140 @@
     const importInput = document.getElementById("planner-import-input");
     const clearDoneBtn = document.getElementById("planner-clear-done");
 
+    // Today banner & modal nodes
+    const todayBannerMonth = document.getElementById("today-banner-month");
+    const todayBannerDay = document.getElementById("today-banner-day");
+    const todayBannerWeekday = document.getElementById("today-banner-weekday");
+    const todayAlertHeadline = document.getElementById("today-alert-headline");
+    const todayAlertPreview = document.getElementById("today-alert-preview");
+    const todayOverdueChip = document.getElementById("today-overdue-chip");
+    const todayBtnBadge = document.getElementById("today-btn-badge");
+    const heroTodayBadge = document.getElementById("hero-today-badge");
+    const openTodayBtn = document.getElementById("open-today-btn");
+    const heroTodayBtn = document.getElementById("hero-today-btn");
+
+    // Today modal internals
+    const todayModalMonth = document.getElementById("today-modal-month");
+    const todayModalDay = document.getElementById("today-modal-day");
+    const todayModalSummary = document.getElementById("today-modal-summary");
+    const todayOverdueBox = document.getElementById("today-overdue-box");
+    const todayModalList = document.getElementById("today-modal-list");
+    const todayQuickForm = document.getElementById("today-quick-form");
+    const todayQuickTitle = document.getElementById("today-quick-title");
+    const todayQuickTime = document.getElementById("today-quick-time");
+    const todayJumpCalBtn = document.getElementById("today-jump-cal-btn");
+
+    // Physical calendar nodes
+    const calMonthTitle = document.getElementById("cal-month-title");
+    const calDaysGrid = document.getElementById("calendar-days-grid");
+    const calPrevBtn = document.getElementById("cal-prev-month");
+    const calNextBtn = document.getElementById("cal-next-month");
+    const calJumpTodayBtn = document.getElementById("cal-jump-today");
+    const selectedDayMonthYear = document.getElementById("selected-day-monthyear");
+    const selectedDayNum = document.getElementById("selected-day-num");
+    const selectedDayRel = document.getElementById("selected-day-rel");
+    const selectedDayWeekday = document.getElementById("selected-day-weekday");
+    const selectedDaySummary = document.getElementById("selected-day-summary");
+    const selectedDayTasksEl = document.getElementById("selected-day-tasks");
+    const focusSelectedDayBtn = document.getElementById("focus-selected-day-form");
+
     if (!form || !listEl || !dateInput) return;
 
+    const getTodayYMD = () => formatDateYMD(new Date());
     let editingId = null;
     let activeFilter = "all";
+    let selectedDateStr = getTodayYMD();
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
 
     const createStarterTasks = () => {
       const now = new Date();
       return [
         {
-          id: "seed-1",
-          title: "Luyện nghe & đọc 2 bài tiếng Anh chuyên ngành CNTT",
-          horizon: "upcoming-weeks",
+          id: "seed-today-1",
+          title: "Ôn luyện nghe & đọc 1 bài Tiếng Anh (dùng Studio bên dưới)",
+          horizon: "this-week",
           priority: "high",
-          date: formatDateYMD(addDays(now, 3)),
-          time: "20:00",
+          date: formatDateYMD(now),
+          time: "09:00",
           category: "english",
-          notes: "Dùng công cụ Đọc Tiếng Anh ngay bên dưới để nghe phát âm chậm rồi tăng tốc.",
+          notes: "Nghe ở tốc độ 0.9x rồi tăng lên 1.1x để luyện phản xạ tự nhiên.",
           done: false,
           createdAt: Date.now()
         },
         {
-          id: "seed-2",
-          title: "Hoàn thiện tính năng & giao diện dự án Portfolio cá nhân",
-          horizon: "upcoming-weeks",
+          id: "seed-today-2",
+          title: "Kiểm tra & cập nhật lịch trình tuần này trên quyển lịch",
+          horizon: "this-week",
           priority: "medium",
-          date: formatDateYMD(addDays(now, 7)),
-          time: "14:00",
-          category: "project",
-          notes: "Kiểm tra responsive trên điện thoại và cập nhật liên kết GitHub.",
+          date: formatDateYMD(now),
+          time: "20:30",
+          category: "personal",
+          notes: "Bấm vào từng ngày trong tháng để ghi chú việc cần làm.",
           done: false,
           createdAt: Date.now() + 1
         },
         {
-          id: "seed-3",
+          id: "seed-week-1",
+          title: "Hoàn thiện tính năng & tối ưu giao diện Portfolio cá nhân",
+          horizon: "upcoming-weeks",
+          priority: "high",
+          date: formatDateYMD(addDays(now, 3)),
+          time: "14:00",
+          category: "project",
+          notes: "Kiểm tra hiển thị Sáng/Tối trên điện thoại và cập nhật GitHub.",
+          done: false,
+          createdAt: Date.now() + 2
+        },
+        {
+          id: "seed-week-2",
+          title: "Thực hành cấu trúc dữ liệu & giải thuật (Tree / Graph)",
+          horizon: "upcoming-weeks",
+          priority: "medium",
+          date: formatDateYMD(addDays(now, 7)),
+          time: "19:30",
+          category: "study",
+          notes: "Hoàn thành 5 bài tập luyện tập cuối tuần.",
+          done: false,
+          createdAt: Date.now() + 3
+        },
+        {
+          id: "seed-month-1",
           title: "Tổng hợp CV & chuẩn bị hồ sơ thực tập tháng tới",
           horizon: "next-month",
           priority: "high",
           date: formatDateYMD(addMonths(now, 1)),
           time: "09:00",
           category: "work",
-          notes: "Cập nhật thêm các mini-project React/Node.js mới nhất.",
+          notes: "Cập nhật thêm các dự án React/Node.js mới nhất.",
           done: false,
-          createdAt: Date.now() + 2
+          createdAt: Date.now() + 4
         }
       ];
     };
 
     const loadTasks = () => {
       try {
-        const raw = localStorage.getItem(PLANNER_STORAGE_KEY);
-        if (raw === null) {
-          const seeded = createStarterTasks();
-          localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(seeded));
-          return seeded;
+        const rawV2 = localStorage.getItem(PLANNER_STORAGE_KEY);
+        if (rawV2 !== null) {
+          const parsed = JSON.parse(rawV2);
+          return Array.isArray(parsed) ? parsed : [];
         }
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+
+        // Preserve any user-created tasks from v1 when upgrading to v2
+        let customFromV1 = [];
+        const rawV1 = localStorage.getItem(PLANNER_STORAGE_KEY_V1);
+        if (rawV1) {
+          const parsedV1 = JSON.parse(rawV1);
+          if (Array.isArray(parsedV1)) {
+            customFromV1 = parsedV1.filter((item) => item && !String(item.id || "").startsWith("seed-"));
+          }
+        }
+        const initial = [...customFromV1, ...createStarterTasks()];
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(initial));
+        return initial;
       } catch {
-        return [];
+        return createStarterTasks();
       }
     };
 
@@ -824,31 +1058,16 @@
       if (msg) feedback.classList.add(isError ? "is-error" : "is-success");
     };
 
-    const updateTodayHeader = () => {
-      if (!todayLabel) return;
+    const inferHorizonFromDate = (ymd) => {
+      const target = parseYMD(ymd);
+      if (!target) return "upcoming-weeks";
       const now = new Date();
-      try {
-        todayLabel.textContent = now.toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN", {
-          weekday: "short",
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric"
-        });
-      } catch {
-        todayLabel.textContent = formatDateYMD(now);
-      }
-    };
-
-    const resetFormMode = () => {
-      editingId = null;
-      form.reset();
-      dateInput.value = formatDateYMD(addDays(new Date(), 3));
-      horizonSelect.value = "upcoming-weeks";
-      prioritySelect.value = "medium";
-      presetButtons.forEach((b) => b.classList.remove("active"));
-      if (formHeading) formHeading.textContent = t("planner.formTitle");
-      if (submitBtn) submitBtn.textContent = t("planner.addBtn");
-      if (cancelEditBtn) cancelEditBtn.hidden = true;
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((target - today) / 86400000);
+      if (diffDays <= 6) return "this-week";
+      if (diffDays <= 24) return "upcoming-weeks";
+      if (diffDays <= 45) return "next-month";
+      return "upcoming-months";
     };
 
     const getHorizonLabel = (h) => {
@@ -879,11 +1098,8 @@
     };
 
     const getCountdownInfo = (ymd, done) => {
-      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
-        return { text: "", cls: "" };
-      }
-      const [y, m, d] = ymd.split("-").map(Number);
-      const target = new Date(y, m - 1, d);
+      const target = parseYMD(ymd);
+      if (!target) return { text: "", cls: "" };
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const diffDays = Math.round((target - today) / 86400000);
@@ -925,9 +1141,8 @@
     };
 
     const formatDisplayDate = (ymd, timeStr) => {
-      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return timeStr || "";
-      const [y, m, d] = ymd.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
+      const dt = parseYMD(ymd);
+      if (!dt) return timeStr || "";
       const formatted = dt.toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN", {
         weekday: "short",
         day: "2-digit",
@@ -935,6 +1150,444 @@
         year: "numeric"
       });
       return timeStr ? `${formatted} · ${timeStr}` : formatted;
+    };
+
+    const sortTasksForDay = (a, b) => {
+      if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+      const tA = a.time || "99:99";
+      const tB = b.time || "99:99";
+      if (tA !== tB) return tA.localeCompare(tB);
+      const prioOrder = { high: 0, medium: 1, low: 2 };
+      return (prioOrder[a.priority] ?? 1) - (prioOrder[b.priority] ?? 1);
+    };
+
+    const resetFormMode = (preserveDate = false) => {
+      editingId = null;
+      const targetDate = preserveDate && dateInput.value ? dateInput.value : selectedDateStr || getTodayYMD();
+      form.reset();
+      dateInput.value = targetDate;
+      horizonSelect.value = inferHorizonFromDate(targetDate);
+      prioritySelect.value = "medium";
+      presetButtons.forEach((b) => b.classList.remove("active"));
+      if (formHeading) formHeading.textContent = t("planner.formTitle");
+      if (submitBtn) submitBtn.textContent = t("planner.addBtn");
+      if (cancelEditBtn) cancelEditBtn.hidden = true;
+    };
+
+    const todayModal = setupModal({
+      backdropId: "today-modal",
+      closeBtnId: "today-modal-close",
+      onOpen: () => {
+        renderTodayModal();
+      }
+    });
+
+    const beginEditTask = (item) => {
+      editingId = item.id;
+      titleInput.value = item.title;
+      horizonSelect.value = item.horizon || inferHorizonFromDate(item.date);
+      prioritySelect.value = item.priority || "medium";
+      dateInput.value = item.date || getTodayYMD();
+      timeInput.value = item.time || "";
+      categorySelect.value = item.category || "study";
+      notesInput.value = item.notes || "";
+      if (formHeading) formHeading.textContent = t("planner.editFormTitle");
+      if (submitBtn) submitBtn.textContent = t("planner.updateBtn");
+      if (cancelEditBtn) cancelEditBtn.hidden = false;
+      setFeedback("");
+
+      const parsed = parseYMD(item.date);
+      if (parsed) {
+        selectedDateStr = item.date;
+        viewYear = parsed.getFullYear();
+        viewMonth = parsed.getMonth();
+        renderAll();
+      }
+      if (todayModal) todayModal.close();
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      titleInput.focus();
+    };
+
+    const createTaskCard = (item, { compact = false } = {}) => {
+      const card = document.createElement("article");
+      card.className = `task-item priority-${item.priority || "medium"}${item.done ? " is-done" : ""}`;
+
+      const main = document.createElement("div");
+      main.className = "task-item-main";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "task-check";
+      checkBtn.setAttribute("aria-label", item.done ? "Đánh dấu chưa xong" : "Đánh dấu hoàn thành");
+      if (item.done) {
+        checkBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+      checkBtn.addEventListener("click", () => {
+        item.done = !item.done;
+        saveTasks();
+        renderAll();
+      });
+
+      const content = document.createElement("div");
+      content.className = "task-content";
+
+      const titleEl = document.createElement("h4");
+      titleEl.className = "task-title";
+      titleEl.textContent = item.time && compact ? `[${item.time}] ${item.title}` : item.title;
+      content.appendChild(titleEl);
+
+      if (item.notes) {
+        const notesEl = document.createElement("p");
+        notesEl.className = "task-notes";
+        notesEl.textContent = item.notes;
+        content.appendChild(notesEl);
+      }
+
+      const badges = document.createElement("div");
+      badges.className = "task-badges";
+
+      if (!compact) {
+        const dateBadge = document.createElement("span");
+        dateBadge.className = "task-badge badge-date";
+        dateBadge.textContent = formatDisplayDate(item.date, item.time);
+        badges.appendChild(dateBadge);
+
+        const cd = getCountdownInfo(item.date, item.done);
+        if (cd.text) {
+          const cdBadge = document.createElement("span");
+          cdBadge.className = `task-badge ${cd.cls}`;
+          cdBadge.textContent = cd.text;
+          badges.appendChild(cdBadge);
+        }
+
+        const horizonBadge = document.createElement("span");
+        horizonBadge.className = "task-badge badge-horizon";
+        horizonBadge.textContent = getHorizonLabel(item.horizon);
+        badges.appendChild(horizonBadge);
+      }
+
+      const catBadge = document.createElement("span");
+      catBadge.className = "task-badge";
+      catBadge.textContent = getCategoryLabel(item.category);
+      badges.appendChild(catBadge);
+
+      const prioBadge = document.createElement("span");
+      prioBadge.className = `task-badge badge-${item.priority || "medium"}`;
+      prioBadge.textContent = getPriorityLabel(item.priority);
+      badges.appendChild(prioBadge);
+
+      content.appendChild(badges);
+      main.appendChild(checkBtn);
+      main.appendChild(content);
+
+      const actions = document.createElement("div");
+      actions.className = "task-actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "task-icon-btn";
+      editBtn.setAttribute("aria-label", "Chỉnh sửa");
+      editBtn.title = currentLang === "en" ? "Edit" : "Sửa";
+      editBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
+      editBtn.addEventListener("click", () => beginEditTask(item));
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "task-icon-btn delete";
+      delBtn.setAttribute("aria-label", "Xóa");
+      delBtn.title = currentLang === "en" ? "Delete" : "Xóa";
+      delBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
+      delBtn.addEventListener("click", () => {
+        tasks = tasks.filter((x) => x.id !== item.id);
+        if (editingId === item.id) resetFormMode(true);
+        saveTasks();
+        renderAll();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      card.appendChild(main);
+      card.appendChild(actions);
+      return card;
+    };
+
+    const renderTodayBriefing = () => {
+      const now = new Date();
+      const todayYMD = formatDateYMD(now);
+      const locale = currentLang === "en" ? "en-GB" : "vi-VN";
+      const weekday = now.toLocaleDateString(locale, { weekday: "long" });
+      const shortWeekday = now.toLocaleDateString(locale, { weekday: "short" });
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+
+      if (todayLabel) {
+        todayLabel.textContent = now.toLocaleDateString(locale, {
+          weekday: "short",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+      if (todayBannerMonth) {
+        todayBannerMonth.textContent = currentLang === "en" ? `M${mm}` : `TH ${mm}`;
+      }
+      if (todayBannerDay) todayBannerDay.textContent = dd;
+      if (todayBannerWeekday) todayBannerWeekday.textContent = shortWeekday;
+      if (todayModalMonth) {
+        todayModalMonth.textContent = currentLang === "en" ? `${mm} / ${yyyy}` : `TH ${mm} / ${yyyy}`;
+      }
+      if (todayModalDay) todayModalDay.textContent = dd;
+
+      const todayTasks = tasks.filter((item) => item.date === todayYMD).sort(sortTasksForDay);
+      const todayPending = todayTasks.filter((item) => !item.done);
+      const todayDoneCount = todayTasks.length - todayPending.length;
+      const overduePending = tasks.filter((item) => item.date && item.date < todayYMD && !item.done);
+
+      const badgeText =
+        todayPending.length > 0
+          ? String(todayPending.length)
+          : todayTasks.length > 0
+            ? "✓"
+            : "0";
+      if (todayBtnBadge) todayBtnBadge.textContent = badgeText;
+      if (heroTodayBadge) heroTodayBadge.textContent = badgeText;
+
+      if (todayOverdueChip) {
+        if (overduePending.length > 0) {
+          todayOverdueChip.hidden = false;
+          todayOverdueChip.textContent =
+            currentLang === "en"
+              ? `Overdue: ${overduePending.length}`
+              : `Chưa xong từ hôm trước: ${overduePending.length}`;
+        } else {
+          todayOverdueChip.hidden = true;
+        }
+      }
+
+      if (todayAlertHeadline) {
+        if (todayTasks.length === 0) {
+          todayAlertHeadline.textContent =
+            currentLang === "en"
+              ? `Today (${weekday}, ${dd}/${mm}): No scheduled tasks yet — click "Today's Tasks" or pick a day to add!`
+              : `Hôm nay (${weekday}, ${dd}/${mm}): Chưa có lịch trình nào — bấm nút bên cạnh để thêm việc ngay!`;
+        } else if (todayPending.length === 0) {
+          todayAlertHeadline.textContent =
+            currentLang === "en"
+              ? `Awesome! All ${todayTasks.length} task(s) for today (${dd}/${mm}) are completed.`
+              : `Tuyệt vời! Bạn đã hoàn thành toàn bộ ${todayTasks.length} việc trong ngày hôm nay (${dd}/${mm}).`;
+        } else {
+          todayAlertHeadline.textContent =
+            currentLang === "en"
+              ? `Today (${weekday}, ${dd}/${mm}): ${todayPending.length} task(s) to do (${todayDoneCount}/${todayTasks.length} done).`
+              : `Hôm nay (${weekday}, ${dd}/${mm}): Bạn còn ${todayPending.length} việc cần làm (${todayDoneCount}/${todayTasks.length} đã xong).`;
+        }
+      }
+
+      if (todayAlertPreview) {
+        todayAlertPreview.innerHTML = "";
+        todayTasks.slice(0, 4).forEach((item) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = `today-preview-pill${item.done ? " is-done" : ""}`;
+          pill.textContent = item.time ? `${item.time} · ${item.title}` : item.title;
+          pill.addEventListener("click", () => {
+            if (todayModal) todayModal.open(pill);
+          });
+          todayAlertPreview.appendChild(pill);
+        });
+      }
+    };
+
+    const renderTodayModal = () => {
+      if (!todayModalList) return;
+      const now = new Date();
+      const todayYMD = formatDateYMD(now);
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+
+      const todayTasks = tasks.filter((item) => item.date === todayYMD).sort(sortTasksForDay);
+      const todayPending = todayTasks.filter((item) => !item.done);
+      const overduePending = tasks.filter((item) => item.date && item.date < todayYMD && !item.done);
+
+      if (todayModalSummary) {
+        todayModalSummary.textContent =
+          currentLang === "en"
+            ? `${dd}/${mm}/${yyyy} · ${todayPending.length} pending out of ${todayTasks.length} total task(s)`
+            : `Ngày ${dd}/${mm}/${yyyy} · Còn ${todayPending.length} / ${todayTasks.length} việc cần hoàn thành`;
+      }
+
+      if (todayOverdueBox) {
+        if (overduePending.length > 0) {
+          todayOverdueBox.hidden = false;
+          todayOverdueBox.textContent =
+            currentLang === "en"
+              ? `Reminder: You also have ${overduePending.length} unfinished task(s) from earlier days.`
+              : `Nhắc nhỏ: Bạn còn ${overduePending.length} việc từ các ngày trước chưa đánh dấu xong.`;
+        } else {
+          todayOverdueBox.hidden = true;
+        }
+      }
+
+      todayModalList.innerHTML = "";
+      if (!todayTasks.length) {
+        const empty = document.createElement("div");
+        empty.className = "day-sheet-empty";
+        empty.textContent = t("today.emptyModal");
+        todayModalList.appendChild(empty);
+        return;
+      }
+
+      todayTasks.forEach((item) => {
+        todayModalList.appendChild(createTaskCard(item, { compact: true }));
+      });
+    };
+
+    const renderCalendarMonth = () => {
+      if (!calDaysGrid || !calMonthTitle) return;
+      const todayYMD = getTodayYMD();
+
+      if (currentLang === "en") {
+        const label = new Date(viewYear, viewMonth, 1).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric"
+        });
+        calMonthTitle.textContent = label;
+      } else {
+        calMonthTitle.textContent = `Tháng ${viewMonth + 1}, ${viewYear}`;
+      }
+
+      // Build map of tasks by date
+      const tasksByDate = new Map();
+      tasks.forEach((item) => {
+        if (!item.date) return;
+        if (!tasksByDate.has(item.date)) tasksByDate.set(item.date, []);
+        tasksByDate.get(item.date).push(item);
+      });
+
+      const firstOfMonth = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      calDaysGrid.innerHTML = "";
+      for (let idx = 0; idx < totalCells; idx += 1) {
+        const cellDate = new Date(viewYear, viewMonth, 1 - startOffset + idx);
+        const cellYMD = formatDateYMD(cellDate);
+        const isOutside = cellDate.getMonth() !== viewMonth;
+        const isToday = cellYMD === todayYMD;
+        const isSelected = cellYMD === selectedDateStr;
+        const dayTasks = (tasksByDate.get(cellYMD) || []).slice().sort(sortTasksForDay);
+        const pending = dayTasks.filter((x) => !x.done);
+
+        const cellBtn = document.createElement("button");
+        cellBtn.type = "button";
+        cellBtn.className = "cal-day-cell";
+        if (isOutside) cellBtn.classList.add("is-outside");
+        if (isToday) cellBtn.classList.add("is-today");
+        if (isSelected) cellBtn.classList.add("is-selected");
+        cellBtn.setAttribute("data-date", cellYMD);
+        cellBtn.setAttribute("aria-pressed", String(isSelected));
+        cellBtn.setAttribute(
+          "aria-label",
+          `${cellDate.getDate()}/${cellDate.getMonth() + 1}/${cellDate.getFullYear()} (${dayTasks.length})`
+        );
+
+        const topRow = document.createElement("div");
+        topRow.className = "cal-day-top";
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "cal-day-num";
+        numSpan.textContent = String(cellDate.getDate());
+        topRow.appendChild(numSpan);
+
+        if (dayTasks.length > 0) {
+          const countSpan = document.createElement("span");
+          countSpan.className = "cal-day-count";
+          countSpan.textContent = pending.length > 0 ? String(pending.length) : "✓";
+          topRow.appendChild(countSpan);
+        }
+        cellBtn.appendChild(topRow);
+
+        if (dayTasks.length > 0) {
+          const dotsRow = document.createElement("div");
+          dotsRow.className = "cal-day-dots";
+          dayTasks.slice(0, 4).forEach((dtTask) => {
+            const dot = document.createElement("span");
+            dot.className = `cal-dot ${dtTask.done ? "done" : dtTask.priority || "medium"}`;
+            dotsRow.appendChild(dot);
+          });
+          cellBtn.appendChild(dotsRow);
+
+          const snippet = document.createElement("div");
+          snippet.className = "cal-day-snippet";
+          snippet.textContent = (pending[0] || dayTasks[0]).title;
+          cellBtn.appendChild(snippet);
+        }
+
+        cellBtn.addEventListener("click", () => {
+          selectedDateStr = cellYMD;
+          viewYear = cellDate.getFullYear();
+          viewMonth = cellDate.getMonth();
+          if (!editingId) {
+            dateInput.value = cellYMD;
+            horizonSelect.value = inferHorizonFromDate(cellYMD);
+            presetButtons.forEach((b) => b.classList.remove("active"));
+          }
+          renderAll();
+        });
+
+        calDaysGrid.appendChild(cellBtn);
+      }
+    };
+
+    const renderSelectedDaySheet = () => {
+      if (!selectedDayTasksEl) return;
+      const dt = parseYMD(selectedDateStr) || new Date();
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const yyyy = dt.getFullYear();
+      const locale = currentLang === "en" ? "en-GB" : "vi-VN";
+
+      if (selectedDayMonthYear) {
+        selectedDayMonthYear.textContent = currentLang === "en" ? `${mm} / ${yyyy}` : `TH ${mm} / ${yyyy}`;
+      }
+      if (selectedDayNum) selectedDayNum.textContent = dd;
+      if (selectedDayWeekday) {
+        selectedDayWeekday.textContent = dt.toLocaleDateString(locale, { weekday: "long" });
+      }
+      if (selectedDayRel) {
+        const cd = getCountdownInfo(selectedDateStr, false);
+        selectedDayRel.textContent = cd.text || `${dd}/${mm}`;
+      }
+
+      const dayTasks = tasks.filter((item) => item.date === selectedDateStr).sort(sortTasksForDay);
+      const pendingCount = dayTasks.filter((item) => !item.done).length;
+
+      if (selectedDaySummary) {
+        if (currentLang === "en") {
+          selectedDaySummary.textContent = `${dayTasks.length} scheduled · ${pendingCount} pending`;
+        } else {
+          selectedDaySummary.textContent = `${dayTasks.length} lịch trình · Còn ${pendingCount} việc chưa xong`;
+        }
+      }
+
+      selectedDayTasksEl.innerHTML = "";
+      if (!dayTasks.length) {
+        const empty = document.createElement("div");
+        empty.className = "day-sheet-empty";
+        empty.textContent = t("cal.dayEmpty");
+        selectedDayTasksEl.appendChild(empty);
+        return;
+      }
+
+      dayTasks.forEach((item) => {
+        selectedDayTasksEl.appendChild(createTaskCard(item, { compact: true }));
+      });
     };
 
     const refreshMonthDropdown = () => {
@@ -962,15 +1615,13 @@
         monthFilter.appendChild(opt);
       });
 
-      if (sortedMonths.includes(currentVal)) {
-        monthFilter.value = currentVal;
-      } else {
-        monthFilter.value = "all";
-      }
+      monthFilter.value = sortedMonths.includes(currentVal) ? currentVal : "all";
     };
 
     const renderStats = () => {
+      const todayYMD = getTodayYMD();
       const total = tasks.length;
+      const todayPendingCount = tasks.filter((item) => !item.done && item.date === todayYMD).length;
       const weekCount = tasks.filter(
         (item) => !item.done && (item.horizon === "this-week" || item.horizon === "upcoming-weeks")
       ).length;
@@ -980,22 +1631,22 @@
       const doneCount = tasks.filter((item) => item.done).length;
       const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
-      if (statTotal) statTotal.textContent = String(total);
+      if (statToday) statToday.textContent = String(todayPendingCount);
       if (statWeek) statWeek.textContent = String(weekCount);
       if (statMonth) statMonth.textContent = String(monthCount);
       if (statDone) statDone.textContent = `${pct}%`;
       if (progressFill) progressFill.style.width = `${pct}%`;
     };
 
-    const renderTasks = () => {
-      renderStats();
-      refreshMonthDropdown();
-
+    const renderTasksList = () => {
+      const todayYMD = getTodayYMD();
       const query = (searchInput?.value || "").trim().toLowerCase();
       const monthVal = monthFilter?.value || "all";
 
       const filtered = tasks
         .filter((item) => {
+          if (activeFilter === "today") return item.date === todayYMD;
+          if (activeFilter === "selected-day") return item.date === selectedDateStr;
           if (activeFilter === "weeks") {
             return item.horizon === "this-week" || item.horizon === "upcoming-weeks";
           }
@@ -1019,7 +1670,9 @@
         })
         .sort((a, b) => {
           if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
-          return (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99");
+          const dateCmp = (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99");
+          if (dateCmp !== 0) return dateCmp;
+          return (a.time || "99:99").localeCompare(b.time || "99:99");
         });
 
       listEl.innerHTML = "";
@@ -1032,125 +1685,24 @@
       }
 
       filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = `task-item priority-${item.priority || "medium"}${item.done ? " is-done" : ""}`;
-
-        const main = document.createElement("div");
-        main.className = "task-item-main";
-
-        const checkBtn = document.createElement("button");
-        checkBtn.type = "button";
-        checkBtn.className = "task-check";
-        checkBtn.setAttribute("aria-label", item.done ? "Đánh dấu chưa xong" : "Đánh dấu hoàn thành");
-        if (item.done) {
-          checkBtn.innerHTML =
-            '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-        }
-        checkBtn.addEventListener("click", () => {
-          item.done = !item.done;
-          saveTasks();
-          renderTasks();
-        });
-
-        const content = document.createElement("div");
-        content.className = "task-content";
-
-        const titleEl = document.createElement("h4");
-        titleEl.className = "task-title";
-        titleEl.textContent = item.title;
-        content.appendChild(titleEl);
-
-        if (item.notes) {
-          const notesEl = document.createElement("p");
-          notesEl.className = "task-notes";
-          notesEl.textContent = item.notes;
-          content.appendChild(notesEl);
-        }
-
-        const badges = document.createElement("div");
-        badges.className = "task-badges";
-
-        const dateBadge = document.createElement("span");
-        dateBadge.className = "task-badge badge-date";
-        dateBadge.textContent = formatDisplayDate(item.date, item.time);
-        badges.appendChild(dateBadge);
-
-        const cd = getCountdownInfo(item.date, item.done);
-        if (cd.text) {
-          const cdBadge = document.createElement("span");
-          cdBadge.className = `task-badge ${cd.cls}`;
-          cdBadge.textContent = cd.text;
-          badges.appendChild(cdBadge);
-        }
-
-        const horizonBadge = document.createElement("span");
-        horizonBadge.className = "task-badge badge-horizon";
-        horizonBadge.textContent = getHorizonLabel(item.horizon);
-        badges.appendChild(horizonBadge);
-
-        const catBadge = document.createElement("span");
-        catBadge.className = "task-badge";
-        catBadge.textContent = getCategoryLabel(item.category);
-        badges.appendChild(catBadge);
-
-        const prioBadge = document.createElement("span");
-        prioBadge.className = `task-badge badge-${item.priority || "medium"}`;
-        prioBadge.textContent = getPriorityLabel(item.priority);
-        badges.appendChild(prioBadge);
-
-        content.appendChild(badges);
-        main.appendChild(checkBtn);
-        main.appendChild(content);
-
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "task-icon-btn";
-        editBtn.setAttribute("aria-label", "Chỉnh sửa");
-        editBtn.title = "Sửa";
-        editBtn.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
-        editBtn.addEventListener("click", () => {
-          editingId = item.id;
-          titleInput.value = item.title;
-          horizonSelect.value = item.horizon || "upcoming-weeks";
-          prioritySelect.value = item.priority || "medium";
-          dateInput.value = item.date || formatDateYMD(new Date());
-          timeInput.value = item.time || "";
-          categorySelect.value = item.category || "study";
-          notesInput.value = item.notes || "";
-          if (formHeading) formHeading.textContent = t("planner.editFormTitle");
-          if (submitBtn) submitBtn.textContent = t("planner.updateBtn");
-          if (cancelEditBtn) cancelEditBtn.hidden = false;
-          setFeedback("");
-          titleInput.focus();
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "task-icon-btn delete";
-        delBtn.setAttribute("aria-label", "Xóa");
-        delBtn.title = "Xóa";
-        delBtn.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
-        delBtn.addEventListener("click", () => {
-          tasks = tasks.filter((x) => x.id !== item.id);
-          if (editingId === item.id) resetFormMode();
-          saveTasks();
-          renderTasks();
-        });
-
-        actions.appendChild(editBtn);
-        actions.appendChild(delBtn);
-
-        card.appendChild(main);
-        card.appendChild(actions);
-        listEl.appendChild(card);
+        listEl.appendChild(createTaskCard(item, { compact: false }));
       });
     };
 
+    const renderAll = () => {
+      renderTodayBriefing();
+      renderStats();
+      refreshMonthDropdown();
+      renderCalendarMonth();
+      renderSelectedDaySheet();
+      renderTasksList();
+      const todayBackdrop = document.getElementById("today-modal");
+      if (todayBackdrop && !todayBackdrop.hidden) {
+        renderTodayModal();
+      }
+    };
+
+    // Quick preset buttons on form
     presetButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const preset = btn.dataset.preset;
@@ -1177,12 +1729,118 @@
           horizon = "upcoming-months";
         }
 
-        dateInput.value = formatDateYMD(targetDate);
+        const ymd = formatDateYMD(targetDate);
+        dateInput.value = ymd;
         horizonSelect.value = horizon;
+        selectedDateStr = ymd;
+        viewYear = targetDate.getFullYear();
+        viewMonth = targetDate.getMonth();
         presetButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        renderAll();
       });
     });
 
+    // Calendar navigation
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener("click", () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendarMonth();
+      });
+    }
+
+    if (calNextBtn) {
+      calNextBtn.addEventListener("click", () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendarMonth();
+      });
+    }
+
+    if (calJumpTodayBtn) {
+      calJumpTodayBtn.addEventListener("click", () => {
+        const now = new Date();
+        selectedDateStr = formatDateYMD(now);
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        if (!editingId) {
+          dateInput.value = selectedDateStr;
+          horizonSelect.value = "this-week";
+        }
+        renderAll();
+      });
+    }
+
+    if (focusSelectedDayBtn) {
+      focusSelectedDayBtn.addEventListener("click", () => {
+        if (!editingId) {
+          dateInput.value = selectedDateStr;
+          horizonSelect.value = inferHorizonFromDate(selectedDateStr);
+        }
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        titleInput.focus();
+      });
+    }
+
+    // Open Today's Tasks popup button (Hero + Banner)
+    [openTodayBtn, heroTodayBtn].forEach((btn) => {
+      if (btn && todayModal) {
+        btn.addEventListener("click", () => todayModal.open(btn));
+      }
+    });
+
+    if (todayJumpCalBtn) {
+      todayJumpCalBtn.addEventListener("click", () => {
+        const now = new Date();
+        selectedDateStr = formatDateYMD(now);
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        if (!editingId) dateInput.value = selectedDateStr;
+        if (todayModal) todayModal.close();
+        renderAll();
+        const calBook = document.getElementById("calendar-book");
+        if (calBook) calBook.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    if (todayQuickForm && todayQuickTitle) {
+      todayQuickForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = todayQuickTitle.value.trim();
+        if (!val) {
+          todayQuickTitle.focus();
+          return;
+        }
+        const todayYMD = getTodayYMD();
+        tasks.unshift({
+          id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title: val,
+          horizon: "this-week",
+          priority: "high",
+          date: todayYMD,
+          time: todayQuickTime ? todayQuickTime.value : "",
+          category: "personal",
+          notes: "",
+          done: false,
+          createdAt: Date.now()
+        });
+        saveTasks();
+        todayQuickForm.reset();
+        selectedDateStr = todayYMD;
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        renderAll();
+      });
+    }
+
+    // Main Add / Edit form submission
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const title = titleInput.value.trim();
@@ -1216,14 +1874,21 @@
         setFeedback(t("planner.savedMsg"));
       }
 
+      const targetParsed = parseYMD(date);
+      if (targetParsed) {
+        selectedDateStr = date;
+        viewYear = targetParsed.getFullYear();
+        viewMonth = targetParsed.getMonth();
+      }
+
       saveTasks();
-      resetFormMode();
-      renderTasks();
+      resetFormMode(true);
+      renderAll();
     });
 
     if (cancelEditBtn) {
       cancelEditBtn.addEventListener("click", () => {
-        resetFormMode();
+        resetFormMode(true);
         setFeedback("");
       });
     }
@@ -1232,12 +1897,12 @@
       btn.addEventListener("click", () => {
         activeFilter = btn.dataset.pfilter || "all";
         filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-        renderTasks();
+        renderTasksList();
       });
     });
 
-    if (searchInput) searchInput.addEventListener("input", renderTasks);
-    if (monthFilter) monthFilter.addEventListener("change", renderTasks);
+    if (searchInput) searchInput.addEventListener("input", renderTasksList);
+    if (monthFilter) monthFilter.addEventListener("change", renderTasksList);
 
     if (editFocusBtn && focusTextEl) {
       editFocusBtn.addEventListener("click", () => {
@@ -1257,7 +1922,7 @@
       clearDoneBtn.addEventListener("click", () => {
         tasks = tasks.filter((item) => !item.done);
         saveTasks();
-        renderTasks();
+        renderAll();
       });
     }
 
@@ -1288,9 +1953,9 @@
             .map((item, idx) => ({
               id: String(item.id || `imp-${Date.now()}-${idx}`),
               title: item.title.trim(),
-              horizon: item.horizon || "upcoming-weeks",
+              horizon: item.horizon || inferHorizonFromDate(item.date),
               priority: item.priority || "medium",
-              date: item.date || formatDateYMD(new Date()),
+              date: item.date || getTodayYMD(),
               time: item.time || "",
               category: item.category || "personal",
               notes: typeof item.notes === "string" ? item.notes : "",
@@ -1299,7 +1964,7 @@
             }));
           tasks = valid;
           saveTasks();
-          renderTasks();
+          renderAll();
           setFeedback(t("planner.importedMsg"));
         } catch {
           setFeedback(t("planner.importErr"), true);
@@ -1310,19 +1975,18 @@
     }
 
     loadFocus();
-    resetFormMode();
-    updateTodayHeader();
-    renderTasks();
+    dateInput.value = selectedDateStr;
+    horizonSelect.value = inferHorizonFromDate(selectedDateStr);
+    renderAll();
 
     onLanguageChangedCallbacks.push(() => {
-      updateTodayHeader();
       if (formHeading) {
         formHeading.textContent = editingId ? t("planner.editFormTitle") : t("planner.formTitle");
       }
       if (submitBtn) {
         submitBtn.textContent = editingId ? t("planner.updateBtn") : t("planner.addBtn");
       }
-      renderTasks();
+      renderAll();
     });
   }
 
@@ -1751,11 +2415,7 @@
 
     try {
       const savedText = localStorage.getItem(READER_STORAGE_KEY);
-      if (savedText !== null) {
-        inputEl.value = savedText;
-      } else {
-        inputEl.value = SAMPLE_TEXT;
-      }
+      inputEl.value = savedText !== null ? savedText : SAMPLE_TEXT;
     } catch {
       inputEl.value = SAMPLE_TEXT;
     }
@@ -1842,50 +2502,7 @@
     });
   }
 
-  function setupModal({ backdropId, closeBtnId, openTriggerSelector, onOpen }) {
-    const backdrop = document.getElementById(backdropId);
-    const closeBtn = document.getElementById(closeBtnId);
-    if (!backdrop || !closeBtn) return null;
-
-    let lastTrigger = null;
-
-    const close = () => {
-      backdrop.hidden = true;
-      document.body.style.overflow = "";
-      if (lastTrigger instanceof HTMLElement) {
-        lastTrigger.focus();
-      }
-    };
-
-    const open = (trigger) => {
-      lastTrigger = trigger || null;
-      if (onOpen) onOpen(trigger);
-      backdrop.hidden = false;
-      document.body.style.overflow = "hidden";
-      closeBtn.focus();
-    };
-
-    if (openTriggerSelector) {
-      document.querySelectorAll(openTriggerSelector).forEach((trigger) => {
-        trigger.addEventListener("click", () => open(trigger));
-      });
-    }
-
-    closeBtn.addEventListener("click", close);
-    backdrop.addEventListener("click", (event) => {
-      if (event.target === backdrop) close();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !backdrop.hidden) {
-        close();
-      }
-    });
-
-    return { open, close };
-  }
-
-  function initModals() {
+  function initPortfolioModals() {
     const modalMeta = document.getElementById("modal-meta");
     const modalTitle = document.getElementById("modal-title");
     const modalSummary = document.getElementById("modal-summary");
@@ -2000,6 +2617,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     initLanguageSwitch();
     initHeaderAndNav();
     initMobileDrawer();
@@ -2007,7 +2625,7 @@
     initEnglishReader();
     initStickyDeckAndParallax();
     initProjectFilters();
-    initModals();
+    initPortfolioModals();
     initCopyEmail();
     initContactForm();
     initFooterYear();

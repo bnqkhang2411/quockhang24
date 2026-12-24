@@ -1,32 +1,42 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Không gian cá nhân &amp; Portfolio của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu tuần/tháng, Studio đọc tiếng Anh không giới hạn số từ và dự án Web.">
+  <meta name="description" content="Không gian cá nhân &amp; Portfolio của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu vật lý thông báo việc hôm nay, Studio đọc tiếng Anh không giới hạn số từ và dự án Web.">
   <title>quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="quockhang">
   <meta property="og:url" content="https://quockhang-portfolio.vercel.app/">
   <meta property="og:title" content="quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace">
-  <meta property="og:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu công việc, công cụ đọc văn bản tiếng Anh và dự án Web.">
+  <meta property="og:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu hàng ngày, công cụ đọc tiếng Anh không giới hạn và dự án Web.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace">
-  <meta name="twitter:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu công việc, công cụ đọc văn bản tiếng Anh và dự án Web.">
+  <meta name="twitter:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu hàng ngày, công cụ đọc tiếng Anh không giới hạn và dự án Web.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("quockhang-theme-v1");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
 
-  <!-- Lớp nền tối rực rỡ (Vibrant Ambient Background) -->
+  <!-- Lớp nền đại dương nổi bật (Ocean Blue Ambient Background) -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-blob blob-teal"></div>
-    <div class="ambient-blob blob-amber"></div>
+    <div class="ambient-blob blob-ocean"></div>
+    <div class="ambient-blob blob-azure"></div>
     <div class="ambient-blob blob-deep"></div>
     <div class="ambient-grid"></div>
     <div class="ambient-vignette"></div>
@@ -51,6 +61,23 @@
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle"
+          aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
+          title="Đổi giao diện Sáng / Tối"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">Tối</span>
+        </button>
+
         <div class="lang-switch" role="group" aria-label="Chuyển đổi ngôn ngữ">
           <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -98,10 +125,27 @@
         <a href="#contact" data-i18n="nav.contact">LIÊN HỆ</a>
       </nav>
       <div class="mobile-drawer-footer">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="mobile-theme-toggle"
+          aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <span class="theme-label-mobile">Sáng / Tối</span>
+        </button>
+
         <div class="lang-switch lang-switch-mobile" role="group" aria-label="Ngôn ngữ">
           <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
+
         <button type="button" class="nav-resume-btn mobile-resume-btn" id="open-resume-mobile-btn">
           <span data-i18n="nav.cv">XEM CV</span>
         </button>
@@ -141,7 +185,7 @@
           <h2 class="hero-name">Bùi Nguyễn Quốc Khang</h2>
 
           <p class="hero-description-text" data-i18n="hero.bio">
-            Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện nổi bật, tốc độ cao, quản lý lịch biểu cá nhân và công cụ luyện nghe Tiếng Anh thông minh.
+            Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và công cụ luyện nghe Tiếng Anh không giới hạn.
           </p>
 
           <div class="hero-cta-group">
@@ -152,22 +196,25 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span data-i18n="hero.ctaPlanner">Lịch biểu tuần &amp; tháng</span>
+              <span data-i18n="hero.ctaPlanner">Mở quyển lịch</span>
             </a>
-            <a href="#english-reader" class="hero-resume-btn hero-btn-amber">
+
+            <button type="button" class="hero-resume-btn hero-btn-amber" id="hero-today-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span data-i18n="hero.ctaToday">Việc hôm nay</span>
+              <span class="btn-count-pill" id="hero-today-badge">0</span>
+            </button>
+
+            <a href="#english-reader" class="hero-resume-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
               </svg>
               <span data-i18n="hero.ctaReader">Đọc Tiếng Anh</span>
-            </a>
-            <a href="#projects" class="hero-resume-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              <span data-i18n="hero.ctaProjects">Xem dự án</span>
             </a>
           </div>
 
@@ -204,7 +251,7 @@
           <div class="portrait-ring" aria-hidden="true"></div>
 
           <figure class="hero-portrait-figure">
-            <img src="hero-portrait.jpg?v=1" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
+            <img src="hero-portrait.png?v=4" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
           </figure>
 
           <div class="hero-right-content" aria-hidden="true">
@@ -215,7 +262,7 @@
         </div>
       </div>
 
-      <a href="#planner" class="scroll-indicator" aria-label="Cuộn xuống Lịch biểu cá nhân">
+      <a href="#planner" class="scroll-indicator" aria-label="Cuộn xuống Quyển lịch cá nhân">
         <span class="scroll-mouse" aria-hidden="true">
           <span class="scroll-wheel"></span>
         </span>
@@ -223,26 +270,63 @@
       </a>
     </section>
 
-    <!-- 02. PERSONAL SCHEDULE PLANNER (TUẦN TỚI & THÁNG TỚI) -->
+    <!-- 02. PHYSICAL CALENDAR BOOK & PERSONAL SCHEDULE PLANNER -->
     <section class="workspace-section planner-section" id="planner">
-      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">PLANNER</div>
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">CALENDAR</div>
 
       <div class="section-container">
         <div class="section-head-split">
           <div>
             <span class="section-tagline" data-i18n="planner.eyebrow">// KHÔNG GIAN CÁ NHÂN HÓA</span>
-            <h2 class="section-title" data-i18n="planner.title">Lịch biểu Tuần &amp; Tháng tới</h2>
+            <h2 class="section-title" data-i18n="planner.title">Quyển Lịch &amp; Thông Báo Hàng Ngày</h2>
             <p class="section-lead" data-i18n="planner.subtitle">
-              Ghi chú, sắp xếp và theo dõi toàn bộ kế hoạch học tập, dự án và công việc cá nhân trong những tuần tới và tháng tới. Dữ liệu tự động lưu trên trình duyệt của bạn.
+              Theo dõi hôm nay có lịch gì, bấm chọn bất kỳ ngày nào trong quyển lịch tháng để xem hoặc cập nhật việc cần làm cho hôm nay, các tuần tới và các tháng tới.
             </p>
           </div>
 
           <div class="workspace-user-pill">
-            <img src="avatar-thumb.jpg?v=1" alt="Quốc Khang" class="workspace-user-avatar">
+            <div class="workspace-avatar-wrap">
+              <img src="avatar-thumb.png?v=1" alt="Quốc Khang" class="workspace-user-avatar">
+            </div>
             <div class="workspace-user-meta">
               <strong>Bùi Nguyễn Quốc Khang</strong>
               <span id="planner-today-label">Hôm nay</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Bảng Thông Báo Hôm Nay + Nút bấm xem việc cần làm hôm nay -->
+        <div class="today-alert-banner" id="today-alert-banner">
+          <div class="today-tearoff-mini" aria-hidden="true">
+            <span class="tearoff-month" id="today-banner-month">TH 12</span>
+            <strong class="tearoff-day" id="today-banner-day">25</strong>
+            <span class="tearoff-weekday" id="today-banner-weekday">Thứ 6</span>
+          </div>
+
+          <div class="today-alert-content">
+            <div class="today-alert-top">
+              <span class="today-live-badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="today.badge">THÔNG BÁO HÔM NAY</span>
+              </span>
+              <span class="today-overdue-chip" id="today-overdue-chip" hidden></span>
+            </div>
+            <h3 class="today-alert-headline" id="today-alert-headline">Đang kiểm tra lịch hôm nay...</h3>
+            <div class="today-alert-preview" id="today-alert-preview"></div>
+          </div>
+
+          <div class="today-alert-action">
+            <button type="button" class="btn-today-notify" id="open-today-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 16l2 2 4-4"></path>
+              </svg>
+              <span data-i18n="today.openBtn">Việc cần làm hôm nay</span>
+              <span class="today-btn-badge" id="today-btn-badge">0</span>
+            </button>
           </div>
         </div>
 
@@ -258,8 +342,8 @@
 
           <div class="planner-stats">
             <article class="p-stat-card stat-cyan">
-              <span class="p-stat-label" data-i18n="planner.statTotal">Tổng kế hoạch</span>
-              <strong id="stat-total-tasks">0</strong>
+              <span class="p-stat-label" data-i18n="planner.statToday">Hôm nay</span>
+              <strong id="stat-today-tasks">0</strong>
             </article>
             <article class="p-stat-card stat-teal">
               <span class="p-stat-label" data-i18n="planner.statWeeks">Các tuần tới</span>
@@ -282,11 +366,79 @@
           </div>
         </div>
 
-        <!-- Bố cục 2 cột: Form thêm lịch + Danh sách lịch biểu -->
+        <!-- QUYỂN LỊCH VẬT LÝ TƯƠNG TÁC -->
+        <div class="calendar-book-card" id="calendar-book">
+          <div class="calendar-spiral" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="calendar-book-layout">
+            <!-- Bên trái: Quyển lịch tháng -->
+            <div class="calendar-month-pane">
+              <div class="calendar-book-header">
+                <div class="cal-title-group">
+                  <span class="cal-eyebrow" data-i18n="cal.eyebrow">QUYỂN LỊCH THÁNG</span>
+                  <h3 class="cal-month-title" id="cal-month-title">Tháng 12, 2026</h3>
+                </div>
+
+                <div class="cal-nav-controls">
+                  <button type="button" class="cal-nav-btn" id="cal-prev-month" aria-label="Tháng trước" title="Tháng trước">&lsaquo;</button>
+                  <button type="button" class="cal-today-jump" id="cal-jump-today" data-i18n="cal.jumpToday">Hôm nay</button>
+                  <button type="button" class="cal-nav-btn" id="cal-next-month" aria-label="Tháng sau" title="Tháng sau">&rsaquo;</button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span data-i18n="cal.mon">T2</span>
+                <span data-i18n="cal.tue">T3</span>
+                <span data-i18n="cal.wed">T4</span>
+                <span data-i18n="cal.thu">T5</span>
+                <span data-i18n="cal.fri">T6</span>
+                <span data-i18n="cal.sat">T7</span>
+                <span data-i18n="cal.sun">CN</span>
+              </div>
+
+              <div class="calendar-days-grid" id="calendar-days-grid" role="grid" aria-label="Lịch tháng tương tác"></div>
+
+              <div class="calendar-legend">
+                <span class="legend-item"><i class="legend-dot dot-today"></i><span data-i18n="cal.legendToday">Hôm nay</span></span>
+                <span class="legend-item"><i class="legend-dot dot-high"></i><span data-i18n="cal.legendHigh">Ưu tiên cao</span></span>
+                <span class="legend-item"><i class="legend-dot dot-normal"></i><span data-i18n="cal.legendNormal">Có lịch</span></span>
+                <span class="legend-item"><i class="legend-dot dot-done"></i><span data-i18n="cal.legendDone">Xong hết</span></span>
+              </div>
+            </div>
+
+            <!-- Bên phải: Trang lịch của ngày đang chọn -->
+            <div class="calendar-day-sheet">
+              <div class="day-sheet-header">
+                <div class="day-sheet-tearoff">
+                  <span class="sheet-month" id="selected-day-monthyear">TH 12 / 2026</span>
+                  <strong class="sheet-num" id="selected-day-num">25</strong>
+                </div>
+                <div class="day-sheet-meta">
+                  <span class="day-sheet-rel" id="selected-day-rel">Hôm nay</span>
+                  <h4 id="selected-day-weekday">Thứ Sáu</h4>
+                  <p id="selected-day-summary">0 việc trong ngày này</p>
+                </div>
+              </div>
+
+              <div class="day-sheet-list" id="selected-day-tasks" aria-live="polite"></div>
+
+              <div class="day-sheet-actions">
+                <button type="button" class="btn-submit btn-day-add" id="focus-selected-day-form" data-i18n="cal.addForDay">
+                  + Thêm / Cập nhật việc cho ngày này
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bố cục 2 cột: Form thêm/cập nhật lịch + Danh sách kế hoạch tuần/tháng -->
         <div class="planner-grid">
           <form class="planner-form-card" id="planner-form" novalidate>
             <div class="planner-form-head">
-              <h3 id="planner-form-heading" data-i18n="planner.formTitle">Thêm lịch biểu mới</h3>
+              <h3 id="planner-form-heading" data-i18n="planner.formTitle">Thêm / Cập nhật lịch biểu</h3>
               <span class="planner-auto-badge" data-i18n="planner.autoSaved">Tự động lưu</span>
             </div>
 
@@ -366,6 +518,8 @@
             <div class="planner-toolbar">
               <div class="planner-filter-tabs" role="tablist" aria-label="Lọc lịch biểu">
                 <button type="button" class="p-filter-btn active" data-pfilter="all" data-i18n="planner.fAll">Tất cả</button>
+                <button type="button" class="p-filter-btn" data-pfilter="today" data-i18n="planner.fToday">Hôm nay</button>
+                <button type="button" class="p-filter-btn" data-pfilter="selected-day" data-i18n="planner.fSelected">Ngày đang chọn</button>
                 <button type="button" class="p-filter-btn" data-pfilter="weeks" data-i18n="planner.fWeeks">Tuần tới</button>
                 <button type="button" class="p-filter-btn" data-pfilter="months" data-i18n="planner.fMonths">Tháng tới</button>
                 <button type="button" class="p-filter-btn" data-pfilter="high" data-i18n="planner.fHigh">Ưu tiên cao</button>
@@ -402,7 +556,7 @@
       <div class="section-container">
         <div class="section-head-split">
           <div>
-            <span class="section-tagline tagline-amber" data-i18n="reader.eyebrow">// STUDIO LUYỆN NGHE &amp; PHÁT ÂM</span>
+            <span class="section-tagline tagline-accent" data-i18n="reader.eyebrow">// STUDIO LUYỆN NGHE &amp; PHÁT ÂM</span>
             <h2 class="section-title" data-i18n="reader.title">Đọc Văn Bản Tiếng Anh</h2>
             <p class="section-lead" data-i18n="reader.subtitle">
               Nhập hoặc dán bất kỳ đoạn văn, bài báo hay tài liệu tiếng Anh dài bao nhiêu cũng được — hệ thống tự chia câu thông minh để đọc liên tục không bị ngắt và không giới hạn số từ.
@@ -550,7 +704,7 @@
           <div class="about-portrait">
             <div class="about-profile-card">
               <div class="about-monogram-badge about-avatar-badge">
-                <img src="avatar-thumb.jpg?v=1" alt="Bùi Nguyễn Quốc Khang">
+                <img src="avatar-thumb.png?v=1" alt="Bùi Nguyễn Quốc Khang">
               </div>
               <p class="about-card-name">Bùi Nguyễn Quốc Khang</p>
               <p class="about-card-sub" data-i18n="about.cardRole">Sinh viên CNTT &amp; Web Developer</p>
@@ -929,11 +1083,11 @@
               </div>
               <div class="app-tags">
                 <span class="tag-teal">HTML5 &amp; CSS3</span>
-                <span class="tag-teal">Glassmorphism</span>
+                <span class="tag-teal">Light &amp; Dark UI</span>
                 <span class="tag-muted">Responsive UI</span>
               </div>
               <p data-i18n="apps.a1Desc">
-                Thiết kế và tối ưu portfolio cá nhân theo phong cách Dark Glassmorphism hiện đại, hỗ trợ song ngữ VI/EN và hiệu ứng cuộn mượt.
+                Thiết kế và tối ưu portfolio cá nhân theo tone Xanh Nước Biển hỗ trợ chế độ Sáng/Tối, song ngữ VI/EN và công cụ lịch biểu cá nhân.
               </p>
             </article>
 
@@ -1204,6 +1358,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Thông Báo Việc Cần Làm Hôm Nay -->
+  <div class="modal-backdrop" id="today-modal" hidden>
+    <div class="modal-dialog modal-today" role="dialog" aria-modal="true" aria-labelledby="today-modal-title">
+      <button type="button" class="modal-close" id="today-modal-close" aria-label="Đóng bảng việc hôm nay">&times;</button>
+
+      <div class="today-modal-header">
+        <div class="today-modal-tearoff">
+          <span id="today-modal-month">TH 12 / 2026</span>
+          <strong id="today-modal-day">25</strong>
+        </div>
+        <div>
+          <span class="modal-eyebrow" data-i18n="today.modalEyebrow">THÔNG BÁO LỊCH HÔM NAY</span>
+          <h2 id="today-modal-title">Việc cần làm hôm nay</h2>
+          <p class="today-modal-sub" id="today-modal-summary"></p>
+        </div>
+      </div>
+
+      <div class="today-overdue-box" id="today-overdue-box" hidden></div>
+
+      <div class="today-modal-list" id="today-modal-list"></div>
+
+      <form class="today-quick-form" id="today-quick-form" novalidate>
+        <input
+          type="text"
+          id="today-quick-title"
+          placeholder="Nhập nhanh việc cần làm cho hôm nay..."
+          aria-label="Nhập nhanh việc cần làm cho hôm nay"
+          required
+        >
+        <input type="time" id="today-quick-time" aria-label="Giờ dự kiến">
+        <button type="submit" class="btn-modal-primary" data-i18n="today.quickAdd">+ Thêm</button>
+      </form>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-secondary" id="today-jump-cal-btn" data-i18n="today.jumpCal">Xem trên quyển lịch</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal chi tiết dự án -->
   <div class="modal-backdrop" id="project-modal" hidden>
