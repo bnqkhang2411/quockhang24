@@ -5,12 +5,15 @@
   const PLANNER_STORAGE_KEY = "quockhang-planner-tasks-v2";
   const FOCUS_STORAGE_KEY = "quockhang-planner-focus-v1";
   const READER_STORAGE_KEY = "quockhang-reader-text-v1";
+  const CASHFLOW_STORAGE_KEY = "quockhang-cashflow-v1";
+  const CASHFLOW_BUDGET_KEY = "quockhang-cashflow-budget-v1";
 
   const TRANSLATIONS = {
     vi: {
       skip: "Chuyển đến nội dung chính",
       "nav.home": "TRANG CHỦ",
       "nav.planner": "LỊCH BIỂU",
+      "nav.cashflow": "DÒNG TIỀN",
       "nav.reader": "ĐỌC TIẾNG ANH",
       "nav.about": "GIỚI THIỆU",
       "nav.projects": "DỰ ÁN",
@@ -19,6 +22,8 @@
       "nav.cv": "XEM CV",
       "theme.light": "Sáng",
       "theme.dark": "Tối",
+      "device.laptop": "Laptop",
+      "device.mobile": "Điện thoại",
       "hero.badge1": "2+ năm thực hành Web",
       "hero.badge2": "Không gian cá nhân & Công cụ",
       "hero.greeting1": "Xin chào,",
@@ -27,6 +32,7 @@
         "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và công cụ luyện nghe Tiếng Anh không giới hạn.",
       "hero.ctaPlanner": "Mở quyển lịch",
       "hero.ctaToday": "Việc hôm nay",
+      "hero.ctaCashflow": "Quản lý dòng tiền",
       "hero.ctaReader": "Đọc Tiếng Anh",
       "hero.scroll": "CUỘN XUỐNG",
       "planner.eyebrow": "// KHÔNG GIAN CÁ NHÂN HÓA",
@@ -55,7 +61,81 @@
       "cal.legendNormal": "Có lịch",
       "cal.legendDone": "Xong hết",
       "cal.addForDay": "+ Thêm / Cập nhật việc cho ngày này",
+      "cal.importForDay": "Tải ảnh lịch thi / tệp tự điền",
       "cal.dayEmpty": "Chưa có việc nào trong ngày này. Bấm nút bên dưới để thêm hoặc cập nhật!",
+      "import.tag": "NHẬN DIỆN ẢNH (OCR ĐA FONT) & TỆP",
+      "import.title": "Thêm / Cập nhật nhanh từ Ảnh hoặc Tệp",
+      "import.pasteImgBtn": "Dán ảnh",
+      "import.pasteToggle": "Dán chữ",
+      "import.dropTitle": "Chọn / kéo thả Ảnh lịch thi, thông báo hoặc Tệp lịch",
+      "import.dropHint": "Nhận dạng mọi font chữ trong ảnh (PNG, JPG, WEBP), .docx, .xlsx, .csv, .ics, .txt, .pdf — hoặc bấm Ctrl+V dán ảnh",
+      "import.rawTextToggle": "Xem / sửa chữ đọc được từ ảnh",
+      "import.reparseBtn": "Phân tích lại chữ này",
+      "import.pastePlaceholder": "Ví dụ:\n26/12/2026 09:00 - Nộp báo cáo đồ án (Ưu tiên cao)\nNgày mai 19:30 - Ôn luyện nghe Tiếng Anh",
+      "import.parseBtn": "Phân tích & nhận diện",
+      "import.clearBtn": "Đóng",
+      "import.applyBtn": "Điền & Lưu các mục đã chọn vào lịch",
+      "import.fillOne": "Điền lên form",
+      "import.modeAdd": "Thêm mới",
+      "import.modeUpdate": "Cập nhật trùng",
+      "import.emptyErr": "Chưa tìm thấy công việc nào hợp lệ trong nội dung hoặc ảnh. Bạn có thể mở 'Xem / sửa chữ đọc được' để chỉnh lại nhanh rồi bấm Phân tích lại!",
+      "import.ocrOfflineErr": "Không thể tải bộ nhận dạng OCR (kiểm tra kết nối mạng tới cdn.jsdelivr.net hoặc bấm 'Dán chữ' để nhập nhanh).",
+      "import.ocrNoImageClip": "Trong clipboard hiện chưa có ảnh — hãy chụp ảnh màn hình / sao chép ảnh rồi bấm Ctrl+V vào khung này!",
+      "import.pdfScannedErr": "Tệp PDF này là ảnh scan hoặc mã hóa phông chữ đặc biệt — hãy chụp màn hình gửi lên bằng mục Ảnh hoặc lưu dạng .txt/.docx/.csv.",
+      "import.appliedMsg": "Đã tự động điền {add} việc mới và cập nhật {upd} việc vào lịch!",
+      "import.filledOneMsg": "Đã tự động nhận diện thông tin và điền ngày, giờ, nội dung công việc lên biểu mẫu!",
+      "cf.eyebrow": "// TÀI CHÍNH CÁ NHÂN",
+      "cf.title": "Quản Lý Dòng Tiền & Chi Tiêu",
+      "cf.subtitle":
+        "Ghi lại từng khoản đã chi trong ngày hoặc trong tháng — hệ thống tự động cộng tổng số tiền bạn đã sử dụng, phân loại theo danh mục và theo dõi hạn mức chi tiêu.",
+      "cf.setBudgetBtn": "Đặt hạn mức tháng",
+      "cf.kpiToday": "Đã chi hôm nay",
+      "cf.kpiMonth": "Đã chi tháng này",
+      "cf.kpiAll": "Tổng tiền đã sử dụng",
+      "cf.kpiBudget": "Hạn mức & Còn lại tháng này",
+      "cf.formTitle": "Ghi khoản chi tiêu mới",
+      "cf.editFormTitle": "Chỉnh sửa khoản chi",
+      "cf.labelAmount": "Số tiền đã chi (VNĐ) *",
+      "cf.amountPlaceholder": "Ví dụ: 50000, 150.000 hoặc 50k",
+      "cf.labelTitle": "Chi cho việc gì *",
+      "cf.titlePlaceholder": "Ví dụ: Cơm trưa, Đổ xăng, Mua giáo trình...",
+      "cf.labelDate": "Ngày chi *",
+      "cf.labelCategory": "Danh mục",
+      "cf.labelMethod": "Hình thức",
+      "cf.labelNote": "Ghi chú (tuỳ chọn)",
+      "cf.notePlaceholder": "Ví dụ: Tiền mặt, Momo...",
+      "cf.addBtn": "+ Ghi khoản đã chi",
+      "cf.updateBtn": "Cập nhật khoản chi",
+      "cf.catFood": "Ăn uống",
+      "cf.catTransport": "Di chuyển / Xăng",
+      "cf.catStudy": "Học tập / Công việc",
+      "cf.catShopping": "Mua sắm",
+      "cf.catBills": "Hóa đơn / Nhà ở",
+      "cf.catHealth": "Sức khỏe",
+      "cf.catFun": "Giải trí",
+      "cf.catOther": "Khác",
+      "cf.mTransfer": "Chuyển khoản / QR",
+      "cf.mCash": "Tiền mặt",
+      "cf.mEwallet": "Ví điện tử",
+      "cf.fAll": "Tất cả",
+      "cf.fToday": "Hôm nay",
+      "cf.fWeek": "Tuần này",
+      "cf.fMonth": "Tháng này",
+      "cf.allCats": "Mọi danh mục",
+      "cf.exportCsv": "Xuất CSV (Excel)",
+      "cf.clearAll": "Xóa dữ liệu chi tiêu",
+      "cf.searchPlaceholder": "Tìm khoản chi...",
+      "cf.errRequired": "Vui lòng nhập số tiền hợp lệ (> 0), nội dung chi và ngày chi.",
+      "cf.savedMsg": "Đã ghi nhận khoản chi vào dòng tiền.",
+      "cf.updatedMsg": "Đã cập nhật khoản chi.",
+      "cf.emptyList": "Chưa có khoản chi nào trong mục này. Nhập số tiền và nội dung ở khung bên cạnh để bắt đầu tính tổng chi tiêu!",
+      "cf.budgetPrompt": "Nhập hạn mức chi tiêu tháng này (VNĐ, nhập 0 để bỏ hạn mức):",
+      "cf.confirmClear": "Bạn có chắc muốn xóa toàn bộ danh sách khoản chi đã lưu?",
+      "dock.home": "Trang chủ",
+      "dock.calendar": "Lịch",
+      "dock.today": "Hôm nay",
+      "dock.cashflow": "Dòng tiền",
+      "dock.reader": "Đọc EN",
       "planner.focusBadge": "MỤC TIÊU CÁ NHÂN",
       "planner.editFocus": "Đổi mục tiêu",
       "planner.statToday": "Hôm nay",
@@ -283,6 +363,7 @@
       skip: "Skip to main content",
       "nav.home": "HOME",
       "nav.planner": "CALENDAR",
+      "nav.cashflow": "CASH FLOW",
       "nav.reader": "EN READER",
       "nav.about": "ABOUT",
       "nav.projects": "PROJECTS",
@@ -291,6 +372,8 @@
       "nav.cv": "RESUME",
       "theme.light": "Light",
       "theme.dark": "Dark",
+      "device.laptop": "Laptop",
+      "device.mobile": "Phone",
       "hero.badge1": "2+ years Web practice",
       "hero.badge2": "Personal Workspace & Tools",
       "hero.greeting1": "Hello,",
@@ -299,6 +382,7 @@
         "IT Student & Web Developer based in Ho Chi Minh City. Focused on vibrant Ocean Blue Light & Dark UI, an interactive physical desk calendar, and an unlimited English voice reader.",
       "hero.ctaPlanner": "Open Calendar",
       "hero.ctaToday": "Today's Tasks",
+      "hero.ctaCashflow": "Cash Flow",
       "hero.ctaReader": "English Reader",
       "hero.scroll": "SCROLL DOWN",
       "planner.eyebrow": "// PERSONALIZED WORKSPACE",
@@ -327,7 +411,81 @@
       "cal.legendNormal": "Scheduled",
       "cal.legendDone": "All done",
       "cal.addForDay": "+ Add / Update task for this day",
+      "cal.importForDay": "Upload exam photo / file to auto-fill",
       "cal.dayEmpty": "No tasks on this day yet. Click below to add or update!",
+      "import.tag": "MULTI-FONT IMAGE OCR & FILE IMPORT",
+      "import.title": "Auto-Fill / Update from Image or File",
+      "import.pasteImgBtn": "Paste image",
+      "import.pasteToggle": "Paste text",
+      "import.dropTitle": "Upload or drop an exam timetable image / file",
+      "import.dropHint": "Recognizes any font inside images (PNG, JPG, WEBP), .docx, .xlsx, .csv, .ics, .txt, .pdf — or press Ctrl+V",
+      "import.rawTextToggle": "Inspect / edit recognized OCR text",
+      "import.reparseBtn": "Re-analyze this text",
+      "import.pastePlaceholder": "Example:\n26/12/2026 09:00 - Submit Web report (High priority)\nTomorrow 19:30 - Practice English listening",
+      "import.parseBtn": "Analyze & Detect",
+      "import.clearBtn": "Close",
+      "import.applyBtn": "Fill & Save Selected Tasks to Calendar",
+      "import.fillOne": "Fill form",
+      "import.modeAdd": "New",
+      "import.modeUpdate": "Update match",
+      "import.emptyErr": "No valid tasks detected. Open 'Inspect / edit recognized OCR text' to adjust text and click Re-analyze!",
+      "import.ocrOfflineErr": "Could not load OCR engine (check internet access to cdn.jsdelivr.net or click 'Paste text').",
+      "import.ocrNoImageClip": "No image found in clipboard — copy/screenshot an image and press Ctrl+V here!",
+      "import.pdfScannedErr": "This PDF looks scanned — please upload a screenshot image above or export as .txt/.docx/.csv.",
+      "import.appliedMsg": "Added {add} new task(s) and updated {upd} existing task(s)!",
+      "import.filledOneMsg": "Auto-detected date, time & task details and populated the form!",
+      "cf.eyebrow": "// PERSONAL FINANCE",
+      "cf.title": "Cash Flow & Expense Tracker",
+      "cf.subtitle":
+        "Log every expense by day or month — automatically sums all spending, breaks down categories, and tracks your monthly budget.",
+      "cf.setBudgetBtn": "Set Monthly Budget",
+      "cf.kpiToday": "Spent Today",
+      "cf.kpiMonth": "Spent This Month",
+      "cf.kpiAll": "Total Money Used",
+      "cf.kpiBudget": "Monthly Budget & Left",
+      "cf.formTitle": "Log New Expense",
+      "cf.editFormTitle": "Edit Expense",
+      "cf.labelAmount": "Amount Spent (VND) *",
+      "cf.amountPlaceholder": "e.g. 50000, 150.000, or 50k",
+      "cf.labelTitle": "Expense Description *",
+      "cf.titlePlaceholder": "e.g. Lunch, Fuel, Textbook...",
+      "cf.labelDate": "Date *",
+      "cf.labelCategory": "Category",
+      "cf.labelMethod": "Method",
+      "cf.labelNote": "Note (optional)",
+      "cf.notePlaceholder": "e.g. Cash, store name...",
+      "cf.addBtn": "+ Add Expense",
+      "cf.updateBtn": "Update Expense",
+      "cf.catFood": "Food & Drinks",
+      "cf.catTransport": "Transport / Fuel",
+      "cf.catStudy": "Study / Work",
+      "cf.catShopping": "Shopping",
+      "cf.catBills": "Bills / Housing",
+      "cf.catHealth": "Health",
+      "cf.catFun": "Entertainment",
+      "cf.catOther": "Other",
+      "cf.mTransfer": "Bank Transfer / QR",
+      "cf.mCash": "Cash",
+      "cf.mEwallet": "E-Wallet",
+      "cf.fAll": "All",
+      "cf.fToday": "Today",
+      "cf.fWeek": "This Week",
+      "cf.fMonth": "This Month",
+      "cf.allCats": "All Categories",
+      "cf.exportCsv": "Export CSV (Excel)",
+      "cf.clearAll": "Clear Expenses",
+      "cf.searchPlaceholder": "Search expenses...",
+      "cf.errRequired": "Please enter a valid amount (> 0), description, and date.",
+      "cf.savedMsg": "Expense recorded in your cash flow.",
+      "cf.updatedMsg": "Expense updated.",
+      "cf.emptyList": "No expenses recorded here yet. Enter an amount and item on the left to start totaling your spending!",
+      "cf.budgetPrompt": "Enter monthly spending budget (VND, enter 0 to remove limit):",
+      "cf.confirmClear": "Are you sure you want to clear all recorded expenses?",
+      "dock.home": "Home",
+      "dock.calendar": "Calendar",
+      "dock.today": "Today",
+      "dock.cashflow": "Cash Flow",
+      "dock.reader": "Reader",
       "planner.focusBadge": "PERSONAL GOAL",
       "planner.editFocus": "Edit goal",
       "planner.statToday": "Today",
@@ -591,6 +749,7 @@
 
   let currentLang = "vi";
   let currentTheme = "light";
+  let currentDevice = "laptop";
   const onLanguageChangedCallbacks = [];
 
   function t(key) {
@@ -616,6 +775,75 @@
 
   function addMonths(base, months) {
     return new Date(base.getFullYear(), base.getMonth() + months, base.getDate());
+  }
+
+  function detectNativeDeviceMode() {
+    const narrowScreen = window.innerWidth <= 820;
+    const coarseTabletOrPhone =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(pointer: coarse)").matches &&
+      window.innerWidth <= 1024;
+    const mobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
+    return narrowScreen || coarseTabletOrPhone || mobileUA ? "mobile" : "laptop";
+  }
+
+  function updateDeviceUI() {
+    const label = document.getElementById("device-label");
+    const mobileLabel = document.querySelector(".device-label-mobile");
+    const desktopBtn = document.getElementById("device-toggle");
+    const mobileBtn = document.getElementById("mobile-device-toggle");
+
+    const modeName = currentDevice === "mobile" ? t("device.mobile") : t("device.laptop");
+    if (label) label.textContent = modeName;
+    if (mobileLabel) {
+      mobileLabel.textContent = currentLang === "en" ? `View: ${modeName}` : `Chế độ: ${modeName}`;
+    }
+    const nextHint =
+      currentDevice === "mobile"
+        ? currentLang === "en"
+          ? "Switch to Laptop layout"
+          : "Chuyển sang giao diện Laptop"
+        : currentLang === "en"
+          ? "Switch to Phone layout"
+          : "Chuyển sang giao diện Điện thoại";
+
+    [desktopBtn, mobileBtn].forEach((btn) => {
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(currentDevice === "mobile"));
+        btn.setAttribute("aria-label", nextHint);
+        btn.title = nextHint;
+      }
+    });
+  }
+
+  function applyDeviceMode(mode) {
+    currentDevice = mode === "mobile" ? "mobile" : "laptop";
+    document.documentElement.setAttribute("data-device", currentDevice);
+    updateDeviceUI();
+    window.requestAnimationFrame(() => updateNavIndicator());
+  }
+
+  function initDeviceMode() {
+    let lastNative = detectNativeDeviceMode();
+    applyDeviceMode(lastNative);
+
+    const toggleDevice = () => {
+      applyDeviceMode(currentDevice === "mobile" ? "laptop" : "mobile");
+    };
+
+    const desktopBtn = document.getElementById("device-toggle");
+    const mobileBtn = document.getElementById("mobile-device-toggle");
+    if (desktopBtn) desktopBtn.addEventListener("click", toggleDevice);
+    if (mobileBtn) mobileBtn.addEventListener("click", toggleDevice);
+
+    // Update automatically only when actual viewport crosses laptop <-> phone threshold
+    window.addEventListener("resize", () => {
+      const nextNative = detectNativeDeviceMode();
+      if (nextNative !== lastNative) {
+        lastNative = nextNative;
+        applyDeviceMode(nextNative);
+      }
+    });
   }
 
   /* =========================================================
@@ -692,7 +920,12 @@
       ["task-notes", "planner.notesPlaceholder"],
       ["planner-search", "planner.searchPlaceholder"],
       ["reader-input", "reader.placeholder"],
-      ["today-quick-title", "today.quickPlaceholder"]
+      ["today-quick-title", "today.quickPlaceholder"],
+      ["task-paste-raw", "import.pastePlaceholder"],
+      ["cf-amount", "cf.amountPlaceholder"],
+      ["cf-title", "cf.titlePlaceholder"],
+      ["cf-note", "cf.notePlaceholder"],
+      ["cf-search", "cf.searchPlaceholder"]
     ];
     placeholderMap.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -706,6 +939,7 @@
     });
 
     updateThemeUI();
+    updateDeviceUI();
     updateNavIndicator();
     onLanguageChangedCallbacks.forEach((cb) => cb());
   }
@@ -880,7 +1114,7 @@
     const searchInput = document.getElementById("planner-search");
     const monthFilter = document.getElementById("planner-month-filter");
     const filterButtons = Array.from(document.querySelectorAll(".p-filter-btn"));
-    const presetButtons = Array.from(document.querySelectorAll(".quick-chip"));
+    const presetButtons = Array.from(document.querySelectorAll(".quick-date-pills .quick-chip"));
 
     const statToday = document.getElementById("stat-today-tasks");
     const statWeek = document.getElementById("stat-week-tasks");
@@ -931,6 +1165,35 @@
     const selectedDaySummary = document.getElementById("selected-day-summary");
     const selectedDayTasksEl = document.getElementById("selected-day-tasks");
     const focusSelectedDayBtn = document.getElementById("focus-selected-day-form");
+    const dayImportTrigger = document.getElementById("day-import-trigger");
+    const dockTodayBtn = document.getElementById("dock-today-btn");
+    const dockTodayBadge = document.getElementById("dock-today-badge");
+
+    // Smart file & Image OCR import nodes
+    const smartImportCard = document.getElementById("smart-import-card");
+    const taskFileDropzone = document.getElementById("task-file-dropzone");
+    const taskFileInput = document.getElementById("task-file-input");
+    const taskPasteImageBtn = document.getElementById("task-paste-image-btn");
+    const taskPasteToggle = document.getElementById("task-paste-toggle");
+    const taskPasteBox = document.getElementById("task-paste-box");
+    const taskPasteRaw = document.getElementById("task-paste-raw");
+    const taskPasteParseBtn = document.getElementById("task-paste-parse-btn");
+    const importOcrProgress = document.getElementById("import-ocr-progress");
+    const importOcrStage = document.getElementById("import-ocr-stage");
+    const importOcrPct = document.getElementById("import-ocr-pct");
+    const importOcrFill = document.getElementById("import-ocr-fill");
+    const importImageThumbBox = document.getElementById("import-image-thumb-box");
+    const importImageThumb = document.getElementById("import-image-thumb");
+    const importImageInfo = document.getElementById("import-image-info");
+    const importOcrRawWrap = document.getElementById("import-ocr-raw-wrap");
+    const importOcrRawText = document.getElementById("import-ocr-raw-text");
+    const ocrReparseBtn = document.getElementById("ocr-reparse-btn");
+    const smartImportStatus = document.getElementById("smart-import-status");
+    const smartImportPreview = document.getElementById("smart-import-preview");
+    const smartImportSummary = document.getElementById("smart-import-summary");
+    const smartImportItemsEl = document.getElementById("smart-import-items");
+    const smartImportApplyBtn = document.getElementById("smart-import-apply-btn");
+    const smartImportClearBtn = document.getElementById("smart-import-clear");
 
     if (!form || !listEl || !dateInput) return;
 
@@ -1355,6 +1618,7 @@
             : "0";
       if (todayBtnBadge) todayBtnBadge.textContent = badgeText;
       if (heroTodayBadge) heroTodayBadge.textContent = badgeText;
+      if (dockTodayBadge) dockTodayBadge.textContent = badgeText;
 
       if (todayOverdueChip) {
         if (overduePending.length > 0) {
@@ -1788,12 +2052,1392 @@
       });
     }
 
-    // Open Today's Tasks popup button (Hero + Banner)
-    [openTodayBtn, heroTodayBtn].forEach((btn) => {
+    // Open Today's Tasks popup button (Hero + Banner + Mobile Dock)
+    [openTodayBtn, heroTodayBtn, dockTodayBtn].forEach((btn) => {
       if (btn && todayModal) {
         btn.addEventListener("click", () => todayModal.open(btn));
       }
     });
+
+    /* =========================================================
+       SMART FILE IMPORT & AUTO-DETECT ENGINE
+    ========================================================= */
+    let stagedImportItems = [];
+
+    const setImportStatus = (msg, isError = false) => {
+      if (!smartImportStatus) return;
+      if (!msg) {
+        smartImportStatus.hidden = true;
+        smartImportStatus.textContent = "";
+        smartImportStatus.classList.remove("is-error");
+        return;
+      }
+      smartImportStatus.hidden = false;
+      smartImportStatus.textContent = msg;
+      smartImportStatus.classList.toggle("is-error", isError);
+    };
+
+    const normalizeTitleKey = (str) =>
+      String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+
+    const makeValidYMD = (y, m, d) => {
+      const year = Number(y);
+      const month = Number(m);
+      const day = Number(d);
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const dt = new Date(year, month - 1, day);
+      if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return null;
+      return formatDateYMD(dt);
+    };
+
+    const inferYearForMonthDay = (month, day) => {
+      let y = viewYear;
+      const now = new Date();
+      if (now.getMonth() >= 10 && month <= 2 && viewYear === now.getFullYear()) {
+        y = now.getFullYear() + 1;
+      }
+      return makeValidYMD(y, month, day);
+    };
+
+    const setOcrProgress = (visible, stageText = "", pct = 0) => {
+      if (!importOcrProgress) return;
+      importOcrProgress.hidden = !visible;
+      if (!visible) return;
+      const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+      if (importOcrStage) importOcrStage.textContent = stageText;
+      if (importOcrPct) importOcrPct.textContent = `${safePct}%`;
+      if (importOcrFill) importOcrFill.style.width = `${safePct}%`;
+    };
+
+    const normalizeOcrTextNoise = (raw) =>
+      String(raw || "")
+        .replace(/\r\n/g, "\n")
+        // Normalize spaced date separators like "28 / 12 / 2026"
+        .replace(/(\d{1,2})\s*([/.-])\s*(\d{1,2})\s*\2\s*(\d{2,4})/g, "$1$2$3$2$4")
+        .replace(/(\d{1,2})\s*([/.-])\s*(\d{1,2})/g, "$1$2$3")
+        // Fix common OCR confusion in time/date digit runs (O->0, l/I->1 adjacent to digits)
+        .replace(/(\d)([Oo])(\d)/g, "$10$3")
+        .replace(/(\d)([lI|])(\d)/g, "$11$3")
+        .replace(/(\d{1,2})\s*:\s*([0-5]\d)/g, "$1:$2");
+
+    const extractDateFromSegment = (text) => {
+      let working = ` ${normalizeOcrTextNoise(text)} `;
+      let foundDate = null;
+
+      // 1. YYYY-MM-DD or YYYY/MM/DD
+      const isoMatch = working.match(/(?:^|[\s([,;:|])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?=$|[\s)\],.;:|])/);
+      if (isoMatch) {
+        foundDate = makeValidYMD(isoMatch[1], isoMatch[2], isoMatch[3]);
+        if (foundDate) working = working.replace(isoMatch[0], " ");
+      }
+
+      // 2. DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY (or 2-digit year e.g. 28/12/26)
+      if (!foundDate) {
+        const dmyFull = working.match(
+          /(?:^|[\s([,;:|])(?:(?:ngày|ngay)\s*)?(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?=$|[\s)\],.;:|])/i
+        );
+        if (dmyFull) {
+          const yr = dmyFull[3].length === 2 ? Number(`20${dmyFull[3]}`) : Number(dmyFull[3]);
+          foundDate = makeValidYMD(yr, dmyFull[2], dmyFull[1]);
+          if (foundDate) working = working.replace(dmyFull[0], " ");
+        }
+      }
+
+      // 3. "ngày DD tháng MM (năm YYYY)"
+      if (!foundDate) {
+        const vnFull = working.match(
+          /(?:(?:ngày|ngay)\s*)?(\d{1,2})\s+(?:tháng|thang)\s+(\d{1,2})(?:\s*(?:năm|nam|,)?\s*(\d{4}))?/i
+        );
+        if (vnFull) {
+          const y = vnFull[3] ? Number(vnFull[3]) : null;
+          foundDate = y ? makeValidYMD(y, vnFull[2], vnFull[1]) : inferYearForMonthDay(Number(vnFull[2]), Number(vnFull[1]));
+          if (foundDate) working = working.replace(vnFull[0], " ");
+        }
+      }
+
+      // 4. Short DD/MM or DD-MM
+      if (!foundDate) {
+        const dmyShort = working.match(
+          /(?:^|[\s([,;:|])(?:(?:ngày|ngay)\s*)?(\d{1,2})[/-](\d{1,2})(?=$|[\s)\],.:;|])/i
+        );
+        if (dmyShort) {
+          foundDate = inferYearForMonthDay(Number(dmyShort[2]), Number(dmyShort[1]));
+          if (foundDate) working = working.replace(dmyShort[0], " ");
+        }
+      }
+
+      // 5. Relative keywords
+      if (!foundDate) {
+        const now = new Date();
+        if (/\b(hôm nay|hom nay|today)\b/i.test(working)) {
+          foundDate = formatDateYMD(now);
+          working = working.replace(/\b(hôm nay|hom nay|today)\b/i, " ");
+        } else if (/\b(ngày mai|ngay mai|tomorrow)\b/i.test(working)) {
+          foundDate = formatDateYMD(addDays(now, 1));
+          working = working.replace(/\b(ngày mai|ngay mai|tomorrow)\b/i, " ");
+        } else if (/\b(ngày mốt|ngay mot)\b/i.test(working)) {
+          foundDate = formatDateYMD(addDays(now, 2));
+          working = working.replace(/\b(ngày mốt|ngay mot)\b/i, " ");
+        } else if (/\b(tuần tới|tuan toi|next week)\b/i.test(working)) {
+          foundDate = formatDateYMD(addDays(now, 7));
+          working = working.replace(/\b(tuần tới|tuan toi|next week)\b/i, " ");
+        }
+      }
+
+      return { date: foundDate, cleaned: working.trim() };
+    };
+
+    const extractTimeFromSegment = (text) => {
+      let working = ` ${normalizeOcrTextNoise(text)} `;
+      let foundTime = "";
+
+      // Detect ranges like 07:30 - 09:00 or 07g30-09g00 -> keep start time, return full range string
+      let rangeNote = "";
+      const rangeMatch = working.match(
+        /(?:^|[\s([,;:|@]|lúc\s)(\d{1,2})\s*[:hg]\s*(\d{2})\s*[-–~đến]+\s*(\d{1,2})\s*[:hg]\s*(\d{2})(?=$|[\s)\],.;:|])/i
+      );
+      if (rangeMatch) {
+        const sH = String(Number(rangeMatch[1])).padStart(2, "0");
+        const sM = rangeMatch[2];
+        const eH = String(Number(rangeMatch[3])).padStart(2, "0");
+        const eM = rangeMatch[4];
+        if (Number(sH) <= 23 && Number(sM) <= 59 && Number(eH) <= 23 && Number(eM) <= 59) {
+          foundTime = `${sH}:${sM}`;
+          rangeNote = `${sH}:${sM} - ${eH}:${eM}`;
+          working = working.replace(rangeMatch[0], " ");
+        }
+      }
+
+      if (!foundTime) {
+        const hmColon = working.match(/(?:^|[\s([,;:|@]|lúc\s)(\d{1,2}):(\d{2})(?:\s*(am|pm))?(?=$|[\s)\],.;:|])/i);
+        if (hmColon) {
+          let hh = Number(hmColon[1]);
+          const mm = Number(hmColon[2]);
+          const ampm = (hmColon[3] || "").toLowerCase();
+          if (ampm === "pm" && hh < 12) hh += 12;
+          if (ampm === "am" && hh === 12) hh = 0;
+          if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+            foundTime = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+            working = working.replace(hmColon[0], " ");
+          }
+        }
+      }
+
+      if (!foundTime) {
+        const vnHour = working.match(/(?:^|[\s([,;:|@]|lúc\s)(\d{1,2})\s*[hg]\s*(\d{2})?(?=$|[\s)\],.;:|])/i);
+        if (vnHour) {
+          const hh = Number(vnHour[1]);
+          const mm = vnHour[2] ? Number(vnHour[2]) : 0;
+          if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+            foundTime = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+            working = working.replace(vnHour[0], " ");
+          }
+        }
+      }
+
+      return { time: foundTime, rangeNote, cleaned: working.trim() };
+    };
+
+    const inferPriorityAndCategory = (rawLine, examCtx = false) => {
+      const lower = String(rawLine || "").toLowerCase();
+      let priority = examCtx ? "high" : "medium";
+      if (/(ưu tiên cao|uu tien cao|khẩn|khan|gấp|gap|quan trọng|quan trong|lịch thi|lich thi|môn thi|mon thi|kiểm tra|kiem tra|midterm|final|high|urgent|important)/i.test(lower)) {
+        priority = "high";
+      } else if (/(ưu tiên thấp|uu tien thap|không gấp|low)/i.test(lower)) {
+        priority = "low";
+      }
+
+      let category = examCtx ? "study" : "personal";
+      if (/(tiếng anh|tieng anh|english|ielts|toeic|vocab|listening|reading|nghe|phát âm|ngoại ngữ)/i.test(lower)) {
+        category = "english";
+      } else if (/(code|web|react|next|project|dự án|du an|github|deploy|css|html|javascript|lập trình|lap trinh)/i.test(lower)) {
+        category = "project";
+      } else if (/(học|hoc|ôn|on tap|bài tập|bai tap|nộp|nop|đồ án|do an|kiểm tra|thi|môn|mon|học phần|hoc phan|phòng|phong|study|homework|exam)/i.test(lower)) {
+        category = "study";
+      } else if (/(họp|hop|công việc|cong viec|thực tập|thuc tap|intern|cv|email|meeting|work|khách hàng)/i.test(lower)) {
+        category = "work";
+      }
+      return { priority, category };
+    };
+
+    const cleanExtractedTitle = (str) =>
+      String(str || "")
+        .replace(/\(\s*(?:ưu tiên\s*(?:cao|trung bình|thấp)|high|medium|low|urgent|important)\s*\)/gi, "")
+        .replace(/^[\s\-–—|:;•*]+/, "")
+        .replace(/[\s\-–—|:;•*]+$/, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+    const extractRoomAndNoteTokens = (text) => {
+      let working = String(text || "");
+      const extraNotes = [];
+      const roomMatch = working.match(/(?:phòng thi|phong thi|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|p\.|room)\s*[:.]?\s*([a-z0-9.\-/_ ]{2,28})/i);
+      if (roomMatch) {
+        extraNotes.push(roomMatch[0].trim());
+        working = working.replace(roomMatch[0], " ");
+      }
+      return {
+        cleaned: cleanExtractedTitle(working),
+        notePart: extraNotes.join(" · ")
+      };
+    };
+
+    const isBoilerplateHeaderLine = (text) => {
+      const n = normalizeTitleKey(text);
+      if (!n) return true;
+      if (
+        /^(stt|ma hp|ma mon|ten mon|mon thi|ngay thi|gio thi|phong thi|ghi chu|thong bao|lich thi|thoi khoa bieu|cong hoa|doc lap|phong dao tao|ky ten|hoc ky.*)$/i.test(
+          n
+        )
+      ) {
+        return true;
+      }
+      // Header row of an exam table containing multiple column names
+      if (
+        /\b(ngay thi|gio thi)\b/.test(n) &&
+        /\b(mon|ten mon|phong|stt)\b/.test(n)
+      ) {
+        return true;
+      }
+      return false;
+    };
+
+    const parseNaturalScheduleText = (rawText, fallbackYMD) => {
+      const normalized = normalizeOcrTextNoise(rawText);
+      const lines = normalized.split("\n");
+      const globalIsExamContext = /(lịch thi|lich thi|môn thi|mon thi|phòng thi|phong thi|ca thi|thi kết thúc|thi ket thuc|kỳ thi|ky thi|final exam|midterm)/i.test(
+        normalized
+      );
+
+      const results = [];
+      let currentSectionDate = null;
+      let pendingDate = null;
+      let pendingTime = "";
+      let activeCard = null;
+
+      const flushCard = () => {
+        if (!activeCard) return;
+        const subjectTitle = (activeCard.subject || "").trim();
+        if (subjectTitle) {
+          const isExam = globalIsExamContext || activeCard.isExam;
+          const prefix =
+            isExam && !/^(thi|kiểm tra|làm bài|nộp|ôn)/i.test(subjectTitle)
+              ? currentLang === "en"
+                ? "Exam: "
+                : "Thi môn: "
+              : "";
+          const { priority, category } = inferPriorityAndCategory(
+            `${subjectTitle} ${activeCard.notes.join(" ")}`,
+            isExam
+          );
+          const finalNotes = activeCard.notes.filter(Boolean);
+          if (isExam && !finalNotes.some((n) => /thẻ sv|ôn tập|chuẩn bị/i.test(n))) {
+            finalNotes.push(
+              currentLang === "en"
+                ? "Action: Review notes, bring student ID & stationery 15 mins early."
+                : "Cần làm: Ôn tập kỹ, mang thẻ SV & có mặt trước giờ thi 15 phút."
+            );
+          }
+          results.push({
+            title: `${prefix}${subjectTitle}`,
+            date: activeCard.date || currentSectionDate || fallbackYMD || getTodayYMD(),
+            time: activeCard.time || "",
+            priority,
+            category,
+            notes: finalNotes.join(" · ")
+          });
+        }
+        activeCard = null;
+      };
+
+      const ensureCard = () => {
+        if (!activeCard) {
+          activeCard = { subject: "", date: null, time: "", notes: [], isExam: globalIsExamContext };
+        }
+        return activeCard;
+      };
+
+      for (const raw of lines) {
+        const stripped = raw
+          .trim()
+          .replace(/^[-*•☑✓\[\]\s]+/, "")
+          .trim();
+
+        if (!stripped) {
+          flushCard();
+          continue;
+        }
+
+        // Handle labeled Key-Value lines common in exam notices/cards (accented & unaccented OCR)
+        const kvSubject = stripped.match(/^(?:môn thi|mon thi|môn học|mon hoc|học phần|hoc phan|tên môn|ten mon|nội dung|noi dung|sự kiện|su kien|công việc|cong viec|việc cần làm|viec can lam|subject|course|task)\s*[:\-–]\s*(.+)$/i);
+        const kvDate = stripped.match(/^(?:ngày thi|ngay thi|ngày|ngay|date)\s*[:\-–]\s*(.+)$/i);
+        const kvTime = stripped.match(/^(?:giờ thi|gio thi|giờ|gio|ca thi|thời gian|thoi gian|time)\s*[:\-–]\s*(.+)$/i);
+        const kvNote = stripped.match(/^(?:phòng thi|phong thi|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|hình thức|hinh thuc|ghi chú|ghi chu|lưu ý|luu y|room|location|notes?)\s*[:\-–]\s*(.+)$/i);
+
+        if (kvSubject) {
+          if (activeCard && activeCard.subject) flushCard();
+          const card = ensureCard();
+          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvSubject[1]);
+          const { time: t1, rangeNote: r1, cleaned: c2 } = extractTimeFromSegment(c1);
+          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2);
+          card.subject = c3;
+          if (d1) card.date = d1;
+          if (t1) card.time = t1;
+          if (r1) card.notes.push(r1);
+          if (n3) card.notes.push(n3);
+          if (/môn thi|học phần/i.test(stripped)) card.isExam = true;
+          continue;
+        }
+
+        if (kvDate) {
+          const card = ensureCard();
+          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvDate[1]);
+          const { time: t1, rangeNote: r1 } = extractTimeFromSegment(c1);
+          if (d1) {
+            card.date = d1;
+            currentSectionDate = d1;
+          }
+          if (t1 && !card.time) card.time = t1;
+          if (r1) card.notes.push(r1);
+          continue;
+        }
+
+        if (kvTime) {
+          const card = ensureCard();
+          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvTime[1]);
+          const { time: t1, rangeNote: r1, cleaned: c2 } = extractTimeFromSegment(c1);
+          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2);
+          if (d1 && !card.date) card.date = d1;
+          if (t1) card.time = t1;
+          if (r1) card.notes.push(r1);
+          if (n3) card.notes.push(n3);
+          if (c3 && !/^[-–|,.\s]+$/.test(c3)) card.notes.push(c3);
+          continue;
+        }
+
+        if (kvNote) {
+          if (activeCard) {
+            activeCard.notes.push(stripped);
+            continue;
+          }
+          if (results.length) {
+            const last = results[results.length - 1];
+            last.notes = last.notes ? `${last.notes} · ${stripped}` : stripped;
+            continue;
+          }
+        }
+
+        flushCard();
+
+        // Standard line / exam table row
+        let line = stripped.replace(/^\d{1,2}[.)|\s]+(?=[A-Za-zÀ-ỹ0-9])/, "").trim();
+        if (!line || isBoilerplateHeaderLine(line)) continue;
+
+        const { date: lineDate, cleaned: afterDate } = extractDateFromSegment(line);
+        const { time: lineTime, rangeNote, cleaned: afterTime } = extractTimeFromSegment(afterDate);
+        const { cleaned: bodyWithoutRoom, notePart: roomNote } = extractRoomAndNoteTokens(afterTime);
+        const cleanTitle = cleanExtractedTitle(bodyWithoutRoom);
+
+        // Date / Time only line sets context for upcoming line
+        if (
+          (lineDate || lineTime) &&
+          (!cleanTitle || /^(lịch|công việc|ngày|thứ\s*\d+|chủ nhật|schedule|tasks?)[:\s-]*$/i.test(cleanTitle))
+        ) {
+          if (lineDate) {
+            currentSectionDate = lineDate;
+            pendingDate = lineDate;
+          }
+          if (lineTime) pendingTime = lineTime;
+          continue;
+        }
+
+        if (!cleanTitle || isBoilerplateHeaderLine(cleanTitle)) continue;
+
+        const targetDate = lineDate || pendingDate || currentSectionDate || fallbackYMD || getTodayYMD();
+        const targetTime = lineTime || pendingTime || "";
+        pendingDate = null;
+        pendingTime = "";
+
+        const isExamRow = globalIsExamContext || /(lịch thi|môn thi|thi cuối kỳ|thi giữa kỳ|phòng thi|exam|midterm|final)/i.test(line);
+        const titlePrefix =
+          isExamRow && !/^(thi|kiểm tra|làm bài|ôn|nộp)/i.test(cleanTitle)
+            ? currentLang === "en"
+              ? "Exam: "
+              : "Thi môn: "
+            : "";
+
+        const notesList = [];
+        if (roomNote) notesList.push(roomNote);
+        if (rangeNote) notesList.push(rangeNote);
+        if (isExamRow) {
+          notesList.push(
+            currentLang === "en"
+              ? "Action: Review notes, bring student ID & arrive 15 mins early."
+              : "Cần làm: Ôn tập kỹ, mang thẻ SV & có mặt trước 15 phút."
+          );
+        }
+
+        const { priority, category } = inferPriorityAndCategory(line, isExamRow);
+        results.push({
+          title: `${titlePrefix}${cleanTitle}`,
+          date: targetDate,
+          time: targetTime,
+          priority,
+          category,
+          notes: notesList.join(" · ")
+        });
+      }
+
+      flushCard();
+      return results;
+    };
+
+    /* Multi-Font Browser Image Preprocessing + Tesseract.js OCR */
+    let tesseractPromise = null;
+    let ocrWorkerPromise = null;
+
+    const loadScriptUrl = (src) =>
+      new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        const timer = window.setTimeout(() => {
+          reject(new Error(`Timeout loading ${src}`));
+        }, 12000);
+        s.onload = () => {
+          window.clearTimeout(timer);
+          resolve();
+        };
+        s.onerror = () => {
+          window.clearTimeout(timer);
+          reject(new Error(`Failed to load ${src}`));
+        };
+        document.head.appendChild(s);
+      });
+
+    const loadTesseractGlobal = async () => {
+      if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
+        return window.Tesseract;
+      }
+      if (!tesseractPromise) {
+        tesseractPromise = (async () => {
+          const urls = [
+            "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+            "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
+          ];
+          for (const u of urls) {
+            try {
+              await loadScriptUrl(u);
+              if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
+                return window.Tesseract;
+              }
+            } catch {
+              // Try fallback CDN
+            }
+          }
+          tesseractPromise = null;
+          throw new Error("OCR CDN unavailable");
+        })();
+      }
+      return tesseractPromise;
+    };
+
+    const getOcrWorker = async (onLog) => {
+      const Tesseract = await loadTesseractGlobal();
+      if (!ocrWorkerPromise) {
+        ocrWorkerPromise = (async () => {
+          const worker = await Tesseract.createWorker(["vie", "eng"], 1, {
+            workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
+            corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5/tesseract-core-simd-wasm.wasm.js",
+            workerBlobURL: true,
+            logger: (m) => {
+              if (onLog && m) onLog(m);
+            }
+          });
+          await worker.setParameters({
+            tessedit_pageseg_mode: "3",
+            preserve_interword_spaces: "1"
+          });
+          return worker;
+        })().catch((err) => {
+          ocrWorkerPromise = null;
+          throw err;
+        });
+      }
+      return ocrWorkerPromise;
+    };
+
+    const preprocessImageForOCR = (file) =>
+      new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || img.width;
+            const natH = img.naturalHeight || img.height;
+            const maxDim = Math.max(natW, natH);
+            let scale = 1;
+            if (natW < 1400) {
+              scale = Math.min(2.5, 1600 / Math.max(natW, 1));
+            }
+            if (maxDim * scale > 2600) {
+              scale = 2600 / maxDim;
+            }
+            const w = Math.max(1, Math.round(natW * scale));
+            const h = Math.max(1, Math.round(natH * scale));
+
+            const buildCanvas = (forceInvert = false) => {
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d", { willReadFrequently: true });
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
+              ctx.drawImage(img, 0, 0, w, h);
+
+              const imgData = ctx.getImageData(0, 0, w, h);
+              const data = imgData.data;
+              const lum = new Uint8Array(w * h);
+              const hist = new Uint32Array(256);
+
+              for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+                const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+                lum[p] = l;
+                hist[l] += 1;
+              }
+
+              // Percentile bounds for contrast normalization across varied fonts & lighting
+              const total = w * h;
+              const lowCut = Math.floor(total * 0.04);
+              const highCut = Math.floor(total * 0.96);
+              let cum = 0;
+              let minL = 0;
+              let maxL = 255;
+              let medianL = 128;
+              let foundLow = false;
+              let foundMed = false;
+              for (let v = 0; v < 256; v += 1) {
+                cum += hist[v];
+                if (!foundLow && cum >= lowCut) {
+                  minL = v;
+                  foundLow = true;
+                }
+                if (!foundMed && cum >= total * 0.5) {
+                  medianL = v;
+                  foundMed = true;
+                }
+                if (cum >= highCut) {
+                  maxL = v;
+                  break;
+                }
+              }
+
+              const autoInvert = medianL < 120 ? !forceInvert : forceInvert;
+              const range = Math.max(24, maxL - minL);
+              for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+                let norm = Math.round(((lum[p] - minL) * 255) / range);
+                if (norm < 0) norm = 0;
+                if (norm > 255) norm = 255;
+                if (autoInvert) norm = 255 - norm;
+                // Gentle gamma curve to sharpen text strokes while preserving curves
+                const clean = norm > 215 ? 255 : norm < 40 ? 0 : norm;
+                data[i] = clean;
+                data[i + 1] = clean;
+                data[i + 2] = clean;
+                data[i + 3] = 255;
+              }
+              ctx.putImageData(imgData, 0, 0);
+              return canvas;
+            };
+
+            const primaryCanvas = buildCanvas(false);
+            const invertedCanvas = buildCanvas(true);
+            resolve({ url, natW, natH, primaryCanvas, invertedCanvas });
+          } catch (err) {
+            URL.revokeObjectURL(url);
+            reject(err);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Invalid image"));
+        };
+        img.src = url;
+      });
+
+    const extractTextFromImageFile = async (file) => {
+      let prepared;
+      try {
+        setOcrProgress(
+          true,
+          currentLang === "en" ? "Preprocessing image for multi-font OCR..." : "Đang tăng độ nét & chuẩn hóa chữ đa font...",
+          8
+        );
+        prepared = await preprocessImageForOCR(file);
+
+        if (importImageThumbBox && importImageThumb) {
+          importImageThumb.src = prepared.url;
+          importImageThumbBox.hidden = false;
+          if (importImageInfo) {
+            importImageInfo.textContent = `${file.name || "Ảnh dán"} (${prepared.natW}×${prepared.natH}px)`;
+          }
+        }
+
+        const worker = await getOcrWorker((m) => {
+          if (m.status === "recognizing text" && typeof m.progress === "number") {
+            setOcrProgress(
+              true,
+              currentLang === "en" ? "Recognizing text from image (VI + EN)..." : "Đang đọc chữ trên ảnh (VI + EN)...",
+              20 + m.progress * 72
+            );
+          } else if (m.status) {
+            setOcrProgress(
+              true,
+              currentLang === "en" ? "Loading multi-font OCR model..." : "Đang tải mô hình OCR đa font Tiếng Việt...",
+              16
+            );
+          }
+        });
+
+        const res1 = await worker.recognize(prepared.primaryCanvas);
+        let bestText = (res1?.data?.text || "").trim();
+
+        const fallbackY = dateInput.value || selectedDateStr || getTodayYMD();
+        let testParse = parseNaturalScheduleText(bestText, fallbackY);
+        if (testParse.length === 0 || bestText.length < 16) {
+          setOcrProgress(
+            true,
+            currentLang === "en" ? "Running contrast-inverted pass..." : "Đang quét lại với chế độ đảo tương phản...",
+            86
+          );
+          const res2 = await worker.recognize(prepared.invertedCanvas);
+          const altText = (res2?.data?.text || "").trim();
+          const altParse = parseNaturalScheduleText(altText, fallbackY);
+          if (altParse.length > testParse.length || (altParse.length === testParse.length && altText.length > bestText.length)) {
+            bestText = altText;
+          } else if (altText && bestText && altParse.length > 0) {
+            bestText = `${bestText}\n${altText}`;
+          }
+        }
+
+        setOcrProgress(true, currentLang === "en" ? "Completed OCR scan!" : "Nhận diện ảnh hoàn tất!", 100);
+        window.setTimeout(() => setOcrProgress(false), 600);
+
+        if (importOcrRawText && importOcrRawWrap) {
+          importOcrRawText.value = bestText;
+          importOcrRawWrap.open = !testParse.length;
+        }
+        return bestText;
+      } finally {
+        setOcrProgress(false);
+        if (prepared?.url) {
+          // Keep thumbnail visible via data URL once processed, revoke blob URL only on clear if needed
+        }
+      }
+    };
+
+    const splitDelimitedRow = (row, delim) => {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < row.length; i += 1) {
+        const ch = row[i];
+        if (ch === '"') {
+          if (inQuotes && row[i + 1] === '"') {
+            cur += '"';
+            i += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delim && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    };
+
+    const parseStructuredCSV = (rawText, ext, fallbackYMD) => {
+      const lines = rawText
+        .replace(/^\uFEFF/, "")
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (!lines.length) return [];
+
+      const first = lines[0];
+      const delim = ext === "tsv" || first.includes("\t") ? "\t" : first.includes(";") && !first.includes(",") ? ";" : ",";
+      const rows = lines.map((l) => splitDelimitedRow(l, delim));
+      const header = rows[0].map((c) => normalizeTitleKey(c));
+
+      const dateCol = header.findIndex((h) => /\b(date|ngay|day|thoi gian)\b/.test(h));
+      const titleCol = header.findIndex((h) => /\b(title|task|event|ten|noi dung|viec|cong viec|summary)\b/.test(h));
+      const timeCol = header.findIndex((h) => /\b(time|gio)\b/.test(h));
+      const prioCol = header.findIndex((h) => /\b(priority|uu tien|muc do)\b/.test(h));
+      const catCol = header.findIndex((h) => /\b(category|danh muc)\b/.test(h));
+      const noteCol = header.findIndex((h) => /\b(note|notes|ghi chu|mo ta)\b/.test(h));
+
+      const hasHeader = dateCol !== -1 || titleCol !== -1;
+      if (!hasHeader) {
+        return parseNaturalScheduleText(rows.map((r) => r.join(" | ")).join("\n"), fallbackYMD);
+      }
+
+      const items = [];
+      for (let i = 1; i < rows.length; i += 1) {
+        const cols = rows[i];
+        const rawTitle = titleCol !== -1 ? cols[titleCol] || "" : cols.find((c, idx) => idx !== dateCol && c) || "";
+        if (!rawTitle) continue;
+        const dateGuess = dateCol !== -1 ? extractDateFromSegment(cols[dateCol] || "").date : null;
+        const timeGuess = timeCol !== -1 ? extractTimeFromSegment(cols[timeCol] || "").time : "";
+        const inferred = inferPriorityAndCategory(`${rawTitle} ${prioCol !== -1 ? cols[prioCol] || "" : ""} ${catCol !== -1 ? cols[catCol] || "" : ""}`);
+        items.push({
+          title: rawTitle.trim(),
+          date: dateGuess || fallbackYMD || getTodayYMD(),
+          time: timeGuess,
+          priority: inferred.priority,
+          category: inferred.category,
+          notes: noteCol !== -1 ? (cols[noteCol] || "").trim() : ""
+        });
+      }
+      return items;
+    };
+
+    const parseICS = (rawText, fallbackYMD) => {
+      const unfolded = String(rawText || "").replace(/\r\n[ \t]/g, "").replace(/\r\n/g, "\n");
+      const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+      const items = [];
+      blocks.forEach((blk) => {
+        const endIdx = blk.search(/END:VEVENT/i);
+        const body = endIdx >= 0 ? blk.slice(0, endIdx) : blk;
+        const sumMatch = body.match(/^SUMMARY[^:]*:(.+)$/im);
+        const dtMatch = body.match(/^DTSTART[^:]*:(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/im);
+        const descMatch = body.match(/^DESCRIPTION[^:]*:(.+)$/im);
+        const title = sumMatch ? sumMatch[1].replace(/\\n/g, " ").replace(/\\,/g, ",").trim() : "";
+        if (!title) return;
+        const ymd = dtMatch ? makeValidYMD(dtMatch[1], dtMatch[2], dtMatch[3]) : null;
+        const time = dtMatch && dtMatch[4] ? `${dtMatch[4]}:${dtMatch[5]}` : "";
+        const inferred = inferPriorityAndCategory(title);
+        items.push({
+          title,
+          date: ymd || fallbackYMD || getTodayYMD(),
+          time,
+          priority: inferred.priority,
+          category: inferred.category,
+          notes: descMatch ? descMatch[1].replace(/\\n/g, " ").trim() : ""
+        });
+      });
+      return items;
+    };
+
+    const parseStructuredJSON = (rawText, fallbackYMD) => {
+      const data = JSON.parse(rawText);
+      const arr = Array.isArray(data) ? data : Array.isArray(data?.tasks) ? data.tasks : [data];
+      return arr
+        .filter((x) => x && typeof x === "object")
+        .map((x) => {
+          const title = String(x.title || x.name || x.summary || x.content || x.noidung || x.viec || "").trim();
+          if (!title) return null;
+          const rawDate = String(x.date || x.ngay || x.targetDate || "");
+          const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+            ? rawDate
+            : extractDateFromSegment(rawDate).date || fallbackYMD || getTodayYMD();
+          const time = extractTimeFromSegment(String(x.time || x.gio || "")).time;
+          const inferred = inferPriorityAndCategory(`${title} ${x.priority || ""} ${x.category || ""}`);
+          return {
+            title,
+            date,
+            time,
+            priority: ["high", "medium", "low"].includes(x.priority) ? x.priority : inferred.priority,
+            category: ["study", "project", "english", "work", "personal"].includes(x.category) ? x.category : inferred.category,
+            notes: String(x.notes || x.ghichu || x.description || "").trim()
+          };
+        })
+        .filter(Boolean);
+    };
+
+    const readUint16LE = (bytes, off) => bytes[off] | (bytes[off + 1] << 8);
+    const readUint32LE = (bytes, off) =>
+      (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
+
+    const inflateBytes = async (bytes, format) => {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("DecompressionStream unavailable");
+      }
+      const ds = new DecompressionStream(format);
+      const stream = new Blob([bytes]).stream().pipeThrough(ds);
+      const buf = await new Response(stream).arrayBuffer();
+      return new Uint8Array(buf);
+    };
+
+    const unzipEntries = async (arrayBuffer) => {
+      const bytes = new Uint8Array(arrayBuffer);
+      const files = new Map();
+      // Locate End of Central Directory (PK\x05\x06)
+      let eocdOffset = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i -= 1) {
+        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset === -1) return files;
+      const cdOffset = readUint32LE(bytes, eocdOffset + 16);
+      const totalEntries = readUint16LE(bytes, eocdOffset + 10);
+      let ptr = cdOffset;
+      const td = new TextDecoder("utf-8");
+
+      for (let idx = 0; idx < totalEntries && ptr + 46 <= bytes.length; idx += 1) {
+        if (readUint32LE(bytes, ptr) !== 0x02014b50) break;
+        const method = readUint16LE(bytes, ptr + 10);
+        const compSize = readUint32LE(bytes, ptr + 20);
+        const nameLen = readUint16LE(bytes, ptr + 28);
+        const extraLen = readUint16LE(bytes, ptr + 30);
+        const commentLen = readUint16LE(bytes, ptr + 32);
+        const localOffset = readUint32LE(bytes, ptr + 42);
+        const name = td.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+
+        if (readUint32LE(bytes, localOffset) === 0x04034b50) {
+          const lNameLen = readUint16LE(bytes, localOffset + 26);
+          const lExtraLen = readUint16LE(bytes, localOffset + 28);
+          const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+          const compressed = bytes.subarray(dataStart, dataStart + compSize);
+          if (method === 0) {
+            files.set(name, compressed);
+          } else if (method === 8) {
+            try {
+              const raw = await inflateBytes(compressed, "deflate-raw");
+              files.set(name, raw);
+            } catch {
+              // Skip unreadable entry
+            }
+          }
+        }
+      }
+      return files;
+    };
+
+    const extractTextFromDocx = async (arrayBuffer) => {
+      const zip = await unzipEntries(arrayBuffer);
+      const docBytes = zip.get("word/document.xml");
+      if (!docBytes) return "";
+      const xmlStr = new TextDecoder("utf-8").decode(docBytes);
+      const xml = new DOMParser().parseFromString(xmlStr, "application/xml");
+      const lines = [];
+      const body = xml.getElementsByTagName("w:body")[0] || xml.documentElement;
+      Array.from(body.children).forEach((child) => {
+        if (child.localName === "p") {
+          const t = Array.from(child.getElementsByTagName("w:t"))
+            .map((n) => n.textContent || "")
+            .join("")
+            .trim();
+          if (t) lines.push(t);
+        } else if (child.localName === "tbl") {
+          Array.from(child.getElementsByTagName("w:tr")).forEach((tr) => {
+            const cells = Array.from(tr.getElementsByTagName("w:tc")).map((tc) =>
+              Array.from(tc.getElementsByTagName("w:t"))
+                .map((n) => n.textContent || "")
+                .join(" ")
+                .trim()
+            );
+            const rowLine = cells.filter(Boolean).join(" | ");
+            if (rowLine) lines.push(rowLine);
+          });
+        }
+      });
+      return lines.join("\n");
+    };
+
+    const excelSerialToYMD = (serial) => {
+      const n = Number(serial);
+      if (!Number.isFinite(n) || n < 35000 || n > 65000) return null;
+      const utcMs = Math.round((n - 25569) * 86400000);
+      const d = new Date(utcMs);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+    };
+
+    const extractTextFromXlsx = async (arrayBuffer) => {
+      const zip = await unzipEntries(arrayBuffer);
+      const td = new TextDecoder("utf-8");
+      const sharedStrings = [];
+      if (zip.has("xl/sharedStrings.xml")) {
+        const ssXml = new DOMParser().parseFromString(td.decode(zip.get("xl/sharedStrings.xml")), "application/xml");
+        Array.from(ssXml.getElementsByTagName("si")).forEach((si) => {
+          const txt = Array.from(si.getElementsByTagName("t"))
+            .map((n) => n.textContent || "")
+            .join("");
+          sharedStrings.push(txt);
+        });
+      }
+      const sheetName = Array.from(zip.keys()).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
+      if (!sheetName) return "";
+      const sheetXml = new DOMParser().parseFromString(td.decode(zip.get(sheetName)), "application/xml");
+      const rows = [];
+      Array.from(sheetXml.getElementsByTagName("row")).forEach((rowNode) => {
+        const cells = Array.from(rowNode.getElementsByTagName("c")).map((c) => {
+          const type = c.getAttribute("t") || "";
+          if (type === "inlineStr") {
+            return Array.from(c.getElementsByTagName("t"))
+              .map((n) => n.textContent || "")
+              .join("")
+              .trim();
+          }
+          const vNode = c.getElementsByTagName("v")[0];
+          const v = vNode ? vNode.textContent || "" : "";
+          if (type === "s") return (sharedStrings[Number(v)] || "").trim();
+          const asDate = excelSerialToYMD(v);
+          return asDate || v.trim();
+        });
+        const cleanRow = cells.filter(Boolean).join("\t");
+        if (cleanRow) rows.push(cleanRow);
+      });
+      return rows.join("\n");
+    };
+
+    const decodePdfStringLiterals = (content) => {
+      const pieces = [];
+      const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|\[([^\]]+)\]\s*TJ/g;
+      let match;
+      while ((match = regex.exec(content)) !== null) {
+        const block = match[1] !== undefined ? match[1] : match[2];
+        const innerStrings = match[2] !== undefined ? Array.from(block.matchAll(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g)).map((m) => m[1]) : [block];
+        const decoded = innerStrings
+          .map((s) => s.replace(/\\([nrtbf()\\])/g, (_, ch) => ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[ch] || ch)))
+          .join("");
+        if (decoded.trim()) pieces.push(decoded.trim());
+      }
+      return pieces.join("\n");
+    };
+
+    const extractTextFromPdf = async (arrayBuffer) => {
+      const bytes = new Uint8Array(arrayBuffer);
+      const latin1 = new TextDecoder("latin1").decode(bytes);
+      const extracted = [];
+
+      // Try uncompressed text blocks first
+      const direct = decodePdfStringLiterals(latin1);
+      if (direct) extracted.push(direct);
+
+      // Scan FlateDecode streams
+      const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n([\s\S]*?)\r?\n?endstream/g;
+      let m;
+      while ((m = streamRegex.exec(latin1)) !== null) {
+        if (!/FlateDecode/i.test(m[1])) continue;
+        const startIdx = m.index + m[0].indexOf("stream") + 6 + (latin1[m.index + m[0].indexOf("stream") + 6] === "\r" ? 2 : 1);
+        const rawEndIdx = m.index + m[0].lastIndexOf("endstream");
+        if (rawEndIdx <= startIdx) continue;
+        try {
+          const out = await inflateBytes(bytes.subarray(startIdx, rawEndIdx), "deflate");
+          const txt = new TextDecoder("utf-8", { fatal: false }).decode(out);
+          const lit = decodePdfStringLiterals(txt);
+          if (lit) extracted.push(lit);
+        } catch {
+          // Ignore non-deflate or corrupt streams
+        }
+      }
+
+      const joined = extracted.join("\n").trim();
+      const printableRatio = joined
+        ? joined.replace(/[^\p{L}\p{N}\s.,:/\-–|()]/gu, "").length / Math.max(joined.length, 1)
+        : 0;
+      return printableRatio > 0.55 ? joined : "";
+    };
+
+    const renderImportPreview = (fileName) => {
+      if (!smartImportPreview || !smartImportItemsEl || !smartImportSummary) return;
+      if (!stagedImportItems.length) {
+        smartImportPreview.hidden = true;
+        return;
+      }
+
+      smartImportPreview.hidden = false;
+      smartImportSummary.textContent =
+        currentLang === "en"
+          ? `Detected ${stagedImportItems.length} task(s)${fileName ? ` from ${fileName}` : ""}`
+          : `Đã nhận diện ${stagedImportItems.length} công việc${fileName ? ` từ "${fileName}"` : ""}`;
+
+      smartImportItemsEl.innerHTML = "";
+      stagedImportItems.forEach((item, idx) => {
+        const matchExisting = tasks.find(
+          (tItem) =>
+            tItem.date === item.date &&
+            normalizeTitleKey(tItem.title) === normalizeTitleKey(item.title)
+        );
+        item.matchedId = matchExisting ? matchExisting.id : null;
+
+        const row = document.createElement("div");
+        row.className = "import-item-row";
+
+        const top = document.createElement("div");
+        top.className = "import-item-top";
+
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.className = "import-item-check";
+        check.checked = item.selected !== false;
+        check.addEventListener("change", () => {
+          item.selected = check.checked;
+        });
+
+        const tInput = document.createElement("input");
+        tInput.type = "text";
+        tInput.className = "import-item-title-input";
+        tInput.value = item.title;
+        tInput.setAttribute("aria-label", `Nội dung công việc ${idx + 1}`);
+        tInput.addEventListener("input", () => {
+          item.title = tInput.value;
+        });
+
+        const badge = document.createElement("span");
+        badge.className = `import-mode-badge${item.matchedId ? " is-update" : ""}`;
+        badge.textContent = item.matchedId ? t("import.modeUpdate") : t("import.modeAdd");
+
+        top.appendChild(check);
+        top.appendChild(tInput);
+        top.appendChild(badge);
+
+        const meta = document.createElement("div");
+        meta.className = "import-item-meta";
+
+        const dInput = document.createElement("input");
+        dInput.type = "date";
+        dInput.className = "import-item-date";
+        dInput.value = item.date || selectedDateStr || getTodayYMD();
+        dInput.setAttribute("aria-label", `Ngày công việc ${idx + 1}`);
+        dInput.addEventListener("change", () => {
+          item.date = dInput.value;
+          const nextMatch = tasks.find(
+            (tItem) =>
+              tItem.date === item.date &&
+              normalizeTitleKey(tItem.title) === normalizeTitleKey(item.title)
+          );
+          item.matchedId = nextMatch ? nextMatch.id : null;
+          badge.className = `import-mode-badge${item.matchedId ? " is-update" : ""}`;
+          badge.textContent = item.matchedId ? t("import.modeUpdate") : t("import.modeAdd");
+        });
+
+        const tmInput = document.createElement("input");
+        tmInput.type = "time";
+        tmInput.className = "import-item-time";
+        tmInput.value = item.time || "";
+        tmInput.setAttribute("aria-label", `Giờ công việc ${idx + 1}`);
+        tmInput.addEventListener("change", () => {
+          item.time = tmInput.value;
+        });
+
+        const fillBtn = document.createElement("button");
+        fillBtn.type = "button";
+        fillBtn.className = "import-fill-one-btn";
+        fillBtn.textContent = t("import.fillOne");
+        fillBtn.addEventListener("click", () => {
+          if (item.matchedId) {
+            editingId = item.matchedId;
+            if (formHeading) formHeading.textContent = t("planner.editFormTitle");
+            if (submitBtn) submitBtn.textContent = t("planner.updateBtn");
+            if (cancelEditBtn) cancelEditBtn.hidden = false;
+          }
+          titleInput.value = item.title;
+          dateInput.value = item.date;
+          timeInput.value = item.time || "";
+          prioritySelect.value = item.priority || "medium";
+          categorySelect.value = item.category || "personal";
+          horizonSelect.value = inferHorizonFromDate(item.date);
+          if (item.notes) notesInput.value = item.notes;
+          setFeedback(t("import.filledOneMsg"));
+          titleInput.focus();
+        });
+
+        meta.appendChild(dInput);
+        meta.appendChild(tmInput);
+        meta.appendChild(fillBtn);
+
+        const nInput = document.createElement("input");
+        nInput.type = "text";
+        nInput.className = "import-item-note-input";
+        nInput.value = item.notes || "";
+        nInput.placeholder = currentLang === "en" ? "Room / Note (optional)..." : "Phòng thi / Ghi chú nhắc việc...";
+        nInput.addEventListener("input", () => {
+          item.notes = nInput.value;
+        });
+
+        row.appendChild(top);
+        row.appendChild(meta);
+        row.appendChild(nInput);
+        smartImportItemsEl.appendChild(row);
+      });
+    };
+
+    const processSchedulePayload = (detected, sourceLabel) => {
+      if (!detected || !detected.length) {
+        stagedImportItems = [];
+        if (smartImportPreview) smartImportPreview.hidden = true;
+        setImportStatus(t("import.emptyErr"), true);
+        return;
+      }
+
+      stagedImportItems = detected.map((item) => ({ ...item, selected: true }));
+      setImportStatus("");
+
+      // Auto-populate main form immediately with the first/single detected task for instant convenience
+      const first = stagedImportItems[0];
+      titleInput.value = first.title;
+      dateInput.value = first.date;
+      timeInput.value = first.time || "";
+      prioritySelect.value = first.priority || "medium";
+      categorySelect.value = first.category || "personal";
+      horizonSelect.value = inferHorizonFromDate(first.date);
+      if (first.notes) notesInput.value = first.notes;
+
+      renderImportPreview(sourceLabel);
+      setImportStatus(
+        stagedImportItems.length === 1
+          ? t("import.filledOneMsg")
+          : currentLang === "en"
+            ? `Recognized ${stagedImportItems.length} items — review below and click Save!`
+            : `Đã nhận diện ${stagedImportItems.length} công việc & tự điền ngày/nội dung — kiểm tra bên dưới rồi bấm Lưu!`
+      );
+    };
+
+    const handleImportedFile = async (file) => {
+      if (!file) return;
+      const name = file.name || "";
+      const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+      const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
+      const fallback = dateInput.value || selectedDateStr || getTodayYMD();
+
+      if (!isImage && importImageThumbBox) {
+        importImageThumbBox.hidden = true;
+      }
+
+      try {
+        let detected = [];
+        if (isImage) {
+          const ocrText = await extractTextFromImageFile(file);
+          detected = parseNaturalScheduleText(ocrText, fallback);
+          if (!detected.length && importOcrRawWrap) {
+            importOcrRawWrap.open = true;
+          }
+        } else if (ext === "docx") {
+          const text = await extractTextFromDocx(await file.arrayBuffer());
+          detected = parseNaturalScheduleText(text, fallback);
+        } else if (ext === "xlsx") {
+          const text = await extractTextFromXlsx(await file.arrayBuffer());
+          detected = parseStructuredCSV(text, "tsv", fallback);
+        } else if (ext === "pdf") {
+          const text = await extractTextFromPdf(await file.arrayBuffer());
+          if (!text) {
+            setImportStatus(t("import.pdfScannedErr"), true);
+            return;
+          }
+          detected = parseNaturalScheduleText(text, fallback);
+        } else if (ext === "ics") {
+          detected = parseICS(await file.text(), fallback);
+        } else if (ext === "json") {
+          detected = parseStructuredJSON(await file.text(), fallback);
+        } else if (ext === "csv" || ext === "tsv") {
+          detected = parseStructuredCSV(await file.text(), ext, fallback);
+        } else if (ext === "html" || ext === "htm" || ext === "xml") {
+          const rawHtml = await file.text();
+          const parsedDoc = new DOMParser().parseFromString(rawHtml, "text/html");
+          const plain = parsedDoc.body ? parsedDoc.body.innerText || parsedDoc.body.textContent || "" : rawHtml;
+          detected = parseNaturalScheduleText(plain, fallback);
+        } else {
+          detected = parseNaturalScheduleText(await file.text(), fallback);
+        }
+
+        processSchedulePayload(detected, name || (isImage ? "Ảnh chụp" : "Tệp"));
+      } catch (err) {
+        if (isImage) {
+          setImportStatus(t("import.ocrOfflineErr"), true);
+        } else {
+          setImportStatus(t("import.emptyErr"), true);
+        }
+      } finally {
+        if (taskFileInput) taskFileInput.value = "";
+      }
+    };
+
+    if (ocrReparseBtn && importOcrRawText) {
+      ocrReparseBtn.addEventListener("click", () => {
+        const raw = importOcrRawText.value.trim();
+        const fallback = dateInput.value || selectedDateStr || getTodayYMD();
+        const detected = parseNaturalScheduleText(raw, fallback);
+        processSchedulePayload(detected, currentLang === "en" ? "Edited OCR text" : "Chữ đã sửa từ ảnh");
+      });
+    }
+
+    if (taskPasteImageBtn) {
+      taskPasteImageBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.read) {
+            const clipItems = await navigator.clipboard.read();
+            for (const clipItem of clipItems) {
+              const imgType = clipItem.types.find((type) => type.startsWith("image/"));
+              if (imgType) {
+                const blob = await clipItem.getType(imgType);
+                const ext = imgType.split("/")[1] || "png";
+                const file = new File([blob], `clipboard-image.${ext}`, { type: imgType });
+                await handleImportedFile(file);
+                return;
+              }
+            }
+          }
+          setImportStatus(t("import.ocrNoImageClip"), true);
+        } catch {
+          setImportStatus(t("import.ocrNoImageClip"), true);
+        }
+      });
+    }
+
+    // Ctrl+V paste image support directly inside planner / smart import card
+    document.addEventListener("paste", (e) => {
+      const files = Array.from(e.clipboardData?.files || []);
+      const imgFile = files.find((f) => f.type && f.type.startsWith("image/"));
+      if (!imgFile) return;
+      const inPlanner =
+        (smartImportCard && (smartImportCard.contains(document.activeElement) || form.contains(document.activeElement))) ||
+        document.activeElement === document.body;
+      if (inPlanner) {
+        e.preventDefault();
+        handleImportedFile(imgFile);
+      }
+    });
+
+    if (taskFileInput) {
+      taskFileInput.addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (f) handleImportedFile(f);
+      });
+    }
+
+    if (taskFileDropzone) {
+      ["dragenter", "dragover"].forEach((evt) => {
+        taskFileDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          taskFileDropzone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        taskFileDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          taskFileDropzone.classList.remove("is-dragover");
+        });
+      });
+      taskFileDropzone.addEventListener("drop", (e) => {
+        const f = e.dataTransfer?.files?.[0];
+        if (f) handleImportedFile(f);
+      });
+    }
+
+    if (dayImportTrigger && taskFileInput) {
+      dayImportTrigger.addEventListener("click", () => {
+        dateInput.value = selectedDateStr;
+        horizonSelect.value = inferHorizonFromDate(selectedDateStr);
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        taskFileInput.click();
+      });
+    }
+
+    if (taskPasteToggle && taskPasteBox) {
+      taskPasteToggle.addEventListener("click", () => {
+        taskPasteBox.hidden = !taskPasteBox.hidden;
+        if (!taskPasteBox.hidden && taskPasteRaw) taskPasteRaw.focus();
+      });
+    }
+
+    if (taskPasteParseBtn && taskPasteRaw) {
+      taskPasteParseBtn.addEventListener("click", () => {
+        const raw = taskPasteRaw.value.trim();
+        const fallback = dateInput.value || selectedDateStr || getTodayYMD();
+        const detected = parseNaturalScheduleText(raw, fallback);
+        processSchedulePayload(detected, currentLang === "en" ? "Pasted text" : "Văn bản dán");
+      });
+    }
+
+    if (smartImportClearBtn) {
+      smartImportClearBtn.addEventListener("click", () => {
+        stagedImportItems = [];
+        if (smartImportPreview) smartImportPreview.hidden = true;
+        if (importImageThumbBox) importImageThumbBox.hidden = true;
+        setImportStatus("");
+      });
+    }
+
+    if (smartImportApplyBtn) {
+      smartImportApplyBtn.addEventListener("click", () => {
+        const chosen = stagedImportItems.filter((item) => item.selected !== false && item.title.trim());
+        if (!chosen.length) {
+          setImportStatus(t("import.emptyErr"), true);
+          return;
+        }
+
+        let addedCount = 0;
+        let updatedCount = 0;
+        chosen.forEach((item, idx) => {
+          const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : getTodayYMD();
+          const payload = {
+            title: item.title.trim(),
+            date: cleanDate,
+            time: item.time || "",
+            priority: item.priority || "medium",
+            category: item.category || "personal",
+            horizon: inferHorizonFromDate(cleanDate),
+            notes: item.notes || ""
+          };
+
+          const targetId =
+            item.matchedId ||
+            tasks.find((x) => x.date === cleanDate && normalizeTitleKey(x.title) === normalizeTitleKey(payload.title))?.id;
+
+          if (targetId) {
+            tasks = tasks.map((x) => (x.id === targetId ? { ...x, ...payload } : x));
+            updatedCount += 1;
+          } else {
+            tasks.unshift({
+              id: `imp-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+              ...payload,
+              done: false,
+              createdAt: Date.now() + idx
+            });
+            addedCount += 1;
+          }
+        });
+
+        const firstParsed = parseYMD(chosen[0].date);
+        if (firstParsed) {
+          selectedDateStr = chosen[0].date;
+          viewYear = firstParsed.getFullYear();
+          viewMonth = firstParsed.getMonth();
+        }
+
+        saveTasks();
+        resetFormMode(true);
+        stagedImportItems = [];
+        if (smartImportPreview) smartImportPreview.hidden = true;
+        if (importImageThumbBox) importImageThumbBox.hidden = true;
+        if (taskPasteBox) taskPasteBox.hidden = true;
+        if (taskPasteRaw) taskPasteRaw.value = "";
+        setImportStatus("");
+        setFeedback(
+          t("import.appliedMsg")
+            .replace("{add}", String(addedCount))
+            .replace("{upd}", String(updatedCount))
+        );
+        renderAll();
+      });
+    }
 
     if (todayJumpCalBtn) {
       todayJumpCalBtn.addEventListener("click", () => {
@@ -1987,6 +3631,580 @@
         submitBtn.textContent = editingId ? t("planner.updateBtn") : t("planner.addBtn");
       }
       renderAll();
+    });
+  }
+
+  /* =========================================================
+     PERSONAL CASH FLOW & EXPENSE TRACKER
+  ========================================================= */
+  function initCashFlowManager() {
+    const form = document.getElementById("cashflow-form");
+    const amountInput = document.getElementById("cf-amount");
+    const amountPreview = document.getElementById("cf-amount-preview");
+    const titleInput = document.getElementById("cf-title");
+    const dateInput = document.getElementById("cf-date");
+    const categorySelect = document.getElementById("cf-category");
+    const methodSelect = document.getElementById("cf-method");
+    const noteInput = document.getElementById("cf-note");
+    const submitBtn = document.getElementById("cf-submit-btn");
+    const cancelEditBtn = document.getElementById("cf-cancel-edit");
+    const formHeading = document.getElementById("cf-form-heading");
+    const feedback = document.getElementById("cf-feedback");
+
+    const kpiTodayTotal = document.getElementById("cf-today-total");
+    const kpiTodayCount = document.getElementById("cf-today-count");
+    const kpiMonthTotal = document.getElementById("cf-month-total");
+    const kpiMonthCount = document.getElementById("cf-month-count");
+    const kpiAllTotal = document.getElementById("cf-all-total");
+    const kpiAllCount = document.getElementById("cf-all-count");
+    const kpiBudgetCard = document.querySelector(".kpi-budget");
+    const kpiBudgetVal = document.getElementById("cf-budget-remaining");
+    const kpiBudgetCaption = document.getElementById("cf-budget-caption");
+    const kpiBudgetFill = document.getElementById("cf-budget-bar-fill");
+    const setBudgetBtn = document.getElementById("cf-set-budget-btn");
+
+    const filterBtns = Array.from(document.querySelectorAll(".cf-filter-btn"));
+    const searchInput = document.getElementById("cf-search");
+    const catFilter = document.getElementById("cf-cat-filter");
+    const monthFilter = document.getElementById("cf-month-filter");
+    const filteredSummary = document.getElementById("cf-filtered-summary");
+    const categoryBarsEl = document.getElementById("cf-category-bars");
+    const listEl = document.getElementById("cf-list");
+    const quickChips = Array.from(document.querySelectorAll(".cf-chip"));
+    const exportCsvBtn = document.getElementById("cf-export-csv");
+    const exportJsonBtn = document.getElementById("cf-export-json");
+    const clearAllBtn = document.getElementById("cf-clear-all");
+
+    if (!form || !amountInput || !titleInput || !dateInput || !listEl) return;
+
+    let expenses = [];
+    let monthlyBudget = 0;
+    let activeFilter = "all";
+    let editingId = null;
+
+    const loadCashflow = () => {
+      try {
+        const raw = localStorage.getItem(CASHFLOW_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        expenses = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        expenses = [];
+      }
+      try {
+        const bRaw = Number(localStorage.getItem(CASHFLOW_BUDGET_KEY) || 0);
+        monthlyBudget = Number.isFinite(bRaw) && bRaw > 0 ? Math.round(bRaw) : 0;
+      } catch {
+        monthlyBudget = 0;
+      }
+    };
+
+    const saveCashflow = () => {
+      try {
+        localStorage.setItem(CASHFLOW_STORAGE_KEY, JSON.stringify(expenses));
+      } catch {
+        // Ignore storage error
+      }
+    };
+
+    const saveBudget = () => {
+      try {
+        localStorage.setItem(CASHFLOW_BUDGET_KEY, String(monthlyBudget));
+      } catch {
+        // Ignore storage error
+      }
+    };
+
+    const formatMoney = (num) => {
+      const val = Math.round(Number(num) || 0);
+      const formatted = new Intl.NumberFormat("vi-VN").format(val);
+      return currentLang === "en" ? `${formatted} VND` : `${formatted} ₫`;
+    };
+
+    const parseMoneyInput = (raw) => {
+      let s = String(raw || "").trim().toLowerCase().replace(/\s+/g, "");
+      if (!s) return 0;
+      if (/^\d+([.,]\d+)?k$/.test(s)) {
+        const num = Number(s.slice(0, -1).replace(",", "."));
+        return Number.isFinite(num) ? Math.round(num * 1000) : 0;
+      }
+      if (/^\d+([.,]\d+)?(tr|m)$/.test(s)) {
+        const clean = s.replace(/(tr|m)$/, "").replace(",", ".");
+        const num = Number(clean);
+        return Number.isFinite(num) ? Math.round(num * 1000000) : 0;
+      }
+      const digitsOnly = s.replace(/[^\d]/g, "");
+      const parsed = Number(digitsOnly);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+
+    const getCatLabel = (c) => {
+      const map = {
+        food: t("cf.catFood"),
+        transport: t("cf.catTransport"),
+        study: t("cf.catStudy"),
+        shopping: t("cf.catShopping"),
+        bills: t("cf.catBills"),
+        health: t("cf.catHealth"),
+        fun: t("cf.catFun"),
+        other: t("cf.catOther")
+      };
+      return map[c] || c;
+    };
+
+    const getMethodLabel = (m) => {
+      const map = {
+        transfer: t("cf.mTransfer"),
+        cash: t("cf.mCash"),
+        ewallet: t("cf.mEwallet")
+      };
+      return map[m] || m;
+    };
+
+    const updateAmountPreview = () => {
+      if (!amountPreview) return;
+      amountPreview.textContent = formatMoney(parseMoneyInput(amountInput.value));
+    };
+
+    const setFeedback = (msg, isError = false) => {
+      if (!feedback) return;
+      feedback.textContent = msg;
+      feedback.classList.remove("is-success", "is-error");
+      if (msg) feedback.classList.add(isError ? "is-error" : "is-success");
+    };
+
+    const resetFormMode = (preserveDate = true) => {
+      editingId = null;
+      const keepDate = preserveDate && dateInput.value ? dateInput.value : formatDateYMD(new Date());
+      form.reset();
+      dateInput.value = keepDate;
+      quickChips.forEach((c) => c.classList.remove("active"));
+      updateAmountPreview();
+      if (formHeading) formHeading.textContent = t("cf.formTitle");
+      if (submitBtn) submitBtn.textContent = t("cf.addBtn");
+      if (cancelEditBtn) cancelEditBtn.hidden = true;
+    };
+
+    const refreshMonthOptions = () => {
+      if (!monthFilter) return;
+      const prev = monthFilter.value || "all";
+      const set = new Set();
+      expenses.forEach((item) => {
+        if (item.date && /^\d{4}-\d{2}/.test(item.date)) set.add(item.date.slice(0, 7));
+      });
+      const sorted = Array.from(set).sort().reverse();
+      monthFilter.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = t("planner.allMonths");
+      monthFilter.appendChild(allOpt);
+
+      sorted.forEach((ym) => {
+        const [yr, mo] = ym.split("-");
+        const opt = document.createElement("option");
+        opt.value = ym;
+        opt.textContent = currentLang === "en" ? `${mo}/${yr}` : `Tháng ${mo}/${yr}`;
+        monthFilter.appendChild(opt);
+      });
+      monthFilter.value = sorted.includes(prev) ? prev : "all";
+    };
+
+    const renderKpis = () => {
+      const now = new Date();
+      const todayYMD = formatDateYMD(now);
+      const thisYM = todayYMD.slice(0, 7);
+
+      const todayItems = expenses.filter((x) => x.date === todayYMD);
+      const monthItems = expenses.filter((x) => x.date && x.date.startsWith(thisYM));
+
+      const todaySum = todayItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const monthSum = monthItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const allSum = expenses.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      if (kpiTodayTotal) kpiTodayTotal.textContent = formatMoney(todaySum);
+      if (kpiTodayCount) {
+        kpiTodayCount.textContent =
+          currentLang === "en" ? `${todayItems.length} item(s)` : `${todayItems.length} khoản chi`;
+      }
+
+      if (kpiMonthTotal) kpiMonthTotal.textContent = formatMoney(monthSum);
+      if (kpiMonthCount) {
+        kpiMonthCount.textContent =
+          currentLang === "en" ? `${monthItems.length} item(s) this month` : `${monthItems.length} khoản trong tháng`;
+      }
+
+      if (kpiAllTotal) kpiAllTotal.textContent = formatMoney(allSum);
+      if (kpiAllCount) {
+        kpiAllCount.textContent =
+          currentLang === "en" ? `${expenses.length} total recorded` : `Tổng ${expenses.length} khoản đã ghi`;
+      }
+
+      if (kpiBudgetVal && kpiBudgetCaption && kpiBudgetFill) {
+        if (!monthlyBudget) {
+          if (kpiBudgetCard) kpiBudgetCard.classList.remove("is-over");
+          kpiBudgetVal.textContent = currentLang === "en" ? "Not set" : "Chưa đặt";
+          kpiBudgetCaption.textContent =
+            currentLang === "en" ? 'Click "Set Monthly Budget" to track' : 'Bấm "Đặt hạn mức tháng" để theo dõi';
+          kpiBudgetFill.style.width = "0%";
+        } else {
+          const remaining = monthlyBudget - monthSum;
+          const pct = Math.min(100, Math.round((monthSum / monthlyBudget) * 100));
+          const isOver = remaining < 0;
+          if (kpiBudgetCard) kpiBudgetCard.classList.toggle("is-over", isOver);
+          kpiBudgetVal.textContent = isOver
+            ? `-${formatMoney(Math.abs(remaining))}`
+            : formatMoney(remaining);
+          kpiBudgetCaption.textContent = isOver
+            ? currentLang === "en"
+              ? `Exceeded budget of ${formatMoney(monthlyBudget)}`
+              : `Vượt hạn mức ${formatMoney(monthlyBudget)}`
+            : currentLang === "en"
+              ? `Used ${pct}% of ${formatMoney(monthlyBudget)}`
+              : `Đã dùng ${pct}% / ${formatMoney(monthlyBudget)}`;
+          kpiBudgetFill.style.width = `${pct}%`;
+        }
+      }
+    };
+
+    const renderCashflowList = () => {
+      const now = new Date();
+      const todayYMD = formatDateYMD(now);
+      const thisYM = todayYMD.slice(0, 7);
+      const weekStart = formatDateYMD(addDays(now, -((now.getDay() + 6) % 7)));
+      const weekEnd = formatDateYMD(addDays(now, 6 - ((now.getDay() + 6) % 7)));
+
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      const catVal = catFilter?.value || "all";
+      const monthVal = monthFilter?.value || "all";
+
+      const filtered = expenses
+        .filter((item) => {
+          if (activeFilter === "today") return item.date === todayYMD;
+          if (activeFilter === "week") return item.date >= weekStart && item.date <= weekEnd;
+          if (activeFilter === "month") return item.date && item.date.startsWith(thisYM);
+          return true;
+        })
+        .filter((item) => (catVal === "all" ? true : item.category === catVal))
+        .filter((item) => (monthVal === "all" ? true : item.date && item.date.startsWith(monthVal)))
+        .filter((item) => {
+          if (!query) return true;
+          const hay = `${item.title} ${item.note || ""} ${getCatLabel(item.category)}`.toLowerCase();
+          return hay.includes(query);
+        })
+        .sort((a, b) => {
+          const dCmp = (b.date || "").localeCompare(a.date || "");
+          if (dCmp !== 0) return dCmp;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+      const filteredTotal = filtered.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      if (filteredSummary) {
+        filteredSummary.textContent =
+          currentLang === "en"
+            ? `Showing ${filtered.length} expense(s) · Total used: ${formatMoney(filteredTotal)}`
+            : `Đang tổng hợp ${filtered.length} khoản · Tổng đã sử dụng: ${formatMoney(filteredTotal)}`;
+      }
+
+      if (categoryBarsEl) {
+        if (!filtered.length || filteredTotal <= 0) {
+          categoryBarsEl.hidden = true;
+          categoryBarsEl.innerHTML = "";
+        } else {
+          categoryBarsEl.hidden = false;
+          const totalsByCat = new Map();
+          filtered.forEach((item) => {
+            const c = item.category || "other";
+            totalsByCat.set(c, (totalsByCat.get(c) || 0) + (Number(item.amount) || 0));
+          });
+          const sortedCats = Array.from(totalsByCat.entries()).sort((a, b) => b[1] - a[1]);
+          categoryBarsEl.innerHTML = "";
+          sortedCats.slice(0, 5).forEach(([cat, amt]) => {
+            const pct = Math.max(1, Math.round((amt / filteredTotal) * 100));
+            const row = document.createElement("div");
+            row.className = "cf-bar-row";
+
+            const head = document.createElement("div");
+            head.className = "cf-bar-head";
+            const left = document.createElement("span");
+            left.textContent = `${getCatLabel(cat)} (${pct}%)`;
+            const right = document.createElement("span");
+            right.textContent = formatMoney(amt);
+            head.appendChild(left);
+            head.appendChild(right);
+
+            const track = document.createElement("div");
+            track.className = "cf-bar-track";
+            const fill = document.createElement("div");
+            fill.className = "cf-bar-fill";
+            fill.style.width = `${pct}%`;
+            track.appendChild(fill);
+
+            row.appendChild(head);
+            row.appendChild(track);
+            categoryBarsEl.appendChild(row);
+          });
+        }
+      }
+
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "planner-empty";
+        empty.textContent = t("cf.emptyList");
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "cf-expense-item";
+
+        const main = document.createElement("div");
+        main.className = "cf-expense-main";
+
+        const h4 = document.createElement("h4");
+        h4.className = "cf-expense-title";
+        h4.textContent = item.title;
+        main.appendChild(h4);
+
+        if (item.note) {
+          const p = document.createElement("p");
+          p.className = "task-notes";
+          p.textContent = item.note;
+          main.appendChild(p);
+        }
+
+        const badges = document.createElement("div");
+        badges.className = "task-badges";
+
+        const dBadge = document.createElement("span");
+        dBadge.className = "task-badge badge-date";
+        const parsedDate = parseYMD(item.date);
+        dBadge.textContent = parsedDate
+          ? parsedDate.toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric"
+            })
+          : item.date;
+        badges.appendChild(dBadge);
+
+        const cBadge = document.createElement("span");
+        cBadge.className = "task-badge";
+        cBadge.textContent = getCatLabel(item.category);
+        badges.appendChild(cBadge);
+
+        const mBadge = document.createElement("span");
+        mBadge.className = "task-badge badge-horizon";
+        mBadge.textContent = getMethodLabel(item.method);
+        badges.appendChild(mBadge);
+
+        main.appendChild(badges);
+
+        const right = document.createElement("div");
+        right.className = "cf-expense-right";
+
+        const amtSpan = document.createElement("strong");
+        amtSpan.className = "cf-expense-amount";
+        amtSpan.textContent = `-${formatMoney(item.amount)}`;
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "task-icon-btn";
+        editBtn.setAttribute("aria-label", currentLang === "en" ? "Edit expense" : "Sửa khoản chi");
+        editBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
+        editBtn.addEventListener("click", () => {
+          editingId = item.id;
+          amountInput.value = String(item.amount);
+          updateAmountPreview();
+          titleInput.value = item.title;
+          dateInput.value = item.date;
+          categorySelect.value = item.category || "other";
+          methodSelect.value = item.method || "transfer";
+          noteInput.value = item.note || "";
+          if (formHeading) formHeading.textContent = t("cf.editFormTitle");
+          if (submitBtn) submitBtn.textContent = t("cf.updateBtn");
+          if (cancelEditBtn) cancelEditBtn.hidden = false;
+          setFeedback("");
+          form.scrollIntoView({ behavior: "smooth", block: "center" });
+          amountInput.focus();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "task-icon-btn delete";
+        delBtn.setAttribute("aria-label", currentLang === "en" ? "Delete expense" : "Xóa khoản chi");
+        delBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
+        delBtn.addEventListener("click", () => {
+          expenses = expenses.filter((x) => x.id !== item.id);
+          if (editingId === item.id) resetFormMode(true);
+          saveCashflow();
+          renderCashflowAll();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        right.appendChild(amtSpan);
+        right.appendChild(actions);
+
+        card.appendChild(main);
+        card.appendChild(right);
+        listEl.appendChild(card);
+      });
+    };
+
+    const renderCashflowAll = () => {
+      renderKpis();
+      refreshMonthOptions();
+      renderCashflowList();
+    };
+
+    amountInput.addEventListener("input", () => {
+      quickChips.forEach((c) => c.classList.remove("active"));
+      updateAmountPreview();
+    });
+
+    quickChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = Number(chip.dataset.cfAmount || 0);
+        if (val > 0) {
+          amountInput.value = String(val);
+          quickChips.forEach((c) => c.classList.toggle("active", c === chip));
+          updateAmountPreview();
+          if (!titleInput.value.trim()) titleInput.focus();
+        }
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const amount = parseMoneyInput(amountInput.value);
+      const title = titleInput.value.trim();
+      const date = dateInput.value;
+
+      if (!amount || amount <= 0 || !title || !date) {
+        setFeedback(t("cf.errRequired"), true);
+        return;
+      }
+
+      const payload = {
+        amount,
+        title,
+        date,
+        category: categorySelect.value || "other",
+        method: methodSelect.value || "transfer",
+        note: noteInput.value.trim()
+      };
+
+      if (editingId) {
+        expenses = expenses.map((x) => (x.id === editingId ? { ...x, ...payload } : x));
+        setFeedback(t("cf.updatedMsg"));
+      } else {
+        expenses.unshift({
+          id: `cf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          ...payload,
+          createdAt: Date.now()
+        });
+        setFeedback(t("cf.savedMsg"));
+      }
+
+      saveCashflow();
+      resetFormMode(true);
+      renderCashflowAll();
+    });
+
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener("click", () => {
+        resetFormMode(true);
+        setFeedback("");
+      });
+    }
+
+    if (setBudgetBtn) {
+      setBudgetBtn.addEventListener("click", () => {
+        const nextStr = window.prompt(t("cf.budgetPrompt"), monthlyBudget ? String(monthlyBudget) : "3000000");
+        if (nextStr === null) return;
+        monthlyBudget = parseMoneyInput(nextStr);
+        saveBudget();
+        renderKpis();
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.cfilter || "all";
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderCashflowList();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", renderCashflowList);
+    if (catFilter) catFilter.addEventListener("change", renderCashflowList);
+    if (monthFilter) monthFilter.addEventListener("change", renderCashflowList);
+
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener("click", () => {
+        const headers = ["Ngày", "Khoản chi", "Số tiền (VNĐ)", "Danh mục", "Hình thức", "Ghi chú"];
+        const rows = expenses.map((x) => [
+          x.date,
+          `"${String(x.title || "").replace(/"/g, '""')}"`,
+          x.amount,
+          `"${getCatLabel(x.category)}"`,
+          `"${getMethodLabel(x.method)}"`,
+          `"${String(x.note || "").replace(/"/g, '""')}"`
+        ]);
+        const csv = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "quockhang-dong-tien.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (exportJsonBtn) {
+      exportJsonBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(expenses, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "quockhang-dong-tien.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener("click", () => {
+        if (!expenses.length) return;
+        if (!window.confirm(t("cf.confirmClear"))) return;
+        expenses = [];
+        saveCashflow();
+        resetFormMode(false);
+        renderCashflowAll();
+      });
+    }
+
+    loadCashflow();
+    dateInput.value = formatDateYMD(new Date());
+    updateAmountPreview();
+    renderCashflowAll();
+
+    onLanguageChangedCallbacks.push(() => {
+      if (formHeading) formHeading.textContent = editingId ? t("cf.editFormTitle") : t("cf.formTitle");
+      if (submitBtn) submitBtn.textContent = editingId ? t("cf.updateBtn") : t("cf.addBtn");
+      updateAmountPreview();
+      renderCashflowAll();
     });
   }
 
@@ -2437,7 +4655,7 @@
     const updateEffects = () => {
       ticking = false;
 
-      if (window.innerWidth > 768) {
+      if (document.documentElement.getAttribute("data-device") !== "mobile" && window.innerWidth > 768) {
         const visibleItems = pstItems.filter((item) => !item.classList.contains("is-hidden"));
         visibleItems.forEach((item, idx) => {
           const card = item.querySelector(".pst-card");
@@ -2617,11 +4835,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initDeviceMode();
     initThemeToggle();
     initLanguageSwitch();
     initHeaderAndNav();
     initMobileDrawer();
     initSchedulePlanner();
+    initCashFlowManager();
     initEnglishReader();
     initStickyDeckAndParallax();
     initProjectFilters();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="light" data-device="laptop">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,13 @@
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
         }
+      } catch {}
+      try {
+        const isPhoneHardware =
+          window.innerWidth <= 820 ||
+          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 1024) ||
+          /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        document.documentElement.setAttribute("data-device", isPhoneHardware ? "mobile" : "laptop");
       } catch {}
     })();
   </script>
@@ -53,6 +60,7 @@
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
         <a href="#hero" class="nav-pill active" data-section="hero" data-i18n="nav.home">TRANG CHỦ</a>
         <a href="#planner" class="nav-pill" data-section="planner" data-i18n="nav.planner">LỊCH BIỂU</a>
+        <a href="#cashflow" class="nav-pill" data-section="cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
         <a href="#english-reader" class="nav-pill" data-section="english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
         <a href="#about" class="nav-pill" data-section="about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" class="nav-pill" data-section="projects" data-i18n="nav.projects">DỰ ÁN</a>
@@ -61,6 +69,24 @@
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="device-toggle-btn"
+          id="device-toggle"
+          aria-label="Chuyển đổi giao diện Điện thoại hoặc Laptop"
+          title="Chuyển đổi giao diện Điện thoại / Laptop"
+        >
+          <svg class="icon-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+            <line x1="2" y1="20" x2="22" y2="20"></line>
+          </svg>
+          <svg class="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span class="device-label" id="device-label">Laptop</span>
+        </button>
+
         <button
           type="button"
           class="theme-toggle-btn"
@@ -118,6 +144,7 @@
       <nav class="mobile-nav" aria-label="Điều hướng di động">
         <a href="#hero" data-i18n="nav.home">TRANG CHỦ</a>
         <a href="#planner" data-i18n="nav.planner">LỊCH BIỂU</a>
+        <a href="#cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
         <a href="#english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
         <a href="#about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" data-i18n="nav.projects">DỰ ÁN</a>
@@ -125,6 +152,23 @@
         <a href="#contact" data-i18n="nav.contact">LIÊN HỆ</a>
       </nav>
       <div class="mobile-drawer-footer">
+        <button
+          type="button"
+          class="device-toggle-btn"
+          id="mobile-device-toggle"
+          aria-label="Chuyển đổi giao diện Điện thoại hoặc Laptop"
+        >
+          <svg class="icon-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+            <line x1="2" y1="20" x2="22" y2="20"></line>
+          </svg>
+          <svg class="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span class="device-label-mobile">Chế độ: Laptop</span>
+        </button>
+
         <button
           type="button"
           class="theme-toggle-btn"
@@ -207,6 +251,14 @@
               <span data-i18n="hero.ctaToday">Việc hôm nay</span>
               <span class="btn-count-pill" id="hero-today-badge">0</span>
             </button>
+
+            <a href="#cashflow" class="hero-resume-btn hero-btn-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span data-i18n="hero.ctaCashflow">Quản lý dòng tiền</span>
+            </a>
 
             <a href="#english-reader" class="hero-resume-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -429,6 +481,9 @@
                 <button type="button" class="btn-submit btn-day-add" id="focus-selected-day-form" data-i18n="cal.addForDay">
                   + Thêm / Cập nhật việc cho ngày này
                 </button>
+                <button type="button" class="btn-secondary-glass btn-day-import" id="day-import-trigger" data-i18n="cal.importForDay">
+                  Tải ảnh lịch thi / tệp tự điền
+                </button>
               </div>
             </div>
           </div>
@@ -440,6 +495,90 @@
             <div class="planner-form-head">
               <h3 id="planner-form-heading" data-i18n="planner.formTitle">Thêm / Cập nhật lịch biểu</h3>
               <span class="planner-auto-badge" data-i18n="planner.autoSaved">Tự động lưu</span>
+            </div>
+
+            <!-- Khung nhập ảnh (OCR đa font) & tệp tự động nhận diện ngày, giờ, nội dung -->
+            <div class="smart-import-card" id="smart-import-card">
+              <div class="smart-import-head">
+                <div>
+                  <span class="smart-import-tag" data-i18n="import.tag">NHẬN DIỆN ẢNH (OCR ĐA FONT) &amp; TỆP</span>
+                  <h4 class="smart-import-title" data-i18n="import.title">Thêm / Cập nhật nhanh từ Ảnh hoặc Tệp</h4>
+                </div>
+                <div class="smart-import-head-btns">
+                  <button type="button" class="btn-ghost-sm" id="task-paste-image-btn" data-i18n="import.pasteImgBtn">Dán ảnh</button>
+                  <button type="button" class="btn-ghost-sm" id="task-paste-toggle" data-i18n="import.pasteToggle">Dán chữ</button>
+                </div>
+              </div>
+
+              <label class="import-dropzone" id="task-file-dropzone" for="task-file-input" tabindex="0">
+                <input
+                  type="file"
+                  id="task-file-input"
+                  accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif,.txt,.md,.csv,.tsv,.json,.ics,.docx,.xlsx,.html,.htm,.xml,.pdf"
+                  hidden
+                >
+                <span class="import-dz-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </span>
+                <span class="import-dz-copy">
+                  <strong data-i18n="import.dropTitle">Chọn / kéo thả Ảnh lịch thi, thông báo hoặc Tệp lịch</strong>
+                  <small data-i18n="import.dropHint">Nhận dạng mọi font chữ trong ảnh (PNG, JPG, WEBP), .docx, .xlsx, .csv, .ics, .txt, .pdf — hoặc bấm Ctrl+V dán ảnh</small>
+                </span>
+              </label>
+
+              <div class="import-ocr-progress" id="import-ocr-progress" hidden>
+                <div class="import-ocr-progress-top">
+                  <span id="import-ocr-stage">Đang nhận diện chữ trong ảnh...</span>
+                  <strong id="import-ocr-pct">0%</strong>
+                </div>
+                <div class="import-ocr-track">
+                  <div class="import-ocr-fill" id="import-ocr-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="import-image-thumb-box" id="import-image-thumb-box" hidden>
+                <img id="import-image-thumb" alt="Ảnh lịch trình đã tải lên">
+                <div class="import-image-meta">
+                  <span id="import-image-info">Đang xem trước ảnh</span>
+                  <details class="ocr-raw-details" id="import-ocr-raw-wrap">
+                    <summary data-i18n="import.rawTextToggle">Xem / sửa chữ đọc được từ ảnh</summary>
+                    <textarea id="import-ocr-raw-text" rows="4" aria-label="Văn bản nhận diện được từ ảnh"></textarea>
+                    <div class="smart-paste-actions">
+                      <button type="button" class="btn-ghost-sm" id="ocr-reparse-btn" data-i18n="import.reparseBtn">Phân tích lại chữ này</button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <div class="smart-paste-box" id="task-paste-box" hidden>
+                <textarea
+                  id="task-paste-raw"
+                  rows="3"
+                  placeholder="Ví dụ:&#10;26/12/2026 09:00 - Nộp báo cáo đồ án (Ưu tiên cao)&#10;Ngày mai 19:30 - Ôn luyện nghe Tiếng Anh"
+                ></textarea>
+                <div class="smart-paste-actions">
+                  <button type="button" class="btn-ghost-sm" id="task-paste-parse-btn" data-i18n="import.parseBtn">Phân tích &amp; nhận diện</button>
+                </div>
+              </div>
+
+              <p class="smart-import-status" id="smart-import-status" hidden></p>
+
+              <div class="smart-import-preview" id="smart-import-preview" hidden>
+                <div class="import-preview-top">
+                  <strong id="smart-import-summary">Đã nhận diện 0 công việc</strong>
+                  <button type="button" class="btn-ghost-sm" id="smart-import-clear" data-i18n="import.clearBtn">Đóng</button>
+                </div>
+                <div class="smart-import-items" id="smart-import-items"></div>
+                <div class="smart-import-apply-row">
+                  <button type="button" class="btn-submit" id="smart-import-apply-btn" data-i18n="import.applyBtn">
+                    Điền &amp; Lưu các mục đã chọn vào lịch
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div class="form-field">
@@ -549,7 +688,184 @@
       </div>
     </section>
 
-    <!-- 03. ENGLISH VOICE READER STUDIO (KHÔNG GIỚI HẠN SỐ TỪ) -->
+    <!-- 03. PERSONAL CASH FLOW & EXPENSE TRACKER -->
+    <section class="workspace-section cashflow-section" id="cashflow">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">CASHFLOW</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline" data-i18n="cf.eyebrow">// TÀI CHÍNH CÁ NHÂN</span>
+            <h2 class="section-title" data-i18n="cf.title">Quản Lý Dòng Tiền &amp; Chi Tiêu</h2>
+            <p class="section-lead" data-i18n="cf.subtitle">
+              Ghi lại từng khoản đã chi trong ngày hoặc trong tháng — hệ thống tự động cộng tổng số tiền bạn đã sử dụng, phân loại theo danh mục và theo dõi hạn mức chi tiêu.
+            </p>
+          </div>
+
+          <div class="cashflow-budget-pill">
+            <button type="button" class="btn-ghost-sm" id="cf-set-budget-btn" data-i18n="cf.setBudgetBtn">Đặt hạn mức tháng</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI cards tổng hợp dòng tiền -->
+        <div class="cashflow-kpis">
+          <article class="cf-kpi-card kpi-today">
+            <span class="cf-kpi-label" data-i18n="cf.kpiToday">Đã chi hôm nay</span>
+            <strong class="cf-kpi-val" id="cf-today-total">0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-today-count">0 khoản chi</span>
+          </article>
+
+          <article class="cf-kpi-card kpi-month">
+            <span class="cf-kpi-label" data-i18n="cf.kpiMonth">Đã chi tháng này</span>
+            <strong class="cf-kpi-val" id="cf-month-total">0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-month-count">0 khoản trong tháng</span>
+          </article>
+
+          <article class="cf-kpi-card kpi-all">
+            <span class="cf-kpi-label" data-i18n="cf.kpiAll">Tổng tiền đã sử dụng</span>
+            <strong class="cf-kpi-val" id="cf-all-total">0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-all-count">Tổng 0 khoản đã ghi</span>
+          </article>
+
+          <article class="cf-kpi-card kpi-budget">
+            <span class="cf-kpi-label" data-i18n="cf.kpiBudget">Hạn mức &amp; Còn lại tháng này</span>
+            <strong class="cf-kpi-val" id="cf-budget-remaining">Chưa đặt</strong>
+            <span class="cf-kpi-sub" id="cf-budget-caption">Bấm "Đặt hạn mức tháng" để theo dõi</span>
+            <div class="cf-budget-track" aria-hidden="true">
+              <div class="cf-budget-fill" id="cf-budget-bar-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cashflow-grid">
+          <!-- Form nhập khoản chi -->
+          <form class="cashflow-form-card" id="cashflow-form" novalidate>
+            <div class="planner-form-head">
+              <h3 id="cf-form-heading" data-i18n="cf.formTitle">Ghi khoản chi tiêu mới</h3>
+              <span class="planner-auto-badge" data-i18n="planner.autoSaved">Tự động lưu</span>
+            </div>
+
+            <div class="form-field">
+              <div class="cf-amount-label-row">
+                <label for="cf-amount" data-i18n="cf.labelAmount">Số tiền đã chi (VNĐ) *</label>
+                <span class="cf-amount-preview" id="cf-amount-preview">0 ₫</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="cf-amount"
+                name="amount"
+                placeholder="Ví dụ: 50000 hoặc 150.000"
+                required
+              >
+              <div class="cf-amount-chips" aria-label="Chọn nhanh số tiền">
+                <button type="button" class="quick-chip cf-chip" data-cf-amount="20000">20.000₫</button>
+                <button type="button" class="quick-chip cf-chip" data-cf-amount="50000">50.000₫</button>
+                <button type="button" class="quick-chip cf-chip" data-cf-amount="100000">100.000₫</button>
+                <button type="button" class="quick-chip cf-chip" data-cf-amount="200000">200.000₫</button>
+                <button type="button" class="quick-chip cf-chip" data-cf-amount="500000">500.000₫</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="cf-title" data-i18n="cf.labelTitle">Chi cho việc gì *</label>
+              <input type="text" id="cf-title" name="title" placeholder="Ví dụ: Cơm trưa, Đổ xăng, Mua giáo trình..." required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-date" data-i18n="cf.labelDate">Ngày chi *</label>
+                <input type="date" id="cf-date" name="date" required>
+              </div>
+
+              <div class="form-field">
+                <label for="cf-category" data-i18n="cf.labelCategory">Danh mục</label>
+                <select id="cf-category" name="category">
+                  <option value="food" data-i18n="cf.catFood">Ăn uống</option>
+                  <option value="transport" data-i18n="cf.catTransport">Di chuyển / Xăng</option>
+                  <option value="study" data-i18n="cf.catStudy">Học tập / Công việc</option>
+                  <option value="shopping" data-i18n="cf.catShopping">Mua sắm</option>
+                  <option value="bills" data-i18n="cf.catBills">Hóa đơn / Nhà ở</option>
+                  <option value="health" data-i18n="cf.catHealth">Sức khỏe</option>
+                  <option value="fun" data-i18n="cf.catFun">Giải trí</option>
+                  <option value="other" data-i18n="cf.catOther">Khác</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-method" data-i18n="cf.labelMethod">Hình thức</label>
+                <select id="cf-method" name="method">
+                  <option value="transfer" data-i18n="cf.mTransfer">Chuyển khoản / QR</option>
+                  <option value="cash" data-i18n="cf.mCash">Tiền mặt</option>
+                  <option value="ewallet" data-i18n="cf.mEwallet">Ví điện tử</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="cf-note" data-i18n="cf.labelNote">Ghi chú (tuỳ chọn)</label>
+                <input type="text" id="cf-note" name="note" placeholder="Ví dụ: Tiền mặt, Momo...">
+              </div>
+            </div>
+
+            <div class="planner-form-actions">
+              <button type="submit" class="btn-submit" id="cf-submit-btn" data-i18n="cf.addBtn">+ Ghi khoản đã chi</button>
+              <button type="button" class="btn-secondary-glass" id="cf-cancel-edit" hidden data-i18n="planner.cancelEdit">Hủy sửa</button>
+            </div>
+            <p class="form-feedback" id="cf-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Bảng thống kê & danh sách chi tiêu -->
+          <div class="cashflow-board-card">
+            <div class="planner-toolbar">
+              <div class="planner-filter-tabs" role="tablist" aria-label="Lọc dòng tiền">
+                <button type="button" class="p-filter-btn cf-filter-btn active" data-cfilter="all" data-i18n="cf.fAll">Tất cả</button>
+                <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="today" data-i18n="cf.fToday">Hôm nay</button>
+                <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="week" data-i18n="cf.fWeek">Tuần này</button>
+                <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="month" data-i18n="cf.fMonth">Tháng này</button>
+              </div>
+
+              <div class="cf-search-grid">
+                <input type="search" id="cf-search" class="planner-search-input" placeholder="Tìm khoản chi..." aria-label="Tìm khoản chi">
+                <select id="cf-cat-filter" class="planner-month-select" aria-label="Lọc theo danh mục">
+                  <option value="all" data-i18n="cf.allCats">Mọi danh mục</option>
+                  <option value="food" data-i18n="cf.catFood">Ăn uống</option>
+                  <option value="transport" data-i18n="cf.catTransport">Di chuyển / Xăng</option>
+                  <option value="study" data-i18n="cf.catStudy">Học tập / Công việc</option>
+                  <option value="shopping" data-i18n="cf.catShopping">Mua sắm</option>
+                  <option value="bills" data-i18n="cf.catBills">Hóa đơn / Nhà ở</option>
+                  <option value="health" data-i18n="cf.catHealth">Sức khỏe</option>
+                  <option value="fun" data-i18n="cf.catFun">Giải trí</option>
+                  <option value="other" data-i18n="cf.catOther">Khác</option>
+                </select>
+                <select id="cf-month-filter" class="planner-month-select" aria-label="Lọc theo tháng">
+                  <option value="all" data-i18n="planner.allMonths">Mọi tháng</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cf-summary-strip" id="cf-filtered-summary" aria-live="polite">
+              Đang tổng hợp: 0 khoản · Đã sử dụng 0 ₫
+            </div>
+
+            <div class="cf-breakdown" id="cf-category-bars" hidden></div>
+
+            <div class="cf-list" id="cf-list" aria-live="polite"></div>
+
+            <div class="planner-footer-actions">
+              <div class="planner-io-group">
+                <button type="button" class="btn-ghost-sm" id="cf-export-csv" data-i18n="cf.exportCsv">Xuất CSV (Excel)</button>
+                <button type="button" class="btn-ghost-sm" id="cf-export-json" data-i18n="planner.export">Xuất JSON</button>
+              </div>
+              <button type="button" class="btn-ghost-sm btn-danger-ghost" id="cf-clear-all" data-i18n="cf.clearAll">Xóa dữ liệu chi tiêu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ENGLISH VOICE READER STUDIO (KHÔNG GIỚI HẠN SỐ TỪ) -->
     <section class="workspace-section reader-section" id="english-reader">
       <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">SPEECH</div>
 
@@ -1319,6 +1635,7 @@
 
       <nav class="footer-nav" aria-label="Điều hướng cuối trang">
         <a href="#planner" data-i18n="nav.planner">Lịch biểu</a>
+        <a href="#cashflow" data-i18n="nav.cashflow">Dòng tiền</a>
         <a href="#english-reader" data-i18n="nav.reader">Đọc Tiếng Anh</a>
         <a href="#about" data-i18n="nav.about">Giới thiệu</a>
         <a href="#projects" data-i18n="nav.projects">Dự án</a>
@@ -1358,6 +1675,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- Thanh điều hướng nhanh dưới đáy dành cho Giao diện Điện thoại -->
+  <nav class="mobile-quick-dock" id="mobile-quick-dock" aria-label="Thanh truy cập nhanh trên điện thoại">
+    <a href="#hero" class="dock-btn" data-dock="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span data-i18n="dock.home">Trang chủ</span>
+    </a>
+    <a href="#planner" class="dock-btn" data-dock="planner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span data-i18n="dock.calendar">Lịch</span>
+    </a>
+    <button type="button" class="dock-btn dock-today" id="dock-today-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span data-i18n="dock.today">Hôm nay</span>
+      <span class="dock-badge" id="dock-today-badge">0</span>
+    </button>
+    <a href="#cashflow" class="dock-btn" data-dock="cashflow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+      <span data-i18n="dock.cashflow">Dòng tiền</span>
+    </a>
+    <a href="#english-reader" class="dock-btn" data-dock="english-reader">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <span data-i18n="dock.reader">Đọc EN</span>
+    </a>
+  </nav>
 
   <!-- Modal Thông Báo Việc Cần Làm Hôm Nay -->
   <div class="modal-backdrop" id="today-modal" hidden>
