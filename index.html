@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
-  <title>Bùi Nguyễn Quốc Khang | Web Developer Portfolio</title>
+  <meta name="description" content="Không gian cá nhân &amp; Portfolio của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu tuần/tháng, Studio đọc tiếng Anh không giới hạn số từ và dự án Web.">
+  <title>quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="quockhang">
   <meta property="og:url" content="https://quockhang-portfolio.vercel.app/">
-  <meta property="og:title" content="Bùi Nguyễn Quốc Khang | Web Developer Portfolio">
-  <meta property="og:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
+  <meta property="og:title" content="quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace">
+  <meta property="og:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu công việc, công cụ đọc văn bản tiếng Anh và dự án Web.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bùi Nguyễn Quốc Khang | Web Developer Portfolio">
-  <meta name="twitter:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang — Sinh viên CNTT &amp; Web Developer.">
+  <meta name="twitter:title" content="quockhang — Bùi Nguyễn Quốc Khang | Portfolio &amp; Workspace">
+  <meta name="twitter:description" content="Portfolio cá nhân của Bùi Nguyễn Quốc Khang (quockhang) — Lịch biểu công việc, công cụ đọc văn bản tiếng Anh và dự án Web.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
 
-  <!-- Lớp nền tối khí quyển (Ambient Background) -->
+  <!-- Lớp nền tối rực rỡ (Vibrant Ambient Background) -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-blob blob-teal"></div>
     <div class="ambient-blob blob-amber"></div>
@@ -42,6 +42,8 @@
       <nav class="nav-pills" aria-label="Điều hướng chính">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
         <a href="#hero" class="nav-pill active" data-section="hero" data-i18n="nav.home">TRANG CHỦ</a>
+        <a href="#planner" class="nav-pill" data-section="planner" data-i18n="nav.planner">LỊCH BIỂU</a>
+        <a href="#english-reader" class="nav-pill" data-section="english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
         <a href="#about" class="nav-pill" data-section="about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" class="nav-pill" data-section="projects" data-i18n="nav.projects">DỰ ÁN</a>
         <a href="#interests" class="nav-pill" data-section="interests" data-i18n="nav.services">CHUYÊN MÔN</a>
@@ -88,6 +90,8 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Điều hướng di động">
         <a href="#hero" data-i18n="nav.home">TRANG CHỦ</a>
+        <a href="#planner" data-i18n="nav.planner">LỊCH BIỂU</a>
+        <a href="#english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
         <a href="#about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" data-i18n="nav.projects">DỰ ÁN</a>
         <a href="#interests" data-i18n="nav.services">CHUYÊN MÔN</a>
@@ -108,7 +112,7 @@
   <main id="main-content">
     <!-- 01. HERO SECTION -->
     <section class="hero-section" id="hero">
-      <div class="hero-bg-heading parallax-text" data-speed="0.08" aria-hidden="true">PORTFOLIO</div>
+      <div class="hero-bg-heading parallax-text" data-speed="0.08" aria-hidden="true">QUOCKHANG</div>
 
       <div class="hero-container">
         <div class="hero-left-content">
@@ -120,13 +124,13 @@
               </svg>
               <span data-i18n="hero.badge1">2+ năm thực hành Web</span>
             </span>
-            <span class="hero-eyebrow-pill">
+            <span class="hero-eyebrow-pill hero-eyebrow-accent">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
-              <span data-i18n="hero.badge2">10+ dự án cá nhân</span>
+              <span data-i18n="hero.badge2">Không gian cá nhân &amp; Công cụ</span>
             </span>
           </div>
 
@@ -137,16 +141,26 @@
           <h2 class="hero-name">Bùi Nguyễn Quốc Khang</h2>
 
           <p class="hero-description-text" data-i18n="hero.bio">
-            Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện gọn gàng, tốc độ cao, trải nghiệm mượt mà trên mọi thiết bị và mã nguồn dễ bảo trì.
+            Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện nổi bật, tốc độ cao, quản lý lịch biểu cá nhân và công cụ luyện nghe Tiếng Anh thông minh.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#contact" class="hero-resume-btn">
+            <a href="#planner" class="hero-resume-btn hero-btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span data-i18n="hero.ctaContact">Liên hệ</span>
+              <span data-i18n="hero.ctaPlanner">Lịch biểu tuần &amp; tháng</span>
+            </a>
+            <a href="#english-reader" class="hero-resume-btn hero-btn-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span data-i18n="hero.ctaReader">Đọc Tiếng Anh</span>
             </a>
             <a href="#projects" class="hero-resume-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -187,9 +201,10 @@
 
         <div class="hero-portrait-layer">
           <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-ring" aria-hidden="true"></div>
 
           <figure class="hero-portrait-figure">
-            <img src="hero-portrait.png" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
+            <img src="hero-portrait.jpg?v=1" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
           </figure>
 
           <div class="hero-right-content" aria-hidden="true">
@@ -200,7 +215,7 @@
         </div>
       </div>
 
-      <a href="#about" class="scroll-indicator" aria-label="Cuộn xuống phần Giới thiệu">
+      <a href="#planner" class="scroll-indicator" aria-label="Cuộn xuống Lịch biểu cá nhân">
         <span class="scroll-mouse" aria-hidden="true">
           <span class="scroll-wheel"></span>
         </span>
@@ -208,7 +223,324 @@
       </a>
     </section>
 
-    <!-- 02. ABOUT & JOURNEY SECTION -->
+    <!-- 02. PERSONAL SCHEDULE PLANNER (TUẦN TỚI & THÁNG TỚI) -->
+    <section class="workspace-section planner-section" id="planner">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">PLANNER</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline" data-i18n="planner.eyebrow">// KHÔNG GIAN CÁ NHÂN HÓA</span>
+            <h2 class="section-title" data-i18n="planner.title">Lịch biểu Tuần &amp; Tháng tới</h2>
+            <p class="section-lead" data-i18n="planner.subtitle">
+              Ghi chú, sắp xếp và theo dõi toàn bộ kế hoạch học tập, dự án và công việc cá nhân trong những tuần tới và tháng tới. Dữ liệu tự động lưu trên trình duyệt của bạn.
+            </p>
+          </div>
+
+          <div class="workspace-user-pill">
+            <img src="avatar-thumb.jpg?v=1" alt="Quốc Khang" class="workspace-user-avatar">
+            <div class="workspace-user-meta">
+              <strong>Bùi Nguyễn Quốc Khang</strong>
+              <span id="planner-today-label">Hôm nay</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh mục tiêu cá nhân + 4 thẻ thống kê -->
+        <div class="planner-top-bar">
+          <div class="focus-banner">
+            <div class="focus-banner-left">
+              <span class="focus-badge" data-i18n="planner.focusBadge">MỤC TIÊU CÁ NHÂN</span>
+              <p id="planner-focus-text" class="focus-text">Hoàn thiện kỹ năng Web &amp; Luyện nghe Tiếng Anh mỗi ngày</p>
+            </div>
+            <button type="button" class="focus-edit-btn" id="edit-focus-btn" data-i18n="planner.editFocus">Đổi mục tiêu</button>
+          </div>
+
+          <div class="planner-stats">
+            <article class="p-stat-card stat-cyan">
+              <span class="p-stat-label" data-i18n="planner.statTotal">Tổng kế hoạch</span>
+              <strong id="stat-total-tasks">0</strong>
+            </article>
+            <article class="p-stat-card stat-teal">
+              <span class="p-stat-label" data-i18n="planner.statWeeks">Các tuần tới</span>
+              <strong id="stat-week-tasks">0</strong>
+            </article>
+            <article class="p-stat-card stat-amber">
+              <span class="p-stat-label" data-i18n="planner.statMonths">Các tháng tới</span>
+              <strong id="stat-month-tasks">0</strong>
+            </article>
+            <article class="p-stat-card stat-violet">
+              <span class="p-stat-label" data-i18n="planner.statDone">Đã hoàn thành</span>
+              <strong id="stat-done-tasks">0%</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="planner-progress-wrap" aria-label="Tiến độ hoàn thành công việc">
+          <div class="planner-progress-bar">
+            <div class="planner-progress-fill" id="planner-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Bố cục 2 cột: Form thêm lịch + Danh sách lịch biểu -->
+        <div class="planner-grid">
+          <form class="planner-form-card" id="planner-form" novalidate>
+            <div class="planner-form-head">
+              <h3 id="planner-form-heading" data-i18n="planner.formTitle">Thêm lịch biểu mới</h3>
+              <span class="planner-auto-badge" data-i18n="planner.autoSaved">Tự động lưu</span>
+            </div>
+
+            <div class="form-field">
+              <label for="task-title" data-i18n="planner.labelTitle">Việc cần làm / Sự kiện *</label>
+              <input type="text" id="task-title" name="title" placeholder="Ví dụ: Nộp báo cáo đồ án Web, Ôn tập từ vựng..." required>
+            </div>
+
+            <div class="form-field">
+              <label data-i18n="planner.labelQuick">Chọn nhanh mốc thời gian</label>
+              <div class="quick-date-pills">
+                <button type="button" class="quick-chip" data-preset="today" data-i18n="planner.presetToday">Hôm nay</button>
+                <button type="button" class="quick-chip" data-preset="this-week" data-i18n="planner.presetThisWeek">Cuối tuần này</button>
+                <button type="button" class="quick-chip" data-preset="next-week" data-i18n="planner.presetNextWeek">Tuần tới</button>
+                <button type="button" class="quick-chip" data-preset="next-month" data-i18n="planner.presetNextMonth">Tháng tới</button>
+                <button type="button" class="quick-chip" data-preset="three-months" data-i18n="planner.preset3Months">3 tháng tới</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="task-horizon" data-i18n="planner.labelHorizon">Giai đoạn</label>
+                <select id="task-horizon" name="horizon">
+                  <option value="this-week" data-i18n="planner.hThisWeek">Tuần này</option>
+                  <option value="upcoming-weeks" selected data-i18n="planner.hWeeks">Các tuần tới</option>
+                  <option value="next-month" data-i18n="planner.hNextMonth">Tháng tới</option>
+                  <option value="upcoming-months" data-i18n="planner.hMonths">Các tháng tới</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="task-priority" data-i18n="planner.labelPriority">Mức độ ưu tiên</label>
+                <select id="task-priority" name="priority">
+                  <option value="high" data-i18n="planner.pHigh">Cao (Quan trọng)</option>
+                  <option value="medium" selected data-i18n="planner.pMedium">Trung bình</option>
+                  <option value="low" data-i18n="planner.pLow">Thấp</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="task-date" data-i18n="planner.labelDate">Ngày dự kiến *</label>
+                <input type="date" id="task-date" name="date" required>
+              </div>
+
+              <div class="form-field">
+                <label for="task-time" data-i18n="planner.labelTime">Giờ (tuỳ chọn)</label>
+                <input type="time" id="task-time" name="time">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="task-category" data-i18n="planner.labelCategory">Danh mục</label>
+              <select id="task-category" name="category">
+                <option value="study" data-i18n="planner.catStudy">Học tập</option>
+                <option value="project" data-i18n="planner.catProject">Dự án / Code</option>
+                <option value="english" data-i18n="planner.catEnglish">Tiếng Anh</option>
+                <option value="work" data-i18n="planner.catWork">Công việc</option>
+                <option value="personal" data-i18n="planner.catPersonal">Cá nhân</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-notes" data-i18n="planner.labelNotes">Ghi chú chi tiết</label>
+              <textarea id="task-notes" name="notes" rows="2" placeholder="Link tài liệu, địa điểm, hoặc ghi chú nhắc nhở..."></textarea>
+            </div>
+
+            <div class="planner-form-actions">
+              <button type="submit" class="btn-submit" id="planner-submit-btn" data-i18n="planner.addBtn">+ Lưu vào lịch biểu</button>
+              <button type="button" class="btn-secondary-glass" id="planner-cancel-edit" hidden data-i18n="planner.cancelEdit">Hủy sửa</button>
+            </div>
+            <p class="form-feedback" id="planner-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="planner-board-card">
+            <div class="planner-toolbar">
+              <div class="planner-filter-tabs" role="tablist" aria-label="Lọc lịch biểu">
+                <button type="button" class="p-filter-btn active" data-pfilter="all" data-i18n="planner.fAll">Tất cả</button>
+                <button type="button" class="p-filter-btn" data-pfilter="weeks" data-i18n="planner.fWeeks">Tuần tới</button>
+                <button type="button" class="p-filter-btn" data-pfilter="months" data-i18n="planner.fMonths">Tháng tới</button>
+                <button type="button" class="p-filter-btn" data-pfilter="high" data-i18n="planner.fHigh">Ưu tiên cao</button>
+                <button type="button" class="p-filter-btn" data-pfilter="done" data-i18n="planner.fDone">Đã xong</button>
+              </div>
+
+              <div class="planner-search-row">
+                <input type="search" id="planner-search" class="planner-search-input" placeholder="Tìm nhanh kế hoạch..." aria-label="Tìm nhanh kế hoạch">
+                <select id="planner-month-filter" class="planner-month-select" aria-label="Lọc theo tháng">
+                  <option value="all" data-i18n="planner.allMonths">Mọi tháng</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="planner-list" id="planner-list" aria-live="polite"></div>
+
+            <div class="planner-footer-actions">
+              <div class="planner-io-group">
+                <button type="button" class="btn-ghost-sm" id="planner-export-btn" data-i18n="planner.export">Xuất JSON</button>
+                <label class="btn-ghost-sm file-import-label" for="planner-import-input" data-i18n="planner.import">Nhập JSON</label>
+                <input type="file" id="planner-import-input" accept="application/json" hidden>
+              </div>
+              <button type="button" class="btn-ghost-sm btn-danger-ghost" id="planner-clear-done" data-i18n="planner.clearDone">Xóa việc đã xong</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ENGLISH VOICE READER STUDIO (KHÔNG GIỚI HẠN SỐ TỪ) -->
+    <section class="workspace-section reader-section" id="english-reader">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">SPEECH</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline tagline-amber" data-i18n="reader.eyebrow">// STUDIO LUYỆN NGHE &amp; PHÁT ÂM</span>
+            <h2 class="section-title" data-i18n="reader.title">Đọc Văn Bản Tiếng Anh</h2>
+            <p class="section-lead" data-i18n="reader.subtitle">
+              Nhập hoặc dán bất kỳ đoạn văn, bài báo hay tài liệu tiếng Anh dài bao nhiêu cũng được — hệ thống tự chia câu thông minh để đọc liên tục không bị ngắt và không giới hạn số từ.
+            </p>
+          </div>
+
+          <div class="unlimited-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="reader.unlimitedBadge">KHÔNG GIỚI HẠN SỐ TỪ · UNLIMITED WORDS</span>
+          </div>
+        </div>
+
+        <div class="reader-studio-card">
+          <div class="reader-topbar">
+            <div class="reader-metrics">
+              <div class="metric-chip">
+                <span data-i18n="reader.wordsLabel">Số từ:</span>
+                <strong id="reader-word-count">0</strong>
+              </div>
+              <div class="metric-chip">
+                <span data-i18n="reader.charsLabel">Ký tự:</span>
+                <strong id="reader-char-count">0</strong>
+              </div>
+              <div class="metric-chip">
+                <span data-i18n="reader.chunksLabel">Đoạn đọc:</span>
+                <strong id="reader-chunk-count">0</strong>
+              </div>
+              <div class="metric-chip metric-time">
+                <span data-i18n="reader.estLabel">Thời lượng:</span>
+                <strong id="reader-est-time">0s</strong>
+              </div>
+            </div>
+
+            <div class="reader-quick-tools">
+              <button type="button" class="btn-ghost-sm" id="reader-sample-btn" data-i18n="reader.loadSample">Tải đoạn mẫu</button>
+              <button type="button" class="btn-ghost-sm" id="reader-paste-btn" data-i18n="reader.pasteBtn">Dán văn bản</button>
+              <button type="button" class="btn-ghost-sm btn-danger-ghost" id="reader-clear-btn" data-i18n="reader.clearBtn">Xóa trắng</button>
+            </div>
+          </div>
+
+          <div class="reader-editor-wrap">
+            <label for="reader-input" class="sr-only" data-i18n="reader.inputLabel">Nhập văn bản tiếng Anh không giới hạn số từ</label>
+            <textarea
+              id="reader-input"
+              class="reader-textarea"
+              rows="9"
+              spellcheck="true"
+              lang="en"
+              placeholder="Paste or type any English text here — articles, essays, books, study notes... There is NO word limit!"
+            ></textarea>
+          </div>
+
+          <!-- Điều khiển giọng đọc & tốc độ -->
+          <div class="reader-controls-grid">
+            <div class="control-group">
+              <label for="reader-voice" data-i18n="reader.voiceLabel">Giọng đọc Tiếng Anh (Voice)</label>
+              <select id="reader-voice" class="reader-select"></select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="reader-rate" data-i18n="reader.rateLabel">Tốc độ đọc</label>
+                <span class="control-value" id="reader-rate-val">1.00x</span>
+              </div>
+              <input type="range" id="reader-rate" min="0.5" max="2" step="0.05" value="1">
+              <div class="speed-presets">
+                <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="reader-pitch" data-i18n="reader.pitchLabel">Cao độ giọng (Pitch)</label>
+                <span class="control-value" id="reader-pitch-val">1.00</span>
+              </div>
+              <input type="range" id="reader-pitch" min="0.7" max="1.4" step="0.05" value="1">
+            </div>
+          </div>
+
+          <!-- Thanh nút phát chính -->
+          <div class="reader-playback-bar">
+            <div class="playback-buttons">
+              <button type="button" class="btn-play-primary" id="reader-play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                <span data-i18n="reader.playBtn">Đọc ngay</span>
+              </button>
+
+              <button type="button" class="btn-playback-sec" id="reader-pause-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <span data-i18n="reader.pauseBtn">Tạm dừng</span>
+              </button>
+
+              <button type="button" class="btn-playback-sec" id="reader-prev-btn" disabled title="Câu trước">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+                <span data-i18n="reader.prevBtn">Câu trước</span>
+              </button>
+
+              <button type="button" class="btn-playback-sec" id="reader-next-btn" disabled title="Câu tiếp">
+                <span data-i18n="reader.nextBtn">Câu tiếp</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              </button>
+
+              <button type="button" class="btn-playback-stop" id="reader-stop-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+                <span data-i18n="reader.stopBtn">Dừng hẳn</span>
+              </button>
+            </div>
+
+            <div class="reader-status-pill" id="reader-status-pill" aria-live="polite">
+              <span class="eq-bars" id="reader-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+              <span id="reader-status-text" data-i18n="reader.statusReady">Sẵn sàng đọc</span>
+            </div>
+          </div>
+
+          <!-- Khung hiển thị câu đang đọc + thanh tiến độ -->
+          <div class="reader-stage">
+            <div class="reader-stage-head">
+              <span class="stage-label" data-i18n="reader.stageLabel">NỘI DUNG ĐANG ĐỌC TRỰC TIẾP</span>
+              <span class="stage-progress-text" id="reader-progress-label">0 / 0 (0%)</span>
+            </div>
+            <div class="reader-progress-track">
+              <div class="reader-progress-bar" id="reader-progress-bar" style="width: 0%;"></div>
+            </div>
+            <div class="reader-live-sentence" id="reader-live-sentence" lang="en">
+              Nhập hoặc dán đoạn văn tiếng Anh ở trên và bấm "Đọc ngay" để nghe phát âm rõ ràng từng câu.
+            </div>
+            <div class="reader-chunk-pills" id="reader-chunk-pills" aria-label="Chọn nhanh đoạn đang đọc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ABOUT & JOURNEY SECTION -->
     <section class="about-section" id="about">
       <div class="about-bg-title parallax-text" data-speed="0.06" aria-hidden="true" data-i18n="about.watermark">GIỚI THIỆU</div>
 
@@ -218,7 +550,7 @@
           <div class="about-portrait">
             <div class="about-profile-card">
               <div class="about-monogram-badge about-avatar-badge">
-                <img src="hero-portrait.png" alt="Bùi Nguyễn Quốc Khang">
+                <img src="avatar-thumb.jpg?v=1" alt="Bùi Nguyễn Quốc Khang">
               </div>
               <p class="about-card-name">Bùi Nguyễn Quốc Khang</p>
               <p class="about-card-sub" data-i18n="about.cardRole">Sinh viên CNTT &amp; Web Developer</p>
@@ -321,7 +653,7 @@
             </div>
           </div>
 
-          <!-- Hành trình học vấn & kinh nghiệm (tích hợp gọn cùng phong cách) -->
+          <!-- Hành trình học vấn & kinh nghiệm -->
           <div class="about-journey" id="journey">
             <h3 class="about-sub-heading" data-i18n="journey.title">Hành trình &amp; Học vấn</h3>
             <div class="journey-cards">
@@ -351,7 +683,7 @@
       </div>
     </section>
 
-    <!-- 03. PROJECTS SECTION (Sticky Stacked Deck + Technical Apps Grid) -->
+    <!-- 05. PROJECTS SECTION -->
     <section class="projects-section" id="projects">
       <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">WORK</div>
 
@@ -581,7 +913,7 @@
           </div>
         </div>
 
-        <!-- Secondary Grid: Thực hành & Hệ thống kỹ thuật (.apps-section) -->
+        <!-- Secondary Grid -->
         <div class="apps-section">
           <div class="apps-header">
             <h3 data-i18n="apps.title">Thực hành kỹ thuật &amp; Mini-Projects</h3>
@@ -664,7 +996,7 @@
       </div>
     </section>
 
-    <!-- 04. SERVICES / EXPERTISE SECTION (3x2 Grid Capsules) -->
+    <!-- 06. SERVICES / EXPERTISE SECTION -->
     <section class="beyond-code" id="interests">
       <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">SERVICES</div>
 
@@ -744,7 +1076,7 @@
       </div>
     </section>
 
-    <!-- 05. CONTACT SECTION -->
+    <!-- 07. CONTACT SECTION -->
     <section class="contact-section" id="contact">
       <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">CONNECT</div>
 
@@ -829,13 +1161,14 @@
   <footer class="footer">
     <div class="footer-container footer-centered">
       <a href="#hero" class="footer-logo-link">Bùi Nguyễn Quốc Khang</a>
-      <p class="footer-tagline" data-i18n="footer.tagline">SINH VIÊN CNTT · WEB DEVELOPER · FRONTEND &amp; FULL-STACK</p>
+      <p class="footer-tagline" data-i18n="footer.tagline">SINH VIÊN CNTT · WEB DEVELOPER · WORKSPACE CÁ NHÂN</p>
 
       <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+        <a href="#planner" data-i18n="nav.planner">Lịch biểu</a>
+        <a href="#english-reader" data-i18n="nav.reader">Đọc Tiếng Anh</a>
         <a href="#about" data-i18n="nav.about">Giới thiệu</a>
         <a href="#projects" data-i18n="nav.projects">Dự án</a>
         <a href="#interests" data-i18n="nav.services">Chuyên môn</a>
-        <a href="#journey" data-i18n="footer.journey">Hành trình</a>
         <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
       </nav>
 
@@ -863,7 +1196,7 @@
       </div>
 
       <div class="footer-bottom-centered">
-        <p>&copy; <span id="current-year"></span> Bùi Nguyễn Quốc Khang. All rights reserved.</p>
+        <p>&copy; <span id="current-year"></span> Bùi Nguyễn Quốc Khang (quockhang). All rights reserved.</p>
         <a href="#hero" class="footer-top-btn">
           <span>&uarr;</span>
           <span data-i18n="footer.top">Lên đầu trang</span>
