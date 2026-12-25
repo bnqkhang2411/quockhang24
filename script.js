@@ -15,6 +15,7 @@
       "nav.planner": "LỊCH BIỂU",
       "nav.cashflow": "DÒNG TIỀN",
       "nav.reader": "ĐỌC TIẾNG ANH",
+      "nav.translator": "DỊCH THUẬT",
       "nav.about": "GIỚI THIỆU",
       "nav.projects": "DỰ ÁN",
       "nav.services": "CHUYÊN MÔN",
@@ -204,8 +205,33 @@
       "reader.chunksLabel": "Đoạn đọc:",
       "reader.estLabel": "Thời lượng:",
       "reader.loadSample": "Tải đoạn mẫu",
+      "reader.uploadBtn": "Tải Ảnh / Tệp để đọc",
       "reader.pasteBtn": "Dán văn bản",
       "reader.clearBtn": "Xóa trắng",
+      "reader.ocrLoaded": "Đã nhận diện {words} từ từ \"{name}\" — sẵn sàng bấm Đọc ngay!",
+      "reader.ocrEmpty": "Không đọc được chữ từ tệp/ảnh này — thử ảnh rõ nét hơn hoặc dán trực tiếp.",
+      "reader.ocrOffline": "Không thể tải bộ nhận dạng ảnh OCR (kiểm tra mạng tới cdn.jsdelivr.net hoặc dùng tệp .txt/.docx).",
+      "tr.eyebrow": "// TIỆN ÍCH DỊCH THUẬT THÔNG MINH",
+      "tr.title": "Dịch Từ Ngữ, Ảnh & Tài Liệu",
+      "tr.subtitle":
+        "Nhập từ vựng, đoạn văn hoặc tải tệp (.docx, .txt, .pdf, .csv) hay ảnh chụp trang sách — hệ thống tự nhận diện chữ và dịch hai chiều Anh ⇄ Việt nhanh chóng.",
+      "tr.pullReaderBtn": "Lấy văn bản từ mục Đọc Tiếng Anh ở trên",
+      "tr.langEn": "Tiếng Anh",
+      "tr.langVi": "Tiếng Việt",
+      "tr.langAuto": "Tự nhận diện (Anh / Việt)",
+      "tr.uploadBtn": "Tải tệp / ảnh để dịch",
+      "tr.sourceLabel": "Nội dung cần dịch",
+      "tr.targetLabel": "Kết quả bản dịch",
+      "tr.speakBtn": "Nghe",
+      "tr.sendReaderBtn": "Đưa lên đọc",
+      "tr.translateBtn": "Dịch ngay",
+      "tr.placeholder": "Nhập từ tiếng Anh, câu, đoạn văn hoặc tải tệp / ảnh lên để dịch sang Tiếng Việt...",
+      "tr.outputPlaceholder": "Bản dịch sẽ hiển thị tại đây...",
+      "tr.emptyErr": "Hãy nhập từ ngữ, đoạn văn hoặc tải tệp/ảnh cần dịch trước.",
+      "tr.translating": "Đang dịch ({cur}/{tot})...",
+      "tr.doneMsg": "Đã dịch xong văn bản!",
+      "tr.networkErr": "Không kết nối được máy chủ dịch trực tuyến (kiểm tra kết nối mạng).",
+      "tr.matchesLabel": "Gợi ý / nghĩa khác:",
       "reader.inputLabel": "Nhập văn bản tiếng Anh không giới hạn số từ",
       "reader.placeholder":
         "Nhập hoặc dán bất kỳ văn bản tiếng Anh nào vào đây — bài luận, tin tức, tài liệu chuyên ngành, truyện ngắn... Không giới hạn số từ!",
@@ -365,6 +391,7 @@
       "nav.planner": "CALENDAR",
       "nav.cashflow": "CASH FLOW",
       "nav.reader": "EN READER",
+      "nav.translator": "TRANSLATE",
       "nav.about": "ABOUT",
       "nav.projects": "PROJECTS",
       "nav.services": "EXPERTISE",
@@ -554,8 +581,33 @@
       "reader.chunksLabel": "Chunks:",
       "reader.estLabel": "Est. Time:",
       "reader.loadSample": "Load sample",
+      "reader.uploadBtn": "Upload Photo / File",
       "reader.pasteBtn": "Paste text",
       "reader.clearBtn": "Clear all",
+      "reader.ocrLoaded": "Extracted {words} words from \"{name}\" — press Read Now to listen!",
+      "reader.ocrEmpty": "Could not extract text from this file/photo — try a sharper image or paste text.",
+      "reader.ocrOffline": "Unable to load OCR engine (check internet access to cdn.jsdelivr.net or upload .txt/.docx).",
+      "tr.eyebrow": "// SMART TRANSLATION UTILITY",
+      "tr.title": "Translate Words, Photos & Files",
+      "tr.subtitle":
+        "Type words, sentences, or upload documents (.docx, .txt, .pdf, .csv) or book photos — automatically detects text and translates smoothly between English & Vietnamese.",
+      "tr.pullReaderBtn": "Pull text from English Reader above",
+      "tr.langEn": "English",
+      "tr.langVi": "Vietnamese",
+      "tr.langAuto": "Auto Detect (EN / VI)",
+      "tr.uploadBtn": "Upload File / Photo",
+      "tr.sourceLabel": "Source Text",
+      "tr.targetLabel": "Translation Result",
+      "tr.speakBtn": "Speak",
+      "tr.sendReaderBtn": "Send to Reader",
+      "tr.translateBtn": "Translate Now",
+      "tr.placeholder": "Type an English word, sentence, paragraph, or upload a file/image to translate...",
+      "tr.outputPlaceholder": "Translation will appear here...",
+      "tr.emptyErr": "Please enter text or upload a file/image first.",
+      "tr.translating": "Translating ({cur}/{tot})...",
+      "tr.doneMsg": "Translation complete!",
+      "tr.networkErr": "Translation server unreachable (check internet connection).",
+      "tr.matchesLabel": "Alternative meanings:",
       "reader.inputLabel": "Enter unlimited English text",
       "reader.placeholder":
         "Paste or type any English text here — articles, essays, books, study notes... There is NO word limit!",
@@ -925,7 +977,8 @@
       ["cf-amount", "cf.amountPlaceholder"],
       ["cf-title", "cf.titlePlaceholder"],
       ["cf-note", "cf.notePlaceholder"],
-      ["cf-search", "cf.searchPlaceholder"]
+      ["cf-search", "cf.searchPlaceholder"],
+      ["tr-input", "tr.placeholder"]
     ];
     placeholderMap.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -1092,6 +1145,500 @@
     });
 
     return { open, close };
+  }
+
+  /* =========================================================
+     SHARED DOCUMENT & MULTI-FONT IMAGE OCR EXTRACTOR
+  ========================================================= */
+  let tesseractScriptPromise = null;
+  const ocrWorkersCache = new Map();
+  let ocrMutexQueue = Promise.resolve();
+
+  function runWithOcrMutex(taskFn) {
+    const next = ocrMutexQueue.then(taskFn, taskFn);
+    ocrMutexQueue = next.catch(() => {});
+    return next;
+  }
+
+  function loadExternalScript(src, timeoutMs = 15000) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      const timer = window.setTimeout(() => {
+        s.remove();
+        reject(new Error(`Timeout loading ${src}`));
+      }, timeoutMs);
+      s.onload = () => {
+        window.clearTimeout(timer);
+        resolve();
+      };
+      s.onerror = () => {
+        window.clearTimeout(timer);
+        s.remove();
+        reject(new Error(`Failed to load ${src}`));
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureTesseractLoaded() {
+    if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
+      return window.Tesseract;
+    }
+    if (!tesseractScriptPromise) {
+      tesseractScriptPromise = (async () => {
+        const cdns = [
+          "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+          "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
+        ];
+        for (const url of cdns) {
+          try {
+            await loadExternalScript(url, 15000);
+            if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
+              return window.Tesseract;
+            }
+          } catch {
+            // Try fallback CDN
+          }
+        }
+        tesseractScriptPromise = null;
+        const err = new Error("OCR CDN unavailable");
+        err.isOcrLoadError = true;
+        throw err;
+      })();
+    }
+    return tesseractScriptPromise;
+  }
+
+  async function getSharedOcrWorker(langSpec, onLog) {
+    const Tesseract = await ensureTesseractLoaded();
+    const key = Array.isArray(langSpec) ? langSpec.join("+") : String(langSpec || "eng");
+    if (!ocrWorkersCache.has(key)) {
+      const workerInit = (async () => {
+        // Use valid Tesseract.js v5 defaults without custom broken corePath filenames
+        const attempts = [
+          { workerBlobURL: true },
+          { workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js", workerBlobURL: true },
+          { workerPath: "https://unpkg.com/tesseract.js@5/dist/worker.min.js", workerBlobURL: true }
+        ];
+
+        let lastErr = null;
+        for (const opts of attempts) {
+          try {
+            const worker = await Tesseract.createWorker(langSpec, 1, {
+              ...opts,
+              logger: (m) => {
+                if (typeof onLog === "function" && m) onLog(m);
+              }
+            });
+            await worker.setParameters({
+              tessedit_pageseg_mode: "3",
+              preserve_interword_spaces: "1"
+            });
+            return worker;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        // Final fallback: single fast English language pack if multi-lang traineddata failed
+        if (key !== "eng") {
+          const workerEn = await Tesseract.createWorker("eng", 1, {
+            workerBlobURL: true,
+            logger: (m) => {
+              if (typeof onLog === "function" && m) onLog(m);
+            }
+          });
+          await workerEn.setParameters({ tessedit_pageseg_mode: "3", preserve_interword_spaces: "1" });
+          return workerEn;
+        }
+        throw lastErr || new Error("OCR Worker init failed");
+      })().catch((err) => {
+        ocrWorkersCache.delete(key);
+        const wrapped = err instanceof Error ? err : new Error(String(err));
+        wrapped.isOcrLoadError = true;
+        throw wrapped;
+      });
+      ocrWorkersCache.set(key, workerInit);
+    }
+    return ocrWorkersCache.get(key);
+  }
+
+  function preprocessImageForOcr(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const natW = img.naturalWidth || img.width;
+          const natH = img.naturalHeight || img.height;
+          const maxDim = Math.max(natW, natH);
+          let scale = 1;
+          if (natW < 1300) {
+            scale = Math.min(2.4, 1500 / Math.max(natW, 1));
+          }
+          if (maxDim * scale > 2200) {
+            scale = 2200 / maxDim;
+          }
+          const w = Math.max(1, Math.round(natW * scale));
+          const h = Math.max(1, Math.round(natH * scale));
+
+          // Tiny crisp dataURL thumbnail so Blob URL can be revoked immediately
+          const tScale = Math.min(1, 144 / Math.max(natW, natH));
+          const tCanvas = document.createElement("canvas");
+          tCanvas.width = Math.max(1, Math.round(natW * tScale));
+          tCanvas.height = Math.max(1, Math.round(natH * tScale));
+          tCanvas.getContext("2d").drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
+          const thumbDataUrl = tCanvas.toDataURL("image/jpeg", 0.82);
+
+          const buildCanvas = (forceInvert = false) => {
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+            const lum = new Uint8Array(w * h);
+            const hist = new Uint32Array(256);
+
+            for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+              const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+              lum[p] = l;
+              hist[l] += 1;
+            }
+
+            const total = w * h;
+            const lowCut = Math.floor(total * 0.04);
+            const highCut = Math.floor(total * 0.96);
+            let cum = 0;
+            let minL = 0;
+            let maxL = 255;
+            let medianL = 128;
+            let foundLow = false;
+            let foundMed = false;
+            for (let v = 0; v < 256; v += 1) {
+              cum += hist[v];
+              if (!foundLow && cum >= lowCut) {
+                minL = v;
+                foundLow = true;
+              }
+              if (!foundMed && cum >= total * 0.5) {
+                medianL = v;
+                foundMed = true;
+              }
+              if (cum >= highCut) {
+                maxL = v;
+                break;
+              }
+            }
+
+            const autoInvert = medianL < 120 ? !forceInvert : forceInvert;
+            const range = Math.max(24, maxL - minL);
+            for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+              let norm = Math.round(((lum[p] - minL) * 255) / range);
+              if (norm < 0) norm = 0;
+              if (norm > 255) norm = 255;
+              if (autoInvert) norm = 255 - norm;
+              const clean = norm > 215 ? 255 : norm < 40 ? 0 : norm;
+              data[i] = clean;
+              data[i + 1] = clean;
+              data[i + 2] = clean;
+              data[i + 3] = 255;
+            }
+            ctx.putImageData(imgData, 0, 0);
+            return canvas;
+          };
+
+          const primaryCanvas = buildCanvas(false);
+          const invertedCanvas = buildCanvas(true);
+          URL.revokeObjectURL(url);
+          resolve({ thumbDataUrl, natW, natH, primaryCanvas, invertedCanvas });
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Invalid image"));
+      };
+      img.src = url;
+    });
+  }
+
+  function readUint16LE(bytes, off) {
+    return bytes[off] | (bytes[off + 1] << 8);
+  }
+
+  function readUint32LE(bytes, off) {
+    return (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
+  }
+
+  async function inflateBytes(bytes, format) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("DecompressionStream unavailable");
+    }
+    const ds = new DecompressionStream(format);
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function unzipEntries(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const files = new Map();
+    let eocdOffset = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i -= 1) {
+      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset === -1) return files;
+    const cdOffset = readUint32LE(bytes, eocdOffset + 16);
+    const totalEntries = readUint16LE(bytes, eocdOffset + 10);
+    let ptr = cdOffset;
+    const td = new TextDecoder("utf-8");
+
+    for (let idx = 0; idx < totalEntries && ptr + 46 <= bytes.length; idx += 1) {
+      if (readUint32LE(bytes, ptr) !== 0x02014b50) break;
+      const method = readUint16LE(bytes, ptr + 10);
+      const compSize = readUint32LE(bytes, ptr + 20);
+      const nameLen = readUint16LE(bytes, ptr + 28);
+      const extraLen = readUint16LE(bytes, ptr + 30);
+      const commentLen = readUint16LE(bytes, ptr + 32);
+      const localOffset = readUint32LE(bytes, ptr + 42);
+      const name = td.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      if (readUint32LE(bytes, localOffset) === 0x04034b50) {
+        const lNameLen = readUint16LE(bytes, localOffset + 26);
+        const lExtraLen = readUint16LE(bytes, localOffset + 28);
+        const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+        const compressed = bytes.subarray(dataStart, dataStart + compSize);
+        if (method === 0) {
+          files.set(name, compressed);
+        } else if (method === 8) {
+          try {
+            files.set(name, await inflateBytes(compressed, "deflate-raw"));
+          } catch {
+            // Skip unreadable entry
+          }
+        }
+      }
+    }
+    return files;
+  }
+
+  async function extractTextFromDocxBuffer(arrayBuffer) {
+    const zip = await unzipEntries(arrayBuffer);
+    const docBytes = zip.get("word/document.xml");
+    if (!docBytes) return "";
+    const xmlStr = new TextDecoder("utf-8").decode(docBytes);
+    const xml = new DOMParser().parseFromString(xmlStr, "application/xml");
+    const lines = [];
+    const body = xml.getElementsByTagName("w:body")[0] || xml.documentElement;
+    Array.from(body.children).forEach((child) => {
+      if (child.localName === "p") {
+        const txt = Array.from(child.getElementsByTagName("w:t"))
+          .map((n) => n.textContent || "")
+          .join("")
+          .trim();
+        if (txt) lines.push(txt);
+      } else if (child.localName === "tbl") {
+        Array.from(child.getElementsByTagName("w:tr")).forEach((tr) => {
+          const cells = Array.from(tr.getElementsByTagName("w:tc")).map((tc) =>
+            Array.from(tc.getElementsByTagName("w:t"))
+              .map((n) => n.textContent || "")
+              .join(" ")
+              .trim()
+          );
+          const rowLine = cells.filter(Boolean).join(" | ");
+          if (rowLine) lines.push(rowLine);
+        });
+      }
+    });
+    return lines.join("\n");
+  }
+
+  function excelSerialToYMD(serial) {
+    const n = Number(serial);
+    if (!Number.isFinite(n) || n < 35000 || n > 65000) return null;
+    const d = new Date(Math.round((n - 25569) * 86400000));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  }
+
+  async function extractTextFromXlsxBuffer(arrayBuffer) {
+    const zip = await unzipEntries(arrayBuffer);
+    const td = new TextDecoder("utf-8");
+    const sharedStrings = [];
+    if (zip.has("xl/sharedStrings.xml")) {
+      const ssXml = new DOMParser().parseFromString(td.decode(zip.get("xl/sharedStrings.xml")), "application/xml");
+      Array.from(ssXml.getElementsByTagName("si")).forEach((si) => {
+        const txt = Array.from(si.getElementsByTagName("t"))
+          .map((n) => n.textContent || "")
+          .join("");
+        sharedStrings.push(txt);
+      });
+    }
+    const sheetName = Array.from(zip.keys()).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
+    if (!sheetName) return "";
+    const sheetXml = new DOMParser().parseFromString(td.decode(zip.get(sheetName)), "application/xml");
+    const rows = [];
+    Array.from(sheetXml.getElementsByTagName("row")).forEach((rowNode) => {
+      const cells = Array.from(rowNode.getElementsByTagName("c")).map((c) => {
+        const type = c.getAttribute("t") || "";
+        if (type === "inlineStr") {
+          return Array.from(c.getElementsByTagName("t"))
+            .map((n) => n.textContent || "")
+            .join("")
+            .trim();
+        }
+        const vNode = c.getElementsByTagName("v")[0];
+        const v = vNode ? vNode.textContent || "" : "";
+        if (type === "s") return (sharedStrings[Number(v)] || "").trim();
+        return excelSerialToYMD(v) || v.trim();
+      });
+      const cleanRow = cells.filter(Boolean).join("\t");
+      if (cleanRow) rows.push(cleanRow);
+    });
+    return rows.join("\n");
+  }
+
+  function decodePdfStringLiterals(content) {
+    const pieces = [];
+    const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|\[([^\]]+)\]\s*TJ/g;
+    let match;
+    while ((match = regex.exec(content)) !== null) {
+      const block = match[1] !== undefined ? match[1] : match[2];
+      const innerStrings =
+        match[2] !== undefined ? Array.from(block.matchAll(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g)).map((m) => m[1]) : [block];
+      const decoded = innerStrings
+        .map((s) => s.replace(/\\([nrtbf()\\])/g, (_, ch) => ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[ch] || ch)))
+        .join("");
+      if (decoded.trim()) pieces.push(decoded.trim());
+    }
+    return pieces.join("\n");
+  }
+
+  async function extractTextFromPdfBuffer(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const latin1 = new TextDecoder("latin1").decode(bytes);
+    const extracted = [];
+    const direct = decodePdfStringLiterals(latin1);
+    if (direct) extracted.push(direct);
+
+    const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n([\s\S]*?)\r?\n?endstream/g;
+    let m;
+    while ((m = streamRegex.exec(latin1)) !== null) {
+      if (!/FlateDecode/i.test(m[1])) continue;
+      const startIdx = m.index + m[0].indexOf("stream") + 6 + (latin1[m.index + m[0].indexOf("stream") + 6] === "\r" ? 2 : 1);
+      const rawEndIdx = m.index + m[0].lastIndexOf("endstream");
+      if (rawEndIdx <= startIdx) continue;
+      try {
+        const out = await inflateBytes(bytes.subarray(startIdx, rawEndIdx), "deflate");
+        const txt = new TextDecoder("utf-8", { fatal: false }).decode(out);
+        const lit = decodePdfStringLiterals(txt);
+        if (lit) extracted.push(lit);
+      } catch {
+        // Skip invalid stream
+      }
+    }
+
+    const joined = extracted.join("\n").trim();
+    const printableRatio = joined
+      ? joined.replace(/[^\p{L}\p{N}\s.,:/\-–|()]/gu, "").length / Math.max(joined.length, 1)
+      : 0;
+    return printableRatio > 0.55 ? joined : "";
+  }
+
+  async function extractTextFromSourceFile(file, { ocrLangs = ["vie", "eng"], onProgress } = {}) {
+    const name = file.name || "";
+    const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+    const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
+
+    if (isImage) {
+      if (onProgress) {
+        onProgress(
+          currentLang === "en" ? "Preprocessing photo for multi-font OCR..." : "Đang tăng nét & chuẩn hóa chữ đa font...",
+          10
+        );
+      }
+      const prepared = await preprocessImageForOcr(file);
+      const text = await runWithOcrMutex(async () => {
+        const worker = await getSharedOcrWorker(ocrLangs, (m) => {
+          if (!onProgress || !m) return;
+          if (m.status === "recognizing text" && typeof m.progress === "number") {
+            onProgress(
+              currentLang === "en" ? "Recognizing text in image..." : "Đang nhận diện chữ trên ảnh...",
+              24 + m.progress * 64
+            );
+          } else if (m.status) {
+            onProgress(
+              currentLang === "en" ? "Loading OCR language model..." : "Đang tải mô hình nhận diện chữ...",
+              18
+            );
+          }
+        });
+
+        const res1 = await worker.recognize(prepared.primaryCanvas);
+        let best = (res1?.data?.text || "").trim();
+        const conf1 = Number(res1?.data?.confidence || 0);
+        if (best.length < 15 || conf1 < 48) {
+          if (onProgress) {
+            onProgress(
+              currentLang === "en" ? "Running contrast-inverted pass..." : "Đang quét lại chế độ đảo tương phản...",
+              90
+            );
+          }
+          const res2 = await worker.recognize(prepared.invertedCanvas);
+          const alt = (res2?.data?.text || "").trim();
+          const conf2 = Number(res2?.data?.confidence || 0);
+          if (alt && (alt.length > best.length * 1.2 || conf2 > conf1 + 10)) {
+            best = alt;
+          }
+        }
+        return best;
+      });
+      if (onProgress) {
+        onProgress(currentLang === "en" ? "OCR completed!" : "Nhận diện ảnh hoàn tất!", 100);
+      }
+      return {
+        isImage: true,
+        ext,
+        text,
+        thumbDataUrl: prepared.thumbDataUrl,
+        natW: prepared.natW,
+        natH: prepared.natH
+      };
+    }
+
+    if (ext === "docx") {
+      return { isImage: false, ext, text: await extractTextFromDocxBuffer(await file.arrayBuffer()) };
+    }
+    if (ext === "xlsx") {
+      return { isImage: false, ext, text: await extractTextFromXlsxBuffer(await file.arrayBuffer()) };
+    }
+    if (ext === "pdf") {
+      return { isImage: false, ext, text: await extractTextFromPdfBuffer(await file.arrayBuffer()), isPdf: true };
+    }
+    if (ext === "html" || ext === "htm" || ext === "xml") {
+      const rawHtml = await file.text();
+      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      return {
+        isImage: false,
+        ext,
+        text: doc.body ? doc.body.innerText || doc.body.textContent || "" : rawHtml
+      };
+    }
+    return { isImage: false, ext, text: await file.text() };
   }
 
   /* =========================================================
@@ -2318,6 +2865,7 @@
       let currentSectionDate = null;
       let pendingDate = null;
       let pendingTime = "";
+      let pendingNotes = [];
       let activeCard = null;
 
       const flushCard = () => {
@@ -2443,16 +2991,18 @@
         const { cleaned: bodyWithoutRoom, notePart: roomNote } = extractRoomAndNoteTokens(afterTime);
         const cleanTitle = cleanExtractedTitle(bodyWithoutRoom);
 
-        // Date / Time only line sets context for upcoming line
+        // Date / Time / Room-only line sets context for upcoming subject line without consuming pendingDate
         if (
-          (lineDate || lineTime) &&
-          (!cleanTitle || /^(lịch|công việc|ngày|thứ\s*\d+|chủ nhật|schedule|tasks?)[:\s-]*$/i.test(cleanTitle))
+          (lineDate || lineTime || roomNote) &&
+          (!cleanTitle || /^(lịch|lich|công việc|cong viec|ngày|ngay|thứ\s*\d+|chủ nhật|schedule|tasks?)[:\s-]*$/i.test(cleanTitle))
         ) {
           if (lineDate) {
             currentSectionDate = lineDate;
             pendingDate = lineDate;
           }
           if (lineTime) pendingTime = lineTime;
+          if (roomNote) pendingNotes.push(roomNote);
+          if (rangeNote) pendingNotes.push(rangeNote);
           continue;
         }
 
@@ -2460,10 +3010,12 @@
 
         const targetDate = lineDate || pendingDate || currentSectionDate || fallbackYMD || getTodayYMD();
         const targetTime = lineTime || pendingTime || "";
+        const notesList = [...pendingNotes];
         pendingDate = null;
         pendingTime = "";
+        pendingNotes = [];
 
-        const isExamRow = globalIsExamContext || /(lịch thi|môn thi|thi cuối kỳ|thi giữa kỳ|phòng thi|exam|midterm|final)/i.test(line);
+        const isExamRow = globalIsExamContext || /(lịch thi|lich thi|môn thi|mon thi|thi cuối kỳ|thi giữa kỳ|phòng thi|phong thi|exam|midterm|final)/i.test(line);
         const titlePrefix =
           isExamRow && !/^(thi|kiểm tra|làm bài|ôn|nộp)/i.test(cleanTitle)
             ? currentLang === "en"
@@ -2471,7 +3023,6 @@
               : "Thi môn: "
             : "";
 
-        const notesList = [];
         if (roomNote) notesList.push(roomNote);
         if (rangeNote) notesList.push(rangeNote);
         if (isExamRow) {
@@ -2497,719 +3048,6 @@
       return results;
     };
 
-    /* Multi-Font Browser Image Preprocessing + Tesseract.js OCR */
-    let tesseractPromise = null;
-    let ocrWorkerPromise = null;
-
-    const loadScriptUrl = (src) =>
-      new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = src;
-        s.async = true;
-        s.crossOrigin = "anonymous";
-        const timer = window.setTimeout(() => {
-          reject(new Error(`Timeout loading ${src}`));
-        }, 12000);
-        s.onload = () => {
-          window.clearTimeout(timer);
-          resolve();
-        };
-        s.onerror = () => {
-          window.clearTimeout(timer);
-          reject(new Error(`Failed to load ${src}`));
-        };
-        document.head.appendChild(s);
-      });
-
-    const loadTesseractGlobal = async () => {
-      if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
-        return window.Tesseract;
-      }
-      if (!tesseractPromise) {
-        tesseractPromise = (async () => {
-          const urls = [
-            "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
-            "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
-          ];
-          for (const u of urls) {
-            try {
-              await loadScriptUrl(u);
-              if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
-                return window.Tesseract;
-              }
-            } catch {
-              // Try fallback CDN
-            }
-          }
-          tesseractPromise = null;
-          throw new Error("OCR CDN unavailable");
-        })();
-      }
-      return tesseractPromise;
-    };
-
-    const getOcrWorker = async (onLog) => {
-      const Tesseract = await loadTesseractGlobal();
-      if (!ocrWorkerPromise) {
-        ocrWorkerPromise = (async () => {
-          const worker = await Tesseract.createWorker(["vie", "eng"], 1, {
-            workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
-            corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5/tesseract-core-simd-wasm.wasm.js",
-            workerBlobURL: true,
-            logger: (m) => {
-              if (onLog && m) onLog(m);
-            }
-          });
-          await worker.setParameters({
-            tessedit_pageseg_mode: "3",
-            preserve_interword_spaces: "1"
-          });
-          return worker;
-        })().catch((err) => {
-          ocrWorkerPromise = null;
-          throw err;
-        });
-      }
-      return ocrWorkerPromise;
-    };
-
-    const preprocessImageForOCR = (file) =>
-      new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const natW = img.naturalWidth || img.width;
-            const natH = img.naturalHeight || img.height;
-            const maxDim = Math.max(natW, natH);
-            let scale = 1;
-            if (natW < 1400) {
-              scale = Math.min(2.5, 1600 / Math.max(natW, 1));
-            }
-            if (maxDim * scale > 2600) {
-              scale = 2600 / maxDim;
-            }
-            const w = Math.max(1, Math.round(natW * scale));
-            const h = Math.max(1, Math.round(natH * scale));
-
-            const buildCanvas = (forceInvert = false) => {
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d", { willReadFrequently: true });
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(0, 0, w, h);
-              ctx.imageSmoothingEnabled = true;
-              ctx.imageSmoothingQuality = "high";
-              ctx.drawImage(img, 0, 0, w, h);
-
-              const imgData = ctx.getImageData(0, 0, w, h);
-              const data = imgData.data;
-              const lum = new Uint8Array(w * h);
-              const hist = new Uint32Array(256);
-
-              for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
-                const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-                lum[p] = l;
-                hist[l] += 1;
-              }
-
-              // Percentile bounds for contrast normalization across varied fonts & lighting
-              const total = w * h;
-              const lowCut = Math.floor(total * 0.04);
-              const highCut = Math.floor(total * 0.96);
-              let cum = 0;
-              let minL = 0;
-              let maxL = 255;
-              let medianL = 128;
-              let foundLow = false;
-              let foundMed = false;
-              for (let v = 0; v < 256; v += 1) {
-                cum += hist[v];
-                if (!foundLow && cum >= lowCut) {
-                  minL = v;
-                  foundLow = true;
-                }
-                if (!foundMed && cum >= total * 0.5) {
-                  medianL = v;
-                  foundMed = true;
-                }
-                if (cum >= highCut) {
-                  maxL = v;
-                  break;
-                }
-              }
-
-              const autoInvert = medianL < 120 ? !forceInvert : forceInvert;
-              const range = Math.max(24, maxL - minL);
-              for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
-                let norm = Math.round(((lum[p] - minL) * 255) / range);
-                if (norm < 0) norm = 0;
-                if (norm > 255) norm = 255;
-                if (autoInvert) norm = 255 - norm;
-                // Gentle gamma curve to sharpen text strokes while preserving curves
-                const clean = norm > 215 ? 255 : norm < 40 ? 0 : norm;
-                data[i] = clean;
-                data[i + 1] = clean;
-                data[i + 2] = clean;
-                data[i + 3] = 255;
-              }
-              ctx.putImageData(imgData, 0, 0);
-              return canvas;
-            };
-
-            const primaryCanvas = buildCanvas(false);
-            const invertedCanvas = buildCanvas(true);
-            resolve({ url, natW, natH, primaryCanvas, invertedCanvas });
-          } catch (err) {
-            URL.revokeObjectURL(url);
-            reject(err);
-          }
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error("Invalid image"));
-        };
-        img.src = url;
-      });
-
-    const extractTextFromImageFile = async (file) => {
-      let prepared;
-      try {
-        setOcrProgress(
-          true,
-          currentLang === "en" ? "Preprocessing image for multi-font OCR..." : "Đang tăng độ nét & chuẩn hóa chữ đa font...",
-          8
-        );
-        prepared = await preprocessImageForOCR(file);
-
-        if (importImageThumbBox && importImageThumb) {
-          importImageThumb.src = prepared.url;
-          importImageThumbBox.hidden = false;
-          if (importImageInfo) {
-            importImageInfo.textContent = `${file.name || "Ảnh dán"} (${prepared.natW}×${prepared.natH}px)`;
-          }
-        }
-
-        const worker = await getOcrWorker((m) => {
-          if (m.status === "recognizing text" && typeof m.progress === "number") {
-            setOcrProgress(
-              true,
-              currentLang === "en" ? "Recognizing text from image (VI + EN)..." : "Đang đọc chữ trên ảnh (VI + EN)...",
-              20 + m.progress * 72
-            );
-          } else if (m.status) {
-            setOcrProgress(
-              true,
-              currentLang === "en" ? "Loading multi-font OCR model..." : "Đang tải mô hình OCR đa font Tiếng Việt...",
-              16
-            );
-          }
-        });
-
-        const res1 = await worker.recognize(prepared.primaryCanvas);
-        let bestText = (res1?.data?.text || "").trim();
-
-        const fallbackY = dateInput.value || selectedDateStr || getTodayYMD();
-        let testParse = parseNaturalScheduleText(bestText, fallbackY);
-        if (testParse.length === 0 || bestText.length < 16) {
-          setOcrProgress(
-            true,
-            currentLang === "en" ? "Running contrast-inverted pass..." : "Đang quét lại với chế độ đảo tương phản...",
-            86
-          );
-          const res2 = await worker.recognize(prepared.invertedCanvas);
-          const altText = (res2?.data?.text || "").trim();
-          const altParse = parseNaturalScheduleText(altText, fallbackY);
-          if (altParse.length > testParse.length || (altParse.length === testParse.length && altText.length > bestText.length)) {
-            bestText = altText;
-          } else if (altText && bestText && altParse.length > 0) {
-            bestText = `${bestText}\n${altText}`;
-          }
-        }
-
-        setOcrProgress(true, currentLang === "en" ? "Completed OCR scan!" : "Nhận diện ảnh hoàn tất!", 100);
-        window.setTimeout(() => setOcrProgress(false), 600);
-
-        if (importOcrRawText && importOcrRawWrap) {
-          importOcrRawText.value = bestText;
-          importOcrRawWrap.open = !testParse.length;
-        }
-        return bestText;
-      } finally {
-        setOcrProgress(false);
-        if (prepared?.url) {
-          // Keep thumbnail visible via data URL once processed, revoke blob URL only on clear if needed
-        }
-      }
-    };
-
-    const splitDelimitedRow = (row, delim) => {
-      const out = [];
-      let cur = "";
-      let inQuotes = false;
-      for (let i = 0; i < row.length; i += 1) {
-        const ch = row[i];
-        if (ch === '"') {
-          if (inQuotes && row[i + 1] === '"') {
-            cur += '"';
-            i += 1;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === delim && !inQuotes) {
-          out.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    };
-
-    const parseStructuredCSV = (rawText, ext, fallbackYMD) => {
-      const lines = rawText
-        .replace(/^\uFEFF/, "")
-        .replace(/\r\n/g, "\n")
-        .split("\n")
-        .map((l) => l.trim())
-        .filter(Boolean);
-      if (!lines.length) return [];
-
-      const first = lines[0];
-      const delim = ext === "tsv" || first.includes("\t") ? "\t" : first.includes(";") && !first.includes(",") ? ";" : ",";
-      const rows = lines.map((l) => splitDelimitedRow(l, delim));
-      const header = rows[0].map((c) => normalizeTitleKey(c));
-
-      const dateCol = header.findIndex((h) => /\b(date|ngay|day|thoi gian)\b/.test(h));
-      const titleCol = header.findIndex((h) => /\b(title|task|event|ten|noi dung|viec|cong viec|summary)\b/.test(h));
-      const timeCol = header.findIndex((h) => /\b(time|gio)\b/.test(h));
-      const prioCol = header.findIndex((h) => /\b(priority|uu tien|muc do)\b/.test(h));
-      const catCol = header.findIndex((h) => /\b(category|danh muc)\b/.test(h));
-      const noteCol = header.findIndex((h) => /\b(note|notes|ghi chu|mo ta)\b/.test(h));
-
-      const hasHeader = dateCol !== -1 || titleCol !== -1;
-      if (!hasHeader) {
-        return parseNaturalScheduleText(rows.map((r) => r.join(" | ")).join("\n"), fallbackYMD);
-      }
-
-      const items = [];
-      for (let i = 1; i < rows.length; i += 1) {
-        const cols = rows[i];
-        const rawTitle = titleCol !== -1 ? cols[titleCol] || "" : cols.find((c, idx) => idx !== dateCol && c) || "";
-        if (!rawTitle) continue;
-        const dateGuess = dateCol !== -1 ? extractDateFromSegment(cols[dateCol] || "").date : null;
-        const timeGuess = timeCol !== -1 ? extractTimeFromSegment(cols[timeCol] || "").time : "";
-        const inferred = inferPriorityAndCategory(`${rawTitle} ${prioCol !== -1 ? cols[prioCol] || "" : ""} ${catCol !== -1 ? cols[catCol] || "" : ""}`);
-        items.push({
-          title: rawTitle.trim(),
-          date: dateGuess || fallbackYMD || getTodayYMD(),
-          time: timeGuess,
-          priority: inferred.priority,
-          category: inferred.category,
-          notes: noteCol !== -1 ? (cols[noteCol] || "").trim() : ""
-        });
-      }
-      return items;
-    };
-
-    const parseICS = (rawText, fallbackYMD) => {
-      const unfolded = String(rawText || "").replace(/\r\n[ \t]/g, "").replace(/\r\n/g, "\n");
-      const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
-      const items = [];
-      blocks.forEach((blk) => {
-        const endIdx = blk.search(/END:VEVENT/i);
-        const body = endIdx >= 0 ? blk.slice(0, endIdx) : blk;
-        const sumMatch = body.match(/^SUMMARY[^:]*:(.+)$/im);
-        const dtMatch = body.match(/^DTSTART[^:]*:(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/im);
-        const descMatch = body.match(/^DESCRIPTION[^:]*:(.+)$/im);
-        const title = sumMatch ? sumMatch[1].replace(/\\n/g, " ").replace(/\\,/g, ",").trim() : "";
-        if (!title) return;
-        const ymd = dtMatch ? makeValidYMD(dtMatch[1], dtMatch[2], dtMatch[3]) : null;
-        const time = dtMatch && dtMatch[4] ? `${dtMatch[4]}:${dtMatch[5]}` : "";
-        const inferred = inferPriorityAndCategory(title);
-        items.push({
-          title,
-          date: ymd || fallbackYMD || getTodayYMD(),
-          time,
-          priority: inferred.priority,
-          category: inferred.category,
-          notes: descMatch ? descMatch[1].replace(/\\n/g, " ").trim() : ""
-        });
-      });
-      return items;
-    };
-
-    const parseStructuredJSON = (rawText, fallbackYMD) => {
-      const data = JSON.parse(rawText);
-      const arr = Array.isArray(data) ? data : Array.isArray(data?.tasks) ? data.tasks : [data];
-      return arr
-        .filter((x) => x && typeof x === "object")
-        .map((x) => {
-          const title = String(x.title || x.name || x.summary || x.content || x.noidung || x.viec || "").trim();
-          if (!title) return null;
-          const rawDate = String(x.date || x.ngay || x.targetDate || "");
-          const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
-            ? rawDate
-            : extractDateFromSegment(rawDate).date || fallbackYMD || getTodayYMD();
-          const time = extractTimeFromSegment(String(x.time || x.gio || "")).time;
-          const inferred = inferPriorityAndCategory(`${title} ${x.priority || ""} ${x.category || ""}`);
-          return {
-            title,
-            date,
-            time,
-            priority: ["high", "medium", "low"].includes(x.priority) ? x.priority : inferred.priority,
-            category: ["study", "project", "english", "work", "personal"].includes(x.category) ? x.category : inferred.category,
-            notes: String(x.notes || x.ghichu || x.description || "").trim()
-          };
-        })
-        .filter(Boolean);
-    };
-
-    const readUint16LE = (bytes, off) => bytes[off] | (bytes[off + 1] << 8);
-    const readUint32LE = (bytes, off) =>
-      (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
-
-    const inflateBytes = async (bytes, format) => {
-      if (typeof DecompressionStream === "undefined") {
-        throw new Error("DecompressionStream unavailable");
-      }
-      const ds = new DecompressionStream(format);
-      const stream = new Blob([bytes]).stream().pipeThrough(ds);
-      const buf = await new Response(stream).arrayBuffer();
-      return new Uint8Array(buf);
-    };
-
-    const unzipEntries = async (arrayBuffer) => {
-      const bytes = new Uint8Array(arrayBuffer);
-      const files = new Map();
-      // Locate End of Central Directory (PK\x05\x06)
-      let eocdOffset = -1;
-      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i -= 1) {
-        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
-          eocdOffset = i;
-          break;
-        }
-      }
-      if (eocdOffset === -1) return files;
-      const cdOffset = readUint32LE(bytes, eocdOffset + 16);
-      const totalEntries = readUint16LE(bytes, eocdOffset + 10);
-      let ptr = cdOffset;
-      const td = new TextDecoder("utf-8");
-
-      for (let idx = 0; idx < totalEntries && ptr + 46 <= bytes.length; idx += 1) {
-        if (readUint32LE(bytes, ptr) !== 0x02014b50) break;
-        const method = readUint16LE(bytes, ptr + 10);
-        const compSize = readUint32LE(bytes, ptr + 20);
-        const nameLen = readUint16LE(bytes, ptr + 28);
-        const extraLen = readUint16LE(bytes, ptr + 30);
-        const commentLen = readUint16LE(bytes, ptr + 32);
-        const localOffset = readUint32LE(bytes, ptr + 42);
-        const name = td.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-        ptr += 46 + nameLen + extraLen + commentLen;
-
-        if (readUint32LE(bytes, localOffset) === 0x04034b50) {
-          const lNameLen = readUint16LE(bytes, localOffset + 26);
-          const lExtraLen = readUint16LE(bytes, localOffset + 28);
-          const dataStart = localOffset + 30 + lNameLen + lExtraLen;
-          const compressed = bytes.subarray(dataStart, dataStart + compSize);
-          if (method === 0) {
-            files.set(name, compressed);
-          } else if (method === 8) {
-            try {
-              const raw = await inflateBytes(compressed, "deflate-raw");
-              files.set(name, raw);
-            } catch {
-              // Skip unreadable entry
-            }
-          }
-        }
-      }
-      return files;
-    };
-
-    const extractTextFromDocx = async (arrayBuffer) => {
-      const zip = await unzipEntries(arrayBuffer);
-      const docBytes = zip.get("word/document.xml");
-      if (!docBytes) return "";
-      const xmlStr = new TextDecoder("utf-8").decode(docBytes);
-      const xml = new DOMParser().parseFromString(xmlStr, "application/xml");
-      const lines = [];
-      const body = xml.getElementsByTagName("w:body")[0] || xml.documentElement;
-      Array.from(body.children).forEach((child) => {
-        if (child.localName === "p") {
-          const t = Array.from(child.getElementsByTagName("w:t"))
-            .map((n) => n.textContent || "")
-            .join("")
-            .trim();
-          if (t) lines.push(t);
-        } else if (child.localName === "tbl") {
-          Array.from(child.getElementsByTagName("w:tr")).forEach((tr) => {
-            const cells = Array.from(tr.getElementsByTagName("w:tc")).map((tc) =>
-              Array.from(tc.getElementsByTagName("w:t"))
-                .map((n) => n.textContent || "")
-                .join(" ")
-                .trim()
-            );
-            const rowLine = cells.filter(Boolean).join(" | ");
-            if (rowLine) lines.push(rowLine);
-          });
-        }
-      });
-      return lines.join("\n");
-    };
-
-    const excelSerialToYMD = (serial) => {
-      const n = Number(serial);
-      if (!Number.isFinite(n) || n < 35000 || n > 65000) return null;
-      const utcMs = Math.round((n - 25569) * 86400000);
-      const d = new Date(utcMs);
-      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
-    };
-
-    const extractTextFromXlsx = async (arrayBuffer) => {
-      const zip = await unzipEntries(arrayBuffer);
-      const td = new TextDecoder("utf-8");
-      const sharedStrings = [];
-      if (zip.has("xl/sharedStrings.xml")) {
-        const ssXml = new DOMParser().parseFromString(td.decode(zip.get("xl/sharedStrings.xml")), "application/xml");
-        Array.from(ssXml.getElementsByTagName("si")).forEach((si) => {
-          const txt = Array.from(si.getElementsByTagName("t"))
-            .map((n) => n.textContent || "")
-            .join("");
-          sharedStrings.push(txt);
-        });
-      }
-      const sheetName = Array.from(zip.keys()).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
-      if (!sheetName) return "";
-      const sheetXml = new DOMParser().parseFromString(td.decode(zip.get(sheetName)), "application/xml");
-      const rows = [];
-      Array.from(sheetXml.getElementsByTagName("row")).forEach((rowNode) => {
-        const cells = Array.from(rowNode.getElementsByTagName("c")).map((c) => {
-          const type = c.getAttribute("t") || "";
-          if (type === "inlineStr") {
-            return Array.from(c.getElementsByTagName("t"))
-              .map((n) => n.textContent || "")
-              .join("")
-              .trim();
-          }
-          const vNode = c.getElementsByTagName("v")[0];
-          const v = vNode ? vNode.textContent || "" : "";
-          if (type === "s") return (sharedStrings[Number(v)] || "").trim();
-          const asDate = excelSerialToYMD(v);
-          return asDate || v.trim();
-        });
-        const cleanRow = cells.filter(Boolean).join("\t");
-        if (cleanRow) rows.push(cleanRow);
-      });
-      return rows.join("\n");
-    };
-
-    const decodePdfStringLiterals = (content) => {
-      const pieces = [];
-      const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|\[([^\]]+)\]\s*TJ/g;
-      let match;
-      while ((match = regex.exec(content)) !== null) {
-        const block = match[1] !== undefined ? match[1] : match[2];
-        const innerStrings = match[2] !== undefined ? Array.from(block.matchAll(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g)).map((m) => m[1]) : [block];
-        const decoded = innerStrings
-          .map((s) => s.replace(/\\([nrtbf()\\])/g, (_, ch) => ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[ch] || ch)))
-          .join("");
-        if (decoded.trim()) pieces.push(decoded.trim());
-      }
-      return pieces.join("\n");
-    };
-
-    const extractTextFromPdf = async (arrayBuffer) => {
-      const bytes = new Uint8Array(arrayBuffer);
-      const latin1 = new TextDecoder("latin1").decode(bytes);
-      const extracted = [];
-
-      // Try uncompressed text blocks first
-      const direct = decodePdfStringLiterals(latin1);
-      if (direct) extracted.push(direct);
-
-      // Scan FlateDecode streams
-      const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n([\s\S]*?)\r?\n?endstream/g;
-      let m;
-      while ((m = streamRegex.exec(latin1)) !== null) {
-        if (!/FlateDecode/i.test(m[1])) continue;
-        const startIdx = m.index + m[0].indexOf("stream") + 6 + (latin1[m.index + m[0].indexOf("stream") + 6] === "\r" ? 2 : 1);
-        const rawEndIdx = m.index + m[0].lastIndexOf("endstream");
-        if (rawEndIdx <= startIdx) continue;
-        try {
-          const out = await inflateBytes(bytes.subarray(startIdx, rawEndIdx), "deflate");
-          const txt = new TextDecoder("utf-8", { fatal: false }).decode(out);
-          const lit = decodePdfStringLiterals(txt);
-          if (lit) extracted.push(lit);
-        } catch {
-          // Ignore non-deflate or corrupt streams
-        }
-      }
-
-      const joined = extracted.join("\n").trim();
-      const printableRatio = joined
-        ? joined.replace(/[^\p{L}\p{N}\s.,:/\-–|()]/gu, "").length / Math.max(joined.length, 1)
-        : 0;
-      return printableRatio > 0.55 ? joined : "";
-    };
-
-    const renderImportPreview = (fileName) => {
-      if (!smartImportPreview || !smartImportItemsEl || !smartImportSummary) return;
-      if (!stagedImportItems.length) {
-        smartImportPreview.hidden = true;
-        return;
-      }
-
-      smartImportPreview.hidden = false;
-      smartImportSummary.textContent =
-        currentLang === "en"
-          ? `Detected ${stagedImportItems.length} task(s)${fileName ? ` from ${fileName}` : ""}`
-          : `Đã nhận diện ${stagedImportItems.length} công việc${fileName ? ` từ "${fileName}"` : ""}`;
-
-      smartImportItemsEl.innerHTML = "";
-      stagedImportItems.forEach((item, idx) => {
-        const matchExisting = tasks.find(
-          (tItem) =>
-            tItem.date === item.date &&
-            normalizeTitleKey(tItem.title) === normalizeTitleKey(item.title)
-        );
-        item.matchedId = matchExisting ? matchExisting.id : null;
-
-        const row = document.createElement("div");
-        row.className = "import-item-row";
-
-        const top = document.createElement("div");
-        top.className = "import-item-top";
-
-        const check = document.createElement("input");
-        check.type = "checkbox";
-        check.className = "import-item-check";
-        check.checked = item.selected !== false;
-        check.addEventListener("change", () => {
-          item.selected = check.checked;
-        });
-
-        const tInput = document.createElement("input");
-        tInput.type = "text";
-        tInput.className = "import-item-title-input";
-        tInput.value = item.title;
-        tInput.setAttribute("aria-label", `Nội dung công việc ${idx + 1}`);
-        tInput.addEventListener("input", () => {
-          item.title = tInput.value;
-        });
-
-        const badge = document.createElement("span");
-        badge.className = `import-mode-badge${item.matchedId ? " is-update" : ""}`;
-        badge.textContent = item.matchedId ? t("import.modeUpdate") : t("import.modeAdd");
-
-        top.appendChild(check);
-        top.appendChild(tInput);
-        top.appendChild(badge);
-
-        const meta = document.createElement("div");
-        meta.className = "import-item-meta";
-
-        const dInput = document.createElement("input");
-        dInput.type = "date";
-        dInput.className = "import-item-date";
-        dInput.value = item.date || selectedDateStr || getTodayYMD();
-        dInput.setAttribute("aria-label", `Ngày công việc ${idx + 1}`);
-        dInput.addEventListener("change", () => {
-          item.date = dInput.value;
-          const nextMatch = tasks.find(
-            (tItem) =>
-              tItem.date === item.date &&
-              normalizeTitleKey(tItem.title) === normalizeTitleKey(item.title)
-          );
-          item.matchedId = nextMatch ? nextMatch.id : null;
-          badge.className = `import-mode-badge${item.matchedId ? " is-update" : ""}`;
-          badge.textContent = item.matchedId ? t("import.modeUpdate") : t("import.modeAdd");
-        });
-
-        const tmInput = document.createElement("input");
-        tmInput.type = "time";
-        tmInput.className = "import-item-time";
-        tmInput.value = item.time || "";
-        tmInput.setAttribute("aria-label", `Giờ công việc ${idx + 1}`);
-        tmInput.addEventListener("change", () => {
-          item.time = tmInput.value;
-        });
-
-        const fillBtn = document.createElement("button");
-        fillBtn.type = "button";
-        fillBtn.className = "import-fill-one-btn";
-        fillBtn.textContent = t("import.fillOne");
-        fillBtn.addEventListener("click", () => {
-          if (item.matchedId) {
-            editingId = item.matchedId;
-            if (formHeading) formHeading.textContent = t("planner.editFormTitle");
-            if (submitBtn) submitBtn.textContent = t("planner.updateBtn");
-            if (cancelEditBtn) cancelEditBtn.hidden = false;
-          }
-          titleInput.value = item.title;
-          dateInput.value = item.date;
-          timeInput.value = item.time || "";
-          prioritySelect.value = item.priority || "medium";
-          categorySelect.value = item.category || "personal";
-          horizonSelect.value = inferHorizonFromDate(item.date);
-          if (item.notes) notesInput.value = item.notes;
-          setFeedback(t("import.filledOneMsg"));
-          titleInput.focus();
-        });
-
-        meta.appendChild(dInput);
-        meta.appendChild(tmInput);
-        meta.appendChild(fillBtn);
-
-        const nInput = document.createElement("input");
-        nInput.type = "text";
-        nInput.className = "import-item-note-input";
-        nInput.value = item.notes || "";
-        nInput.placeholder = currentLang === "en" ? "Room / Note (optional)..." : "Phòng thi / Ghi chú nhắc việc...";
-        nInput.addEventListener("input", () => {
-          item.notes = nInput.value;
-        });
-
-        row.appendChild(top);
-        row.appendChild(meta);
-        row.appendChild(nInput);
-        smartImportItemsEl.appendChild(row);
-      });
-    };
-
-    const processSchedulePayload = (detected, sourceLabel) => {
-      if (!detected || !detected.length) {
-        stagedImportItems = [];
-        if (smartImportPreview) smartImportPreview.hidden = true;
-        setImportStatus(t("import.emptyErr"), true);
-        return;
-      }
-
-      stagedImportItems = detected.map((item) => ({ ...item, selected: true }));
-      setImportStatus("");
-
-      // Auto-populate main form immediately with the first/single detected task for instant convenience
-      const first = stagedImportItems[0];
-      titleInput.value = first.title;
-      dateInput.value = first.date;
-      timeInput.value = first.time || "";
-      prioritySelect.value = first.priority || "medium";
-      categorySelect.value = first.category || "personal";
-      horizonSelect.value = inferHorizonFromDate(first.date);
-      if (first.notes) notesInput.value = first.notes;
-
-      renderImportPreview(sourceLabel);
-      setImportStatus(
-        stagedImportItems.length === 1
-          ? t("import.filledOneMsg")
-          : currentLang === "en"
-            ? `Recognized ${stagedImportItems.length} items — review below and click Save!`
-            : `Đã nhận diện ${stagedImportItems.length} công việc & tự điền ngày/nội dung — kiểm tra bên dưới rồi bấm Lưu!`
-      );
-    };
-
     const handleImportedFile = async (file) => {
       if (!file) return;
       const name = file.name || "";
@@ -3223,48 +3061,54 @@
 
       try {
         let detected = [];
-        if (isImage) {
-          const ocrText = await extractTextFromImageFile(file);
-          detected = parseNaturalScheduleText(ocrText, fallback);
-          if (!detected.length && importOcrRawWrap) {
-            importOcrRawWrap.open = true;
-          }
-        } else if (ext === "docx") {
-          const text = await extractTextFromDocx(await file.arrayBuffer());
-          detected = parseNaturalScheduleText(text, fallback);
-        } else if (ext === "xlsx") {
-          const text = await extractTextFromXlsx(await file.arrayBuffer());
-          detected = parseStructuredCSV(text, "tsv", fallback);
-        } else if (ext === "pdf") {
-          const text = await extractTextFromPdf(await file.arrayBuffer());
-          if (!text) {
-            setImportStatus(t("import.pdfScannedErr"), true);
-            return;
-          }
-          detected = parseNaturalScheduleText(text, fallback);
-        } else if (ext === "ics") {
+        if (ext === "ics") {
           detected = parseICS(await file.text(), fallback);
         } else if (ext === "json") {
           detected = parseStructuredJSON(await file.text(), fallback);
         } else if (ext === "csv" || ext === "tsv") {
           detected = parseStructuredCSV(await file.text(), ext, fallback);
-        } else if (ext === "html" || ext === "htm" || ext === "xml") {
-          const rawHtml = await file.text();
-          const parsedDoc = new DOMParser().parseFromString(rawHtml, "text/html");
-          const plain = parsedDoc.body ? parsedDoc.body.innerText || parsedDoc.body.textContent || "" : rawHtml;
-          detected = parseNaturalScheduleText(plain, fallback);
         } else {
-          detected = parseNaturalScheduleText(await file.text(), fallback);
+          const extracted = await extractTextFromSourceFile(file, {
+            ocrLangs: ["vie", "eng"],
+            onProgress: (msg, pct) => setOcrProgress(true, msg, pct)
+          });
+
+          if (extracted.isPdf && !extracted.text) {
+            setImportStatus(t("import.pdfScannedErr"), true);
+            return;
+          }
+
+          if (extracted.isImage) {
+            if (importImageThumbBox && importImageThumb && extracted.thumbDataUrl) {
+              importImageThumb.src = extracted.thumbDataUrl;
+              importImageThumbBox.hidden = false;
+              if (importImageInfo) {
+                importImageInfo.textContent = `${name || "Ảnh dán"} (${extracted.natW}×${extracted.natH}px)`;
+              }
+            }
+            if (importOcrRawText) importOcrRawText.value = extracted.text || "";
+            if (ext === "xlsx") {
+              detected = parseStructuredCSV(extracted.text, "tsv", fallback);
+            } else {
+              detected = parseNaturalScheduleText(extracted.text, fallback);
+            }
+            if (importOcrRawWrap) importOcrRawWrap.open = !detected.length;
+          } else if (ext === "xlsx") {
+            detected = parseStructuredCSV(extracted.text, "tsv", fallback);
+          } else {
+            detected = parseNaturalScheduleText(extracted.text, fallback);
+          }
         }
 
         processSchedulePayload(detected, name || (isImage ? "Ảnh chụp" : "Tệp"));
       } catch (err) {
-        if (isImage) {
+        if (isImage || (err && err.isOcrLoadError)) {
           setImportStatus(t("import.ocrOfflineErr"), true);
         } else {
           setImportStatus(t("import.emptyErr"), true);
         }
       } finally {
+        setOcrProgress(false);
         if (taskFileInput) taskFileInput.value = "";
       }
     };
@@ -4261,6 +4105,13 @@
     const estTimeEl = document.getElementById("reader-est-time");
 
     const sampleBtn = document.getElementById("reader-sample-btn");
+    const readerFileInput = document.getElementById("reader-file-input");
+    const readerPasteImgBtn = document.getElementById("reader-paste-img-btn");
+    const readerOcrProgress = document.getElementById("reader-ocr-progress");
+    const readerOcrStage = document.getElementById("reader-ocr-stage");
+    const readerOcrPct = document.getElementById("reader-ocr-pct");
+    const readerOcrFill = document.getElementById("reader-ocr-fill");
+    const readerImportStatus = document.getElementById("reader-import-status");
     const pasteBtn = document.getElementById("reader-paste-btn");
     const clearBtn = document.getElementById("reader-clear-btn");
 
@@ -4631,6 +4482,101 @@
       });
     }
 
+    const setReaderProgress = (visible, msg = "", pct = 0) => {
+      if (!readerOcrProgress) return;
+      readerOcrProgress.hidden = !visible;
+      if (!visible) return;
+      const safe = Math.max(0, Math.min(100, Math.round(pct)));
+      if (readerOcrStage) readerOcrStage.textContent = msg;
+      if (readerOcrPct) readerOcrPct.textContent = `${safe}%`;
+      if (readerOcrFill) readerOcrFill.style.width = `${safe}%`;
+    };
+
+    const setReaderStatus = (msg, isError = false) => {
+      if (!readerImportStatus) return;
+      if (!msg) {
+        readerImportStatus.hidden = true;
+        readerImportStatus.textContent = "";
+        readerImportStatus.classList.remove("is-error");
+        return;
+      }
+      readerImportStatus.hidden = false;
+      readerImportStatus.textContent = msg;
+      readerImportStatus.classList.toggle("is-error", isError);
+    };
+
+    const handleReaderFile = async (file) => {
+      if (!file) return;
+      const name = file.name || "Ảnh";
+      const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+      const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
+      setReaderStatus("");
+
+      try {
+        const res = await extractTextFromSourceFile(file, {
+          ocrLangs: ["eng"],
+          onProgress: (m, pct) => setReaderProgress(true, m, pct)
+        });
+        const cleanText = String(res.text || "").trim();
+        if (!cleanText) {
+          setReaderStatus(t("reader.ocrEmpty"), true);
+          return;
+        }
+        stopPlayback();
+        inputEl.value = cleanText;
+        updateMetrics();
+        const words = cleanText.split(/\s+/).filter(Boolean).length;
+        setReaderStatus(
+          t("reader.ocrLoaded").replace("{words}", String(words)).replace("{name}", name),
+          false
+        );
+      } catch (err) {
+        setReaderStatus(isImage || err?.isOcrLoadError ? t("reader.ocrOffline") : t("reader.ocrEmpty"), true);
+      } finally {
+        setReaderProgress(false);
+        if (readerFileInput) readerFileInput.value = "";
+      }
+    };
+
+    if (readerFileInput) {
+      readerFileInput.addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (f) handleReaderFile(f);
+      });
+    }
+
+    if (readerPasteImgBtn) {
+      readerPasteImgBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.read) {
+            const items = await navigator.clipboard.read();
+            for (const clipItem of items) {
+              const imgType = clipItem.types.find((type) => type.startsWith("image/"));
+              if (imgType) {
+                const blob = await clipItem.getType(imgType);
+                const file = new File([blob], "clipboard-english.png", { type: imgType });
+                await handleReaderFile(file);
+                return;
+              }
+            }
+          }
+          setReaderStatus(t("import.ocrNoImageClip"), true);
+        } catch {
+          setReaderStatus(t("import.ocrNoImageClip"), true);
+        }
+      });
+    }
+
+    // Drag-and-drop file or image directly onto reader textarea
+    inputEl.addEventListener("dragover", (e) => e.preventDefault());
+    inputEl.addEventListener("drop", (e) => {
+      const f = e.dataTransfer?.files?.[0];
+      if (f) {
+        e.preventDefault();
+        handleReaderFile(f);
+      }
+    });
+
     try {
       const savedText = localStorage.getItem(READER_STORAGE_KEY);
       inputEl.value = savedText !== null ? savedText : SAMPLE_TEXT;
@@ -4644,6 +4590,349 @@
     });
   }
 
+  /* =========================================================
+     05. SMART TRANSLATOR (WORDS, DOCS & IMAGES)
+  ========================================================= */
+  function initTranslator() {
+    const srcSelect = document.getElementById("tr-source-lang");
+    const dstSelect = document.getElementById("tr-target-lang");
+    const swapBtn = document.getElementById("tr-swap-btn");
+    const pullReaderBtn = document.getElementById("tr-pull-reader-btn");
+    const fileInput = document.getElementById("tr-file-input");
+    const pasteBtn = document.getElementById("tr-paste-btn");
+    const clearBtn = document.getElementById("tr-clear-btn");
+    const inputEl = document.getElementById("tr-input");
+    const wordCountEl = document.getElementById("tr-word-count");
+    const translateBtn = document.getElementById("tr-translate-btn");
+    const speakSrcBtn = document.getElementById("tr-speak-src-btn");
+    const speakDstBtn = document.getElementById("tr-speak-dst-btn");
+    const copyBtn = document.getElementById("tr-copy-btn");
+    const sendReaderBtn = document.getElementById("tr-send-reader-btn");
+    const outputBox = document.getElementById("tr-output");
+    const matchesBox = document.getElementById("tr-matches-box");
+    const statusEl = document.getElementById("tr-status");
+    const progressWrap = document.getElementById("tr-progress");
+    const progressStage = document.getElementById("tr-progress-stage");
+    const progressPct = document.getElementById("tr-progress-pct");
+    const progressFill = document.getElementById("tr-progress-fill");
+
+    if (!inputEl || !outputBox || !translateBtn) return;
+
+    let lastTranslation = "";
+
+    const setTrProgress = (visible, msg = "", pct = 0) => {
+      if (!progressWrap) return;
+      progressWrap.hidden = !visible;
+      if (!visible) return;
+      const safe = Math.max(0, Math.min(100, Math.round(pct)));
+      if (progressStage) progressStage.textContent = msg;
+      if (progressPct) progressPct.textContent = `${safe}%`;
+      if (progressFill) progressFill.style.width = `${safe}%`;
+    };
+
+    const setTrStatus = (msg, isError = false) => {
+      if (!statusEl) return;
+      if (!msg) {
+        statusEl.hidden = true;
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("is-error", isError);
+    };
+
+    const updateTrCount = () => {
+      const words = inputEl.value.trim() ? inputEl.value.trim().split(/\s+/).length : 0;
+      if (wordCountEl) {
+        wordCountEl.textContent = currentLang === "en" ? `${words} words` : `${words} từ`;
+      }
+    };
+
+    const hasViChars = (text) =>
+      /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text || "");
+
+    const splitTranslateChunks = (text, maxChars = 380) => {
+      const cleaned = String(text || "").replace(/\r\n/g, "\n").trim();
+      if (!cleaned) return [];
+      const paragraphs = cleaned.split(/\n+/);
+      const chunks = [];
+      paragraphs.forEach((p, idx) => {
+        let rest = p.trim();
+        if (!rest) return;
+        while (rest.length > maxChars) {
+          let cut = rest.lastIndexOf(". ", maxChars);
+          if (cut < 80) cut = rest.lastIndexOf(" ", maxChars);
+          if (cut < 40) cut = maxChars;
+          chunks.push({ text: rest.slice(0, cut + 1).trim(), newPara: false });
+          rest = rest.slice(cut + 1).trim();
+        }
+        if (rest) chunks.push({ text: rest, newPara: idx < paragraphs.length - 1 });
+      });
+      return chunks;
+    };
+
+    const renderMatches = (matches) => {
+      if (!matchesBox) return;
+      const uniq = Array.from(new Set((matches || []).filter(Boolean))).slice(0, 5);
+      if (!uniq.length) {
+        matchesBox.hidden = true;
+        matchesBox.innerHTML = "";
+        return;
+      }
+      matchesBox.hidden = false;
+      matchesBox.innerHTML = "";
+      const lbl = document.createElement("span");
+      lbl.className = "tr-match-label";
+      lbl.textContent = t("tr.matchesLabel");
+      matchesBox.appendChild(lbl);
+      uniq.forEach((m) => {
+        const chip = document.createElement("span");
+        chip.className = "tr-match-chip";
+        chip.textContent = m;
+        matchesBox.appendChild(chip);
+      });
+    };
+
+    const runTranslation = async () => {
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        setTrStatus(t("tr.emptyErr"), true);
+        inputEl.focus();
+        return;
+      }
+
+      setTrStatus("");
+      if (matchesBox) matchesBox.hidden = true;
+      const srcVal = srcSelect?.value || "en";
+      const sl = srcVal === "auto" ? (hasViChars(raw) ? "vi" : "en") : srcVal;
+      let tl = dstSelect?.value || "vi";
+      if (srcVal === "auto") {
+        tl = sl === "vi" ? "en" : "vi";
+        if (dstSelect) dstSelect.value = tl;
+      } else if (sl === tl) {
+        tl = sl === "en" ? "vi" : "en";
+        if (dstSelect) dstSelect.value = tl;
+      }
+
+      translateBtn.disabled = true;
+      try {
+        // Prefer same-origin Vercel serverless endpoint when not running static localhost
+        const isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+        if (!isLocalhost) {
+          setTrProgress(true, t("tr.translating").replace("{cur}", "1").replace("{tot}", "1"), 45);
+          try {
+            const apiRes = await fetch("/api/translate", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ text: raw, source: sl, target: tl })
+            });
+            if (apiRes.ok) {
+              const data = await apiRes.json();
+              if (data?.translation) {
+                lastTranslation = data.translation;
+                outputBox.textContent = lastTranslation;
+                outputBox.classList.remove("is-placeholder");
+                renderMatches(data.matches || []);
+                setTrProgress(true, t("tr.doneMsg"), 100);
+                setTrStatus(t("tr.doneMsg"), false);
+                window.setTimeout(() => setTrProgress(false), 500);
+                return;
+              }
+            }
+          } catch {
+            // Fall through to CORS-friendly browser API
+          }
+        }
+
+        // Direct CORS GET via MyMemory API in smart chunks
+        const chunks = splitTranslateChunks(raw, 360);
+        const outParts = [];
+        let collectedMatches = [];
+        for (let i = 0; i < chunks.length; i += 1) {
+          setTrProgress(
+            true,
+            t("tr.translating").replace("{cur}", String(i + 1)).replace("{tot}", String(chunks.length)),
+            Math.round(((i + 0.4) / chunks.length) * 100)
+          );
+          const url =
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunks[i].text)}` +
+            `&langpair=${encodeURIComponent(`${sl}|${tl}`)}&de=quockhang.dev@example.com`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Upstream failed");
+          const json = await res.json();
+          const trText = String(json?.responseData?.translatedText || "").trim();
+          outParts.push(trText + (chunks[i].newPara ? "\n\n" : " "));
+          if (!collectedMatches.length && Array.isArray(json?.matches)) {
+            collectedMatches = json.matches.map((m) => String(m.translation || "").trim());
+          }
+        }
+
+        lastTranslation = outParts.join("").replace(/[ \t]+\n/g, "\n").trim();
+        outputBox.textContent = lastTranslation || t("tr.outputPlaceholder");
+        outputBox.classList.toggle("is-placeholder", !lastTranslation);
+        renderMatches(collectedMatches);
+        setTrStatus(t("tr.doneMsg"), false);
+      } catch {
+        setTrStatus(t("tr.networkErr"), true);
+      } finally {
+        setTrProgress(false);
+        translateBtn.disabled = false;
+      }
+    };
+
+    const speakText = (txt, lang) => {
+      const clean = String(txt || "").trim();
+      if (!clean || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean.slice(0, 600));
+      u.lang = lang === "vi" ? "vi-VN" : "en-US";
+      window.speechSynthesis.speak(u);
+    };
+
+    const handleTrFile = async (file) => {
+      if (!file) return;
+      const ext = (file.name || "").split(".").pop().toLowerCase();
+      const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
+      setTrStatus("");
+      try {
+        const res = await extractTextFromSourceFile(file, {
+          ocrLangs: srcSelect?.value === "vi" ? ["vie", "eng"] : ["eng", "vie"],
+          onProgress: (m, pct) => setTrProgress(true, m, pct)
+        });
+        const txt = String(res.text || "").trim();
+        if (!txt) {
+          setTrStatus(t("reader.ocrEmpty"), true);
+          return;
+        }
+        inputEl.value = txt;
+        updateTrCount();
+        await runTranslation();
+      } catch (err) {
+        setTrStatus(isImage || err?.isOcrLoadError ? t("reader.ocrOffline") : t("reader.ocrEmpty"), true);
+      } finally {
+        setTrProgress(false);
+        if (fileInput) fileInput.value = "";
+      }
+    };
+
+    inputEl.addEventListener("input", updateTrCount);
+    translateBtn.addEventListener("click", runTranslation);
+
+    if (swapBtn && srcSelect && dstSelect) {
+      swapBtn.addEventListener("click", () => {
+        const curSrc = srcSelect.value === "auto" ? "en" : srcSelect.value;
+        const curDst = dstSelect.value;
+        srcSelect.value = curDst;
+        dstSelect.value = curSrc;
+        if (lastTranslation) {
+          inputEl.value = lastTranslation;
+          lastTranslation = "";
+          outputBox.textContent = t("tr.outputPlaceholder");
+          outputBox.classList.add("is-placeholder");
+          updateTrCount();
+        }
+      });
+    }
+
+    if (pullReaderBtn) {
+      pullReaderBtn.addEventListener("click", () => {
+        const readerVal = document.getElementById("reader-input")?.value.trim() || "";
+        if (!readerVal) {
+          setTrStatus(t("tr.emptyErr"), true);
+          return;
+        }
+        inputEl.value = readerVal;
+        if (srcSelect) srcSelect.value = "en";
+        if (dstSelect) dstSelect.value = "vi";
+        updateTrCount();
+        runTranslation();
+      });
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (f) handleTrFile(f);
+      });
+    }
+
+    if (pasteBtn) {
+      pasteBtn.addEventListener("click", async () => {
+        try {
+          const clipText = await navigator.clipboard.readText();
+          if (clipText) {
+            inputEl.value = clipText;
+            updateTrCount();
+          }
+        } catch {
+          setTrStatus(t("reader.pasteDenied"), true);
+          inputEl.focus();
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        inputEl.value = "";
+        lastTranslation = "";
+        outputBox.textContent = t("tr.outputPlaceholder");
+        outputBox.classList.add("is-placeholder");
+        if (matchesBox) matchesBox.hidden = true;
+        setTrStatus("");
+        updateTrCount();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        if (!lastTranslation) return;
+        try {
+          await navigator.clipboard.writeText(lastTranslation);
+          copyBtn.textContent = t("contact.copied");
+          window.setTimeout(() => {
+            copyBtn.textContent = t("contact.copy");
+          }, 1800);
+        } catch {
+          setTrStatus(t("contact.copyError"), true);
+        }
+      });
+    }
+
+    if (speakSrcBtn) {
+      speakSrcBtn.addEventListener("click", () => {
+        const lang = srcSelect?.value === "vi" || (srcSelect?.value === "auto" && hasViChars(inputEl.value)) ? "vi" : "en";
+        speakText(inputEl.value, lang);
+      });
+    }
+
+    if (speakDstBtn) {
+      speakDstBtn.addEventListener("click", () => {
+        speakText(lastTranslation, dstSelect?.value || "vi");
+      });
+    }
+
+    if (sendReaderBtn) {
+      sendReaderBtn.addEventListener("click", () => {
+        const targetText =
+          dstSelect?.value === "en" && lastTranslation ? lastTranslation : inputEl.value.trim();
+        const readerBox = document.getElementById("reader-input");
+        if (!readerBox || !targetText) return;
+        readerBox.value = targetText;
+        readerBox.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("english-reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    outputBox.classList.add("is-placeholder");
+    updateTrCount();
+    onLanguageChangedCallbacks.push(() => {
+      updateTrCount();
+      if (!lastTranslation) outputBox.textContent = t("tr.outputPlaceholder");
+    });
+  }
+
   function initStickyDeckAndParallax() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
@@ -4654,23 +4943,24 @@
     let ticking = false;
     const updateEffects = () => {
       ticking = false;
-
-      if (document.documentElement.getAttribute("data-device") !== "mobile" && window.innerWidth > 768) {
-        const visibleItems = pstItems.filter((item) => !item.classList.contains("is-hidden"));
-        visibleItems.forEach((item, idx) => {
-          const card = item.querySelector(".pst-card");
-          if (!card) return;
-          const nextItem = visibleItems[idx + 1];
-          if (!nextItem) {
-            card.style.setProperty("--d", "0");
-            return;
-          }
-          const rect = item.getBoundingClientRect();
-          const nextRect = nextItem.getBoundingClientRect();
-          const overlap = Math.max(0, Math.min(1, (rect.bottom - nextRect.top) / Math.max(rect.height, 1)));
-          card.style.setProperty("--d", overlap.toFixed(3));
-        });
+      if (document.documentElement.getAttribute("data-device") === "mobile" || window.innerWidth <= 820) {
+        return;
       }
+
+      const visibleItems = pstItems.filter((item) => !item.classList.contains("is-hidden"));
+      visibleItems.forEach((item, idx) => {
+        const card = item.querySelector(".pst-card");
+        if (!card) return;
+        const nextItem = visibleItems[idx + 1];
+        if (!nextItem) {
+          card.style.setProperty("--d", "0");
+          return;
+        }
+        const rect = item.getBoundingClientRect();
+        const nextRect = nextItem.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(1, (rect.bottom - nextRect.top) / Math.max(rect.height, 1)));
+        card.style.setProperty("--d", overlap.toFixed(3));
+      });
 
       parallaxNodes.forEach((el) => {
         const speed = Number(el.dataset.speed || 0.06);
@@ -4685,6 +4975,9 @@
     window.addEventListener(
       "scroll",
       () => {
+        if (document.documentElement.getAttribute("data-device") === "mobile" || window.innerWidth <= 820) {
+          return;
+        }
         if (!ticking) {
           ticking = true;
           window.requestAnimationFrame(updateEffects);
@@ -4843,6 +5136,7 @@
     initSchedulePlanner();
     initCashFlowManager();
     initEnglishReader();
+    initTranslator();
     initStickyDeckAndParallax();
     initProjectFilters();
     initPortfolioModals();

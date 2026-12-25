@@ -17,7 +17,7 @@
   <link rel="shortcut icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
     (() => {
       try {
@@ -62,9 +62,9 @@
         <a href="#planner" class="nav-pill" data-section="planner" data-i18n="nav.planner">LỊCH BIỂU</a>
         <a href="#cashflow" class="nav-pill" data-section="cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
         <a href="#english-reader" class="nav-pill" data-section="english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
+        <a href="#translator" class="nav-pill" data-section="translator" data-i18n="nav.translator">DỊCH THUẬT</a>
         <a href="#about" class="nav-pill" data-section="about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" class="nav-pill" data-section="projects" data-i18n="nav.projects">DỰ ÁN</a>
-        <a href="#interests" class="nav-pill" data-section="interests" data-i18n="nav.services">CHUYÊN MÔN</a>
         <a href="#contact" class="nav-pill" data-section="contact" data-i18n="nav.contact">LIÊN HỆ</a>
       </nav>
 
@@ -146,6 +146,7 @@
         <a href="#planner" data-i18n="nav.planner">LỊCH BIỂU</a>
         <a href="#cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
         <a href="#english-reader" data-i18n="nav.reader">ĐỌC TIẾNG ANH</a>
+        <a href="#translator" data-i18n="nav.translator">DỊCH THUẬT</a>
         <a href="#about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" data-i18n="nav.projects">DỰ ÁN</a>
         <a href="#interests" data-i18n="nav.services">CHUYÊN MÔN</a>
@@ -303,7 +304,7 @@
           <div class="portrait-ring" aria-hidden="true"></div>
 
           <figure class="hero-portrait-figure">
-            <img src="hero-portrait.png?v=4" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img">
+            <img src="hero-portrait.png?v=4" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img" decoding="async" fetchpriority="high">
           </figure>
 
           <div class="hero-right-content" aria-hidden="true">
@@ -907,11 +908,30 @@
             </div>
 
             <div class="reader-quick-tools">
+              <label class="btn-ghost-sm file-import-label" for="reader-file-input" id="reader-upload-btn" data-i18n="reader.uploadBtn">Tải Ảnh / Tệp để đọc</label>
+              <input
+                type="file"
+                id="reader-file-input"
+                accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.txt,.md,.docx,.xlsx,.csv,.json,.html,.htm,.pdf"
+                hidden
+              >
+              <button type="button" class="btn-ghost-sm" id="reader-paste-img-btn" data-i18n="import.pasteImgBtn">Dán ảnh</button>
               <button type="button" class="btn-ghost-sm" id="reader-sample-btn" data-i18n="reader.loadSample">Tải đoạn mẫu</button>
               <button type="button" class="btn-ghost-sm" id="reader-paste-btn" data-i18n="reader.pasteBtn">Dán văn bản</button>
               <button type="button" class="btn-ghost-sm btn-danger-ghost" id="reader-clear-btn" data-i18n="reader.clearBtn">Xóa trắng</button>
             </div>
           </div>
+
+          <div class="import-ocr-progress" id="reader-ocr-progress" hidden>
+            <div class="import-ocr-progress-top">
+              <span id="reader-ocr-stage">Đang trích xuất chữ từ ảnh/tệp...</span>
+              <strong id="reader-ocr-pct">0%</strong>
+            </div>
+            <div class="import-ocr-track">
+              <div class="import-ocr-fill" id="reader-ocr-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <p class="smart-import-status" id="reader-import-status" hidden></p>
 
           <div class="reader-editor-wrap">
             <label for="reader-input" class="sr-only" data-i18n="reader.inputLabel">Nhập văn bản tiếng Anh không giới hạn số từ</label>
@@ -1010,7 +1030,109 @@
       </div>
     </section>
 
-    <!-- 04. ABOUT & JOURNEY SECTION -->
+    <!-- 05. DỊCH TÀI LIỆU, ẢNH & TỪ VỰNG TIẾNG ANH - VIỆT -->
+    <section class="workspace-section translator-section" id="translator">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">TRANSLATE</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline" data-i18n="tr.eyebrow">// TIỆN ÍCH DỊCH THUẬT THÔNG MINH</span>
+            <h2 class="section-title" data-i18n="tr.title">Dịch Từ Ngữ, Ảnh &amp; Tài Liệu</h2>
+            <p class="section-lead" data-i18n="tr.subtitle">
+              Nhập từ vựng, đoạn văn hoặc tải tệp (.docx, .txt, .pdf, .csv) hay ảnh chụp trang sách — hệ thống tự nhận diện chữ và dịch hai chiều Anh ⇄ Việt nhanh chóng.
+            </p>
+          </div>
+
+          <div class="translator-pull-wrap">
+            <button type="button" class="btn-ghost-sm" id="tr-pull-reader-btn" data-i18n="tr.pullReaderBtn">
+              Lấy văn bản từ mục Đọc Tiếng Anh ở trên
+            </button>
+          </div>
+        </div>
+
+        <div class="translator-studio-card">
+          <div class="translator-toolbar">
+            <div class="tr-lang-bar">
+              <select id="tr-source-lang" class="planner-month-select" aria-label="Ngôn ngữ nguồn">
+                <option value="en" data-i18n="tr.langEn">Tiếng Anh</option>
+                <option value="vi" data-i18n="tr.langVi">Tiếng Việt</option>
+                <option value="auto" data-i18n="tr.langAuto">Tự nhận diện (Anh / Việt)</option>
+              </select>
+
+              <button type="button" class="tr-swap-btn" id="tr-swap-btn" aria-label="Đảo chiều dịch" title="Đảo chiều dịch">⇄</button>
+
+              <select id="tr-target-lang" class="planner-month-select" aria-label="Ngôn ngữ đích">
+                <option value="vi" selected data-i18n="tr.langVi">Tiếng Việt</option>
+                <option value="en" data-i18n="tr.langEn">Tiếng Anh</option>
+              </select>
+            </div>
+
+            <div class="reader-quick-tools">
+              <label class="btn-ghost-sm file-import-label" for="tr-file-input" id="tr-upload-btn" data-i18n="tr.uploadBtn">Tải tệp / ảnh để dịch</label>
+              <input
+                type="file"
+                id="tr-file-input"
+                accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.txt,.md,.docx,.xlsx,.csv,.json,.html,.htm,.pdf"
+                hidden
+              >
+              <button type="button" class="btn-ghost-sm" id="tr-paste-btn" data-i18n="reader.pasteBtn">Dán văn bản</button>
+              <button type="button" class="btn-ghost-sm btn-danger-ghost" id="tr-clear-btn" data-i18n="reader.clearBtn">Xóa trắng</button>
+            </div>
+          </div>
+
+          <div class="import-ocr-progress" id="tr-progress" hidden>
+            <div class="import-ocr-progress-top">
+              <span id="tr-progress-stage">Đang xử lý...</span>
+              <strong id="tr-progress-pct">0%</strong>
+            </div>
+            <div class="import-ocr-track">
+              <div class="import-ocr-fill" id="tr-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="translator-panes">
+            <div class="tr-pane">
+              <div class="tr-pane-head">
+                <span data-i18n="tr.sourceLabel">Nội dung cần dịch</span>
+                <div class="tr-pane-tools">
+                  <span class="tr-count-chip" id="tr-word-count">0 từ</span>
+                  <button type="button" class="btn-ghost-sm" id="tr-speak-src-btn" data-i18n="tr.speakBtn">Nghe</button>
+                </div>
+              </div>
+              <textarea
+                id="tr-input"
+                class="tr-textarea"
+                rows="7"
+                placeholder="Nhập từ tiếng Anh, câu, đoạn văn hoặc tải tệp / ảnh lên để dịch sang Tiếng Việt..."
+              ></textarea>
+              <div class="tr-action-row">
+                <button type="button" class="btn-submit" id="tr-translate-btn" data-i18n="tr.translateBtn">Dịch ngay</button>
+              </div>
+            </div>
+
+            <div class="tr-pane tr-pane-output">
+              <div class="tr-pane-head">
+                <span data-i18n="tr.targetLabel">Kết quả bản dịch</span>
+                <div class="tr-pane-tools">
+                  <button type="button" class="btn-ghost-sm" id="tr-copy-btn" data-i18n="contact.copy">Sao chép</button>
+                  <button type="button" class="btn-ghost-sm" id="tr-speak-dst-btn" data-i18n="tr.speakBtn">Nghe</button>
+                  <button type="button" class="btn-ghost-sm" id="tr-send-reader-btn" data-i18n="tr.sendReaderBtn">Đưa lên đọc</button>
+                </div>
+              </div>
+              <div class="tr-output-box" id="tr-output" aria-live="polite">
+                Bản dịch sẽ hiển thị tại đây...
+              </div>
+              <div class="tr-matches-box" id="tr-matches-box" hidden></div>
+            </div>
+          </div>
+
+          <p class="smart-import-status" id="tr-status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. ABOUT & JOURNEY SECTION -->
     <section class="about-section" id="about">
       <div class="about-bg-title parallax-text" data-speed="0.06" aria-hidden="true" data-i18n="about.watermark">GIỚI THIỆU</div>
 
@@ -1020,7 +1142,7 @@
           <div class="about-portrait">
             <div class="about-profile-card">
               <div class="about-monogram-badge about-avatar-badge">
-                <img src="avatar-thumb.png?v=1" alt="Bùi Nguyễn Quốc Khang">
+                <img src="avatar-thumb.png?v=1" alt="Bùi Nguyễn Quốc Khang" loading="lazy" decoding="async">
               </div>
               <p class="about-card-name">Bùi Nguyễn Quốc Khang</p>
               <p class="about-card-sub" data-i18n="about.cardRole">Sinh viên CNTT &amp; Web Developer</p>
@@ -1637,6 +1759,7 @@
         <a href="#planner" data-i18n="nav.planner">Lịch biểu</a>
         <a href="#cashflow" data-i18n="nav.cashflow">Dòng tiền</a>
         <a href="#english-reader" data-i18n="nav.reader">Đọc Tiếng Anh</a>
+        <a href="#translator" data-i18n="nav.translator">Dịch thuật</a>
         <a href="#about" data-i18n="nav.about">Giới thiệu</a>
         <a href="#projects" data-i18n="nav.projects">Dự án</a>
         <a href="#interests" data-i18n="nav.services">Chuyên môn</a>

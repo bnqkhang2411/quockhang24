@@ -2824,6 +2824,180 @@ select {
 }
 
 /* =========================================================
+   05. SMART TRANSLATOR STUDIO
+========================================================= */
+.translator-studio-card {
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.translator-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tr-lang-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tr-swap-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card-tint);
+  color: var(--color-ocean);
+  font-size: 17px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.tr-swap-btn:hover {
+  background: var(--accent-grad);
+  border-color: transparent;
+  color: var(--text-on-solid);
+  transform: rotate(180deg);
+}
+
+.translator-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.tr-pane {
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tr-pane-output {
+  background: var(--bg-card-tint);
+  border-color: var(--border-strong);
+}
+
+.tr-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tr-pane-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tr-count-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ocean);
+}
+
+.tr-textarea {
+  width: 100%;
+  min-height: 175px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-size: 15.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.tr-textarea:focus {
+  outline: none;
+  border-color: var(--color-sky);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.tr-action-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tr-output-box {
+  flex: 1;
+  min-height: 175px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-size: 15.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tr-output-box.is-placeholder {
+  color: var(--text-muted);
+}
+
+.tr-matches-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.tr-matches-box[hidden] {
+  display: none;
+}
+
+.tr-match-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tr-match-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ocean);
+}
+
+/* =========================================================
    03. ENGLISH VOICE READER STUDIO
 ========================================================= */
 .unlimited-pill {
@@ -4954,9 +5128,63 @@ a.method-value:hover {
   place-items: center;
 }
 
-/* Explicit Mobile Layout Engine ([data-device="mobile"]) */
+/* Explicit Mobile Layout & Performance Lightness Engine ([data-device="mobile"]) */
+[data-device="mobile"] {
+  --transition-smooth: all 150ms ease;
+}
+
 [data-device="mobile"] body {
   padding-bottom: 84px;
+}
+
+/* Strip expensive GPU blur & idle animations on mobile so scrolling runs smoothly */
+[data-device="mobile"] .ambient-blob {
+  filter: none;
+  animation: none;
+  opacity: 0.28;
+}
+
+[data-device="mobile"] .blob-deep,
+[data-device="mobile"] .ambient-grid,
+[data-device="mobile"] .ambient-vignette,
+[data-device="mobile"] .parallax-text {
+  display: none;
+}
+
+[data-device="mobile"] .site-header,
+[data-device="mobile"] .planner-form-card,
+[data-device="mobile"] .planner-board-card,
+[data-device="mobile"] .cashflow-form-card,
+[data-device="mobile"] .cashflow-board-card,
+[data-device="mobile"] .reader-studio-card,
+[data-device="mobile"] .translator-studio-card,
+[data-device="mobile"] .calendar-book-card,
+[data-device="mobile"] .today-alert-banner,
+[data-device="mobile"] .hero-eyebrow-pill,
+[data-device="mobile"] .hero-resume-btn,
+[data-device="mobile"] .mobile-quick-dock,
+[data-device="mobile"] .modal-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-device="mobile"] .planner-form-card,
+[data-device="mobile"] .planner-board-card,
+[data-device="mobile"] .cashflow-form-card,
+[data-device="mobile"] .cashflow-board-card,
+[data-device="mobile"] .reader-studio-card,
+[data-device="mobile"] .translator-studio-card {
+  background: var(--bg-card-solid);
+  box-shadow: var(--shadow-card);
+}
+
+[data-device="mobile"] main > section:not(#hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+[data-device="mobile"] .portrait-glow {
+  display: none;
 }
 
 [data-device="mobile"] .nav-container {
@@ -5033,6 +5261,7 @@ a.method-value:hover {
 [data-device="mobile"] .planner-grid,
 [data-device="mobile"] .cashflow-grid,
 [data-device="mobile"] .reader-controls-grid,
+[data-device="mobile"] .translator-panes,
 [data-device="mobile"] .about-container,
 [data-device="mobile"] .journey-cards,
 [data-device="mobile"] .pst-body,
@@ -5113,6 +5342,7 @@ a.method-value:hover {
 [data-device="mobile"] .cashflow-form-card,
 [data-device="mobile"] .cashflow-board-card,
 [data-device="mobile"] .reader-studio-card,
+[data-device="mobile"] .translator-studio-card,
 [data-device="mobile"] .contact-form-container {
   padding: 18px 14px;
   border-radius: 20px;
