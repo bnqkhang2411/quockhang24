@@ -78,12 +78,13 @@
       "import.applyBtn": "Điền & Lưu các mục đã chọn vào lịch",
       "import.fillOne": "Điền lên form",
       "import.modeAdd": "Thêm mới",
-      "import.modeUpdate": "Cập nhật trùng",
-      "import.emptyErr": "Chưa tìm thấy công việc nào hợp lệ trong nội dung hoặc ảnh. Bạn có thể mở 'Xem / sửa chữ đọc được' để chỉnh lại nhanh rồi bấm Phân tích lại!",
-      "import.ocrOfflineErr": "Không thể tải bộ nhận dạng OCR (kiểm tra kết nối mạng tới cdn.jsdelivr.net hoặc bấm 'Dán chữ' để nhập nhanh).",
+      "import.modeUpdate": "Cập nhật",
+      "import.emptyErr": "Chưa tìm thấy việc hợp lệ có đầy đủ ngày/giờ thực tế. Bạn có thể mở 'Xem / sửa chữ đọc được từ ảnh' để kiểm tra rồi bấm 'Phân tích lại chữ này'!",
+      "import.allDupSkipped": "Đã đối chiếu {dup} mục — tất cả đều trùng hoàn toàn với lịch hiện có nên đã bỏ qua.",
+      "import.ocrOfflineErr": "Không thể khởi chạy bộ nhận dạng OCR ({detail}). Hãy tải lại trang (F5) hoặc bấm 'Dán chữ' để nhập nhanh.",
       "import.ocrNoImageClip": "Trong clipboard hiện chưa có ảnh — hãy chụp ảnh màn hình / sao chép ảnh rồi bấm Ctrl+V vào khung này!",
       "import.pdfScannedErr": "Tệp PDF này là ảnh scan hoặc mã hóa phông chữ đặc biệt — hãy chụp màn hình gửi lên bằng mục Ảnh hoặc lưu dạng .txt/.docx/.csv.",
-      "import.appliedMsg": "Đã tự động điền {add} việc mới và cập nhật {upd} việc vào lịch!",
+      "import.appliedMsg": "Đã thêm mới {add} việc và cập nhật {upd} việc vào lịch!",
       "import.filledOneMsg": "Đã tự động nhận diện thông tin và điền ngày, giờ, nội dung công việc lên biểu mẫu!",
       "cf.eyebrow": "// TÀI CHÍNH CÁ NHÂN",
       "cf.title": "Quản Lý Dòng Tiền & Chi Tiêu",
@@ -214,7 +215,7 @@
       "tr.eyebrow": "// TIỆN ÍCH DỊCH THUẬT THÔNG MINH",
       "tr.title": "Dịch Từ Ngữ, Ảnh & Tài Liệu",
       "tr.subtitle":
-        "Nhập từ vựng, đoạn văn hoặc tải tệp (.docx, .txt, .pdf, .csv) hay ảnh chụp trang sách — hệ thống tự nhận diện chữ và dịch hai chiều Anh ⇄ Việt nhanh chóng.",
+        "Dịch chuẩn ngữ cảnh hai chiều Anh ⇄ Việt bằng bộ máy Neural + Từ điển phát âm IPA, loại từ, ví dụ thực tế — hỗ trợ gõ tay, dán văn bản hoặc tải tệp/ảnh chụp.",
       "tr.pullReaderBtn": "Lấy văn bản từ mục Đọc Tiếng Anh ở trên",
       "tr.langEn": "Tiếng Anh",
       "tr.langVi": "Tiếng Việt",
@@ -228,10 +229,10 @@
       "tr.placeholder": "Nhập từ tiếng Anh, câu, đoạn văn hoặc tải tệp / ảnh lên để dịch sang Tiếng Việt...",
       "tr.outputPlaceholder": "Bản dịch sẽ hiển thị tại đây...",
       "tr.emptyErr": "Hãy nhập từ ngữ, đoạn văn hoặc tải tệp/ảnh cần dịch trước.",
-      "tr.translating": "Đang dịch ({cur}/{tot})...",
-      "tr.doneMsg": "Đã dịch xong văn bản!",
+      "tr.translating": "Đang dịch chuẩn ngữ cảnh ({cur}/{tot})...",
+      "tr.doneMsg": "Đã dịch xong văn bản chính xác!",
       "tr.networkErr": "Không kết nối được máy chủ dịch trực tuyến (kiểm tra kết nối mạng).",
-      "tr.matchesLabel": "Gợi ý / nghĩa khác:",
+      "tr.matchesLabel": "Nghĩa theo từ loại & Từ điển:",
       "reader.inputLabel": "Nhập văn bản tiếng Anh không giới hạn số từ",
       "reader.placeholder":
         "Nhập hoặc dán bất kỳ văn bản tiếng Anh nào vào đây — bài luận, tin tức, tài liệu chuyên ngành, truyện ngắn... Không giới hạn số từ!",
@@ -454,9 +455,10 @@
       "import.applyBtn": "Fill & Save Selected Tasks to Calendar",
       "import.fillOne": "Fill form",
       "import.modeAdd": "New",
-      "import.modeUpdate": "Update match",
-      "import.emptyErr": "No valid tasks detected. Open 'Inspect / edit recognized OCR text' to adjust text and click Re-analyze!",
-      "import.ocrOfflineErr": "Could not load OCR engine (check internet access to cdn.jsdelivr.net or click 'Paste text').",
+      "import.modeUpdate": "Update",
+      "import.emptyErr": "No valid tasks with real date/time were found. Inspect or edit the extracted text above and click Re-analyze!",
+      "import.allDupSkipped": "Checked {dup} item(s) — all are exact duplicates already in your calendar and were skipped.",
+      "import.ocrOfflineErr": "Could not start OCR engine ({detail}). Please refresh (F5) or click 'Paste text'.",
       "import.ocrNoImageClip": "No image found in clipboard — copy/screenshot an image and press Ctrl+V here!",
       "import.pdfScannedErr": "This PDF looks scanned — please upload a screenshot image above or export as .txt/.docx/.csv.",
       "import.appliedMsg": "Added {add} new task(s) and updated {upd} existing task(s)!",
@@ -590,7 +592,7 @@
       "tr.eyebrow": "// SMART TRANSLATION UTILITY",
       "tr.title": "Translate Words, Photos & Files",
       "tr.subtitle":
-        "Type words, sentences, or upload documents (.docx, .txt, .pdf, .csv) or book photos — automatically detects text and translates smoothly between English & Vietnamese.",
+        "Context-accurate EN ⇄ VI Neural Translation with IPA phonetics, part-of-speech breakdown, and real examples — supports typing, documents, or photos.",
       "tr.pullReaderBtn": "Pull text from English Reader above",
       "tr.langEn": "English",
       "tr.langVi": "Vietnamese",
@@ -605,9 +607,9 @@
       "tr.outputPlaceholder": "Translation will appear here...",
       "tr.emptyErr": "Please enter text or upload a file/image first.",
       "tr.translating": "Translating ({cur}/{tot})...",
-      "tr.doneMsg": "Translation complete!",
+      "tr.doneMsg": "Accurate translation complete!",
       "tr.networkErr": "Translation server unreachable (check internet connection).",
-      "tr.matchesLabel": "Alternative meanings:",
+      "tr.matchesLabel": "Dictionary & Alternatives:",
       "reader.inputLabel": "Enter unlimited English text",
       "reader.placeholder":
         "Paste or type any English text here — articles, essays, books, study notes... There is NO word limit!",
@@ -1160,12 +1162,20 @@
     return next;
   }
 
-  function loadExternalScript(src, timeoutMs = 15000) {
+  function resolveLocalAssetUrl(relPath) {
+    try {
+      return new URL(relPath, window.location.href).href;
+    } catch {
+      return relPath;
+    }
+  }
+
+  function loadExternalScript(src, { timeoutMs = 20000, useCors = false } = {}) {
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
       s.src = src;
       s.async = true;
-      s.crossOrigin = "anonymous";
+      if (useCors) s.crossOrigin = "anonymous";
       const timer = window.setTimeout(() => {
         s.remove();
         reject(new Error(`Timeout loading ${src}`));
@@ -1183,28 +1193,121 @@
     });
   }
 
+  let pdfJsScriptPromise = null;
+  let mammothScriptPromise = null;
+  let xlsxScriptPromise = null;
+
+  async function loadScriptLibrary(checkFn, sources, errorMsg) {
+    if (checkFn()) return checkFn();
+    for (const item of sources) {
+      try {
+        await loadExternalScript(item.url, item);
+        if (checkFn()) return checkFn();
+      } catch {
+        // Try next source
+      }
+    }
+    throw new Error(errorMsg);
+  }
+
+  async function ensurePdfJsLoaded() {
+    if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === "function") {
+      return window.pdfjsLib;
+    }
+    if (!pdfJsScriptPromise) {
+      pdfJsScriptPromise = loadScriptLibrary(
+        () => (window.pdfjsLib && typeof window.pdfjsLib.getDocument === "function" ? window.pdfjsLib : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/docs/pdf.min.js"), useCors: false, timeoutMs: 12000 },
+          { url: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", useCors: true, timeoutMs: 20000 }
+        ],
+        "PDF.js library unavailable"
+      )
+        .then((lib) => {
+          if (lib && lib.GlobalWorkerOptions && !lib.GlobalWorkerOptions.workerSrc) {
+            const loadedLocal = Array.from(document.scripts || []).some((s) => (s.src || "").includes("vendor/docs/pdf.min.js"));
+            lib.GlobalWorkerOptions.workerSrc = loadedLocal
+              ? resolveLocalAssetUrl("vendor/docs/pdf.worker.min.js")
+              : "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+          }
+          return lib;
+        })
+        .catch((err) => {
+          pdfJsScriptPromise = null;
+          throw err;
+        });
+    }
+    return pdfJsScriptPromise;
+  }
+
+  async function ensureMammothLoaded() {
+    if (window.mammoth && typeof window.mammoth.convertToHtml === "function") {
+      return window.mammoth;
+    }
+    if (!mammothScriptPromise) {
+      mammothScriptPromise = loadScriptLibrary(
+        () => (window.mammoth && typeof window.mammoth.convertToHtml === "function" ? window.mammoth : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/docs/mammoth.browser.min.js"), useCors: false, timeoutMs: 12000 },
+          { url: "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js", useCors: true, timeoutMs: 20000 }
+        ],
+        "Mammoth library unavailable"
+      ).catch((err) => {
+        mammothScriptPromise = null;
+        throw err;
+      });
+    }
+    return mammothScriptPromise;
+  }
+
+  async function ensureXlsxLoaded() {
+    if (window.XLSX && typeof window.XLSX.read === "function") {
+      return window.XLSX;
+    }
+    if (!xlsxScriptPromise) {
+      xlsxScriptPromise = loadScriptLibrary(
+        () => (window.XLSX && typeof window.XLSX.read === "function" ? window.XLSX : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/docs/xlsx.full.min.js"), useCors: false, timeoutMs: 12000 },
+          { url: "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js", useCors: true, timeoutMs: 20000 }
+        ],
+        "SheetJS (XLSX) library unavailable"
+      ).catch((err) => {
+        xlsxScriptPromise = null;
+        throw err;
+      });
+    }
+    return xlsxScriptPromise;
+  }
+
+  async function readFileAsUtf8(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    return new TextDecoder("utf-8", { fatal: false }).decode(bytes).replace(/^\uFEFF/, "").normalize("NFC");
+  }
+
   async function ensureTesseractLoaded() {
     if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
       return window.Tesseract;
     }
     if (!tesseractScriptPromise) {
       tesseractScriptPromise = (async () => {
-        const cdns = [
-          "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
-          "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
+        const sources = [
+          { url: resolveLocalAssetUrl("vendor/ocr/tesseract.min.js"), useCors: false, timeoutMs: 12000 },
+          { url: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js", useCors: true, timeoutMs: 20000 },
+          { url: "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js", useCors: true, timeoutMs: 20000 }
         ];
-        for (const url of cdns) {
+        for (const item of sources) {
           try {
-            await loadExternalScript(url, 15000);
+            await loadExternalScript(item.url, item);
             if (window.Tesseract && typeof window.Tesseract.createWorker === "function") {
               return window.Tesseract;
             }
           } catch {
-            // Try fallback CDN
+            // Try next source
           }
         }
         tesseractScriptPromise = null;
-        const err = new Error("OCR CDN unavailable");
+        const err = new Error("OCR script unavailable");
         err.isOcrLoadError = true;
         throw err;
       })();
@@ -1217,41 +1320,82 @@
     const key = Array.isArray(langSpec) ? langSpec.join("+") : String(langSpec || "eng");
     if (!ocrWorkersCache.has(key)) {
       const workerInit = (async () => {
-        // Use valid Tesseract.js v5 defaults without custom broken corePath filenames
+        const localWorkerPath = resolveLocalAssetUrl("vendor/ocr/worker.min.js");
+        const localCoreDir = resolveLocalAssetUrl("vendor/ocr");
+        const localLangDir = resolveLocalAssetUrl("vendor/ocr/lang");
+
         const attempts = [
-          { workerBlobURL: true },
-          { workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js", workerBlobURL: true },
-          { workerPath: "https://unpkg.com/tesseract.js@5/dist/worker.min.js", workerBlobURL: true }
+          {
+            // Preferred: 100% same-origin offline-ready OCR bundle
+            workerPath: localWorkerPath,
+            corePath: localCoreDir,
+            langPath: localLangDir,
+            workerBlobURL: false
+          },
+          {
+            // Local worker wrapped in Blob if direct same-origin worker blocked by strict browser settings
+            workerPath: localWorkerPath,
+            corePath: localCoreDir,
+            langPath: localLangDir,
+            workerBlobURL: true
+          },
+          {
+            // Fallback to jsDelivr CDN if vendor files were not deployed yet
+            workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
+            corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5",
+            langPath: "https://cdn.jsdelivr.net/npm/@tesseract.js-data/{lang}/4.0.0_best_int",
+            workerBlobURL: true
+          },
+          {
+            // Default built-in Tesseract.js v5 CDN resolution
+            workerBlobURL: true
+          }
         ];
 
         let lastErr = null;
         for (const opts of attempts) {
           try {
+            // Note: {lang} placeholder only works cleanly in projectnaptha/default, so strip langPath if contains {lang}
+            const cleanOpts = { ...opts };
+            if (cleanOpts.langPath && cleanOpts.langPath.includes("{lang}")) {
+              delete cleanOpts.langPath;
+            }
             const worker = await Tesseract.createWorker(langSpec, 1, {
-              ...opts,
+              ...cleanOpts,
               logger: (m) => {
                 if (typeof onLog === "function" && m) onLog(m);
               }
             });
             await worker.setParameters({
-              tessedit_pageseg_mode: "3",
-              preserve_interword_spaces: "1"
+              preserve_interword_spaces: "1",
+              user_defined_dpi: "300"
             });
             return worker;
           } catch (e) {
             lastErr = e;
           }
         }
-        // Final fallback: single fast English language pack if multi-lang traineddata failed
+
+        // Single-language local fallback if multi-lang init failed
         if (key !== "eng") {
-          const workerEn = await Tesseract.createWorker("eng", 1, {
-            workerBlobURL: true,
-            logger: (m) => {
-              if (typeof onLog === "function" && m) onLog(m);
-            }
-          });
-          await workerEn.setParameters({ tessedit_pageseg_mode: "3", preserve_interword_spaces: "1" });
-          return workerEn;
+          try {
+            const workerEn = await Tesseract.createWorker("eng", 1, {
+              workerPath: localWorkerPath,
+              corePath: localCoreDir,
+              langPath: localLangDir,
+              workerBlobURL: false,
+              logger: (m) => {
+                if (typeof onLog === "function" && m) onLog(m);
+              }
+            });
+            await workerEn.setParameters({
+              preserve_interword_spaces: "1",
+              user_defined_dpi: "300"
+            });
+            return workerEn;
+          } catch (e2) {
+            lastErr = e2;
+          }
         }
         throw lastErr || new Error("OCR Worker init failed");
       })().catch((err) => {
@@ -1265,6 +1409,213 @@
     return ocrWorkersCache.get(key);
   }
 
+  function reconstructLinesFromOcrData(data) {
+    const rawText = String(data?.text || "").trim();
+    const words = Array.isArray(data?.words) ? data.words : [];
+    if (!words.length) return rawText;
+
+    const cleanWords = words
+      .map((w) => {
+        const txt = String(w.text || "").trim();
+        const box = w.bbox || {};
+        const x0 = Number(box.x0 || 0);
+        const y0 = Number(box.y0 || 0);
+        const x1 = Number(box.x1 || x0 + 10);
+        const y1 = Number(box.y1 || y0 + 14);
+        const h = Math.max(4, y1 - y0);
+        return {
+          text: txt,
+          conf: Number(w.confidence || 0),
+          x0,
+          y0,
+          x1,
+          y1,
+          h,
+          yc: (y0 + y1) / 2
+        };
+      })
+      .filter((w) => {
+        if (!w.text) return false;
+        // Strip pure table grid line artifacts like "|", "||", "_", "—" with low confidence
+        if (/^[|\[\]_—=+\\/`~]+$/.test(w.text) && w.conf < 78) return false;
+        return true;
+      });
+
+    if (!cleanWords.length) return rawText;
+
+    const heights = cleanWords.map((w) => w.h).sort((a, b) => a - b);
+    const medianH = heights[Math.floor(heights.length / 2)] || 18;
+    const rowTolerance = Math.max(8, medianH * 0.62);
+
+    const sortedByY = cleanWords.slice().sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
+    const rows = [];
+
+    sortedByY.forEach((word) => {
+      const targetRow = rows.find((r) => Math.abs(word.yc - r.avgY) <= rowTolerance);
+      if (targetRow) {
+        targetRow.items.push(word);
+        const count = targetRow.items.length;
+        targetRow.avgY = (targetRow.avgY * (count - 1) + word.yc) / count;
+      } else {
+        rows.push({ avgY: word.yc, items: [word] });
+      }
+    });
+
+    const sortedRows = rows.slice().sort((a, b) => a.avgY - b.avgY);
+    const columnGapThreshold = Math.max(18, medianH * 1.45);
+
+    // Helper: group horizontally adjacent words on a single row into cell spans
+    const splitRowIntoCells = (row) => {
+      const items = row.items.slice().sort((a, b) => a.x0 - b.x0);
+      const cells = [];
+      let cur = null;
+      items.forEach((w) => {
+        if (!cur) {
+          cur = { x0: w.x0, x1: w.x1, text: w.text };
+          return;
+        }
+        const gap = w.x0 - cur.x1;
+        if (gap >= columnGapThreshold) {
+          cells.push(cur);
+          cur = { x0: w.x0, x1: w.x1, text: w.text };
+        } else {
+          cur.x1 = Math.max(cur.x1, w.x1);
+          cur.text += ` ${w.text}`;
+        }
+      });
+      if (cur) cells.push(cur);
+      return cells.map((c) => ({ ...c, xc: (c.x0 + c.x1) / 2, text: c.text.trim() })).filter((c) => c.text);
+    };
+
+    // Detect weekly/timetable column grid (e.g. "Thứ 2 | Thứ 3 | Thứ 4 | ...") in top rows
+    const headerTokenRe = /(?:thứ\s*(?:[2-7]|hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|thu\s*(?:[2-7]|hai|ba|tu|nam|sau|bay)|chủ nhật|chu nhat|\bt[2-7]\b|\bcn\b|monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i;
+    let headerRowIdx = -1;
+    let headerCols = [];
+    for (let r = 0; r < Math.min(4, sortedRows.length); r += 1) {
+      const cells = splitRowIntoCells(sortedRows[r]);
+      const dayCells = cells.filter((c) => headerTokenRe.test(c.text));
+      if (dayCells.length >= 3) {
+        headerRowIdx = r;
+        headerCols = dayCells;
+        break;
+      }
+    }
+
+    if (headerRowIdx >= 0 && headerCols.length >= 3) {
+      const colBuckets = headerCols.map((col, idx) => ({
+        idx,
+        header: col.text,
+        xc: col.xc,
+        words: []
+      }));
+
+      // Merge a date row right underneath the weekday header row if it carries dates for each column
+      let bodyStartIdx = headerRowIdx + 1;
+      if (bodyStartIdx < sortedRows.length) {
+        const nextCells = splitRowIntoCells(sortedRows[bodyStartIdx]);
+        const dateCells = nextCells.filter((c) => /\d{1,2}\s*[/.-]\s*\d{1,2}/.test(c.text));
+        if (dateCells.length >= 3) {
+          dateCells.forEach((dc) => {
+            let bestCol = colBuckets[0];
+            let bestDist = Infinity;
+            colBuckets.forEach((cb) => {
+              const d = Math.abs(dc.xc - cb.xc);
+              if (d < bestDist) {
+                bestDist = d;
+                bestCol = cb;
+              }
+            });
+            if (bestCol) bestCol.header = `${bestCol.header} ${dc.text}`;
+          });
+          bodyStartIdx += 1;
+        }
+      }
+
+      const firstColLeftEdge = headerCols[0].x0 - medianH * 1.2;
+      for (let r = bodyStartIdx; r < sortedRows.length; r += 1) {
+        sortedRows[r].items.forEach((w) => {
+          const wxc = (w.x0 + w.x1) / 2;
+          if (wxc < firstColLeftEdge && /^(ca|sáng|sang|chiều|chieu|tối|toi|tiết|tiet)$/i.test(w.text)) {
+            return;
+          }
+          let bestCol = colBuckets[0];
+          let bestDist = Infinity;
+          colBuckets.forEach((cb) => {
+            const d = Math.abs(wxc - cb.xc);
+            if (d < bestDist) {
+              bestDist = d;
+              bestCol = cb;
+            }
+          });
+          if (bestCol) bestCol.words.push(w);
+        });
+      }
+
+      const colOutput = [];
+      colBuckets.forEach((cb) => {
+        if (!cb.words.length) return;
+        const wSorted = cb.words.slice().sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
+        const colRows = [];
+        wSorted.forEach((w) => {
+          const last = colRows[colRows.length - 1];
+          if (last && Math.abs(w.yc - last.avgY) <= rowTolerance) {
+            last.items.push(w);
+            last.avgY = (last.avgY * (last.items.length - 1) + w.yc) / last.items.length;
+          } else {
+            colRows.push({ avgY: w.yc, items: [w] });
+          }
+        });
+
+        let curBlock = [];
+        const cellGapY = medianH * 2.1;
+        const flushColBlock = () => {
+          if (!curBlock.length) return;
+          const body = curBlock.join(" ").replace(/\s{2,}/g, " ").trim();
+          if (body) colOutput.push(`${cb.header} | ${body}`);
+          curBlock = [];
+        };
+
+        for (let k = 0; k < colRows.length; k += 1) {
+          const lineTxt = colRows[k].items
+            .slice()
+            .sort((a, b) => a.x0 - b.x0)
+            .map((w) => w.text)
+            .join(" ")
+            .trim();
+          if (!lineTxt) continue;
+          if (k > 0 && colRows[k].avgY - colRows[k - 1].avgY > cellGapY) {
+            flushColBlock();
+          }
+          curBlock.push(lineTxt);
+        }
+        flushColBlock();
+      });
+
+      if (colOutput.length) {
+        return colOutput.join("\n");
+      }
+    }
+
+    const reconstructedLines = sortedRows
+      .map((row) => {
+        const items = row.items.slice().sort((a, b) => a.x0 - b.x0);
+        let out = "";
+        for (let i = 0; i < items.length; i += 1) {
+          const cur = items[i];
+          if (i > 0) {
+            const prev = items[i - 1];
+            const gap = cur.x0 - prev.x1;
+            out += gap >= columnGapThreshold ? " | " : " ";
+          }
+          out += cur.text;
+        }
+        return out.replace(/\s*\|\s*\|+\s*/g, " | ").trim();
+      })
+      .filter(Boolean);
+
+    return (reconstructedLines.join("\n") || rawText).normalize("NFC");
+  }
+
   function preprocessImageForOcr(file) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
@@ -1274,17 +1625,19 @@
           const natW = img.naturalWidth || img.width;
           const natH = img.naturalHeight || img.height;
           const maxDim = Math.max(natW, natH);
+          const isWideTable = natW >= natH * 1.25;
           let scale = 1;
-          if (natW < 1300) {
-            scale = Math.min(2.4, 1500 / Math.max(natW, 1));
+          if (natW < 1000) {
+            scale = Math.min(3.0, Math.max(2.1, 2400 / Math.max(natW, 1)));
+          } else if (natW < 2200) {
+            scale = Math.min(2.4, (isWideTable ? 3400 : 2800) / Math.max(natW, 1));
           }
-          if (maxDim * scale > 2200) {
-            scale = 2200 / maxDim;
+          if (maxDim * scale > 4000) {
+            scale = 4000 / maxDim;
           }
           const w = Math.max(1, Math.round(natW * scale));
           const h = Math.max(1, Math.round(natH * scale));
 
-          // Tiny crisp dataURL thumbnail so Blob URL can be revoked immediately
           const tScale = Math.min(1, 144 / Math.max(natW, natH));
           const tCanvas = document.createElement("canvas");
           tCanvas.width = Math.max(1, Math.round(natW * tScale));
@@ -1292,74 +1645,220 @@
           tCanvas.getContext("2d").drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
           const thumbDataUrl = tCanvas.toDataURL("image/jpeg", 0.82);
 
+          // Base upscaled RGB -> grayscale -> light speckle denoising -> subtle sharpening
+          const baseCanvas = document.createElement("canvas");
+          baseCanvas.width = w;
+          baseCanvas.height = h;
+          const baseCtx = baseCanvas.getContext("2d", { willReadFrequently: true });
+          baseCtx.fillStyle = "#ffffff";
+          baseCtx.fillRect(0, 0, w, h);
+          baseCtx.imageSmoothingEnabled = true;
+          baseCtx.imageSmoothingQuality = "high";
+          baseCtx.drawImage(img, 0, 0, w, h);
+
+          const baseImgData = baseCtx.getImageData(0, 0, w, h);
+          const srcRgba = baseImgData.data;
+          const total = w * h;
+          const rawLum = new Uint8Array(total);
+          const denoisedLum = new Uint8Array(total);
+          const hist = new Uint32Array(256);
+
+          for (let i = 0, p = 0; i < srcRgba.length; i += 4, p += 1) {
+            rawLum[p] = Math.round(0.299 * srcRgba[i] + 0.587 * srcRgba[i + 1] + 0.114 * srcRgba[i + 2]);
+          }
+
+          // Light 4-neighbor outlier denoiser removes isolated JPEG mosquito speckles without blurring diacritics
+          for (let y = 0; y < h; y += 1) {
+            const rowOff = y * w;
+            for (let x = 0; x < w; x += 1) {
+              const p = rowOff + x;
+              let v = rawLum[p];
+              if (x > 0 && y > 0 && x < w - 1 && y < h - 1) {
+                const a = rawLum[p - 1];
+                const b = rawLum[p + 1];
+                const c = rawLum[p - w];
+                const d = rawLum[p + w];
+                const min4 = Math.min(a, b, c, d);
+                const max4 = Math.max(a, b, c, d);
+                const med4 = (a + b + c + d - min4 - max4) * 0.5;
+                if (max4 - min4 <= 26 && Math.abs(v - med4) > 28) {
+                  v = Math.round(med4);
+                }
+              }
+              denoisedLum[p] = v;
+              hist[v] += 1;
+            }
+          }
+
+          // Gentle unsharp pass keeps small Vietnamese hooks and accent marks crisp
+          const sharpLum = new Uint8Array(total);
+          for (let y = 0; y < h; y += 1) {
+            const rowOff = y * w;
+            for (let x = 0; x < w; x += 1) {
+              const p = rowOff + x;
+              if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+                sharpLum[p] = denoisedLum[p];
+              } else {
+                const blur4 = (denoisedLum[p - 1] + denoisedLum[p + 1] + denoisedLum[p - w] + denoisedLum[p + w]) * 0.25;
+                let sVal = Math.round(denoisedLum[p] + 0.36 * (denoisedLum[p] - blur4));
+                if (sVal < 0) sVal = 0;
+                else if (sVal > 255) sVal = 255;
+                sharpLum[p] = sVal;
+              }
+            }
+          }
+
+          const buildNaturalGrayCanvas = (invertNatural = false) => {
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d", { willReadFrequently: true });
+            const out = ctx.createImageData(w, h);
+            const d = out.data;
+            for (let i = 0, p = 0; i < d.length; i += 4, p += 1) {
+              const v = invertNatural ? 255 - sharpLum[p] : sharpLum[p];
+              d[i] = v;
+              d[i + 1] = v;
+              d[i + 2] = v;
+              d[i + 3] = 255;
+            }
+            ctx.putImageData(out, 0, 0);
+            return c;
+          };
+
+          const lowCut = Math.floor(total * 0.02);
+          const highCut = Math.floor(total * 0.97);
+          let cum = 0;
+          let minL = 0;
+          let maxL = 255;
+          let medianL = 128;
+          let foundLow = false;
+          let foundMed = false;
+          for (let v = 0; v < 256; v += 1) {
+            cum += hist[v];
+            if (!foundLow && cum >= lowCut) {
+              minL = v;
+              foundLow = true;
+            }
+            if (!foundMed && cum >= total * 0.5) {
+              medianL = v;
+              foundMed = true;
+            }
+            if (cum >= highCut) {
+              maxL = v;
+              break;
+            }
+          }
+
+          const isDarkBg = medianL < 120;
+          // Detect dark header strips (e.g. white text on blue header bar) inside predominantly light tables
+          const darkRows = new Uint8Array(h);
+          let darkRowCount = 0;
+          const xStep = Math.max(1, Math.floor(w / 180));
+          for (let y = 0; y < h; y += 1) {
+            let sampled = 0;
+            let darkPx = 0;
+            const rowOff = y * w;
+            for (let x = 0; x < w; x += xStep) {
+              sampled += 1;
+              if (sharpLum[rowOff + x] < 130) darkPx += 1;
+            }
+            if (sampled > 0 && darkPx / sampled >= 0.66) {
+              darkRows[y] = 1;
+              darkRowCount += 1;
+            }
+          }
+          const hasMixedDarkHeaders = !isDarkBg && darkRowCount > 0 && darkRowCount / h <= 0.45;
+
           const buildCanvas = (forceInvert = false) => {
             const canvas = document.createElement("canvas");
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext("2d", { willReadFrequently: true });
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, w, h);
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = "high";
-            ctx.drawImage(img, 0, 0, w, h);
-
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const lum = new Uint8Array(w * h);
-            const hist = new Uint32Array(256);
-
-            for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
-              const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-              lum[p] = l;
-              hist[l] += 1;
-            }
-
-            const total = w * h;
-            const lowCut = Math.floor(total * 0.04);
-            const highCut = Math.floor(total * 0.96);
-            let cum = 0;
-            let minL = 0;
-            let maxL = 255;
-            let medianL = 128;
-            let foundLow = false;
-            let foundMed = false;
-            for (let v = 0; v < 256; v += 1) {
-              cum += hist[v];
-              if (!foundLow && cum >= lowCut) {
-                minL = v;
-                foundLow = true;
-              }
-              if (!foundMed && cum >= total * 0.5) {
-                medianL = v;
-                foundMed = true;
-              }
-              if (cum >= highCut) {
-                maxL = v;
-                break;
-              }
-            }
-
-            const autoInvert = medianL < 120 ? !forceInvert : forceInvert;
+            const outImg = ctx.createImageData(w, h);
+            const data = outImg.data;
+            const autoInvert = isDarkBg ? !forceInvert : forceInvert;
             const range = Math.max(24, maxL - minL);
+            const workLum = new Uint8Array(total);
+
+            for (let y = 0; y < h; y += 1) {
+              const invertRow = !forceInvert && hasMixedDarkHeaders && darkRows[y] === 1;
+              const rowOff = y * w;
+              for (let x = 0; x < w; x += 1) {
+                const p = rowOff + x;
+                let norm = Math.round(((sharpLum[p] - minL) * 255) / range);
+                if (norm < 0) norm = 0;
+                else if (norm > 255) norm = 255;
+                if (invertRow ? !autoInvert : autoInvert) norm = 255 - norm;
+                // Smooth white-clip while preserving anti-aliased thin character strokes
+                workLum[p] = norm > 218 ? 255 : norm;
+              }
+            }
+
+            // Suppress thin continuous horizontal & vertical table grid rules on light tables
+            if (!forceInvert && !isDarkBg && w >= 60 && h >= 60) {
+              const colSampleStep = Math.max(1, Math.floor(h / 180));
+              for (let y = 2; y < h - 2; y += 1) {
+                let darkRun = 0;
+                let samples = 0;
+                const rowOff = y * w;
+                for (let x = 0; x < w; x += xStep) {
+                  samples += 1;
+                  if (workLum[rowOff + x] < 210) darkRun += 1;
+                }
+                if (samples > 0 && darkRun / samples >= 0.72) {
+                  for (let x = 0; x < w; x += 1) {
+                    const p = rowOff + x;
+                    if (workLum[p - w * 2] > 218 && workLum[p + w * 2] > 218) {
+                      workLum[p] = 255;
+                    }
+                  }
+                }
+              }
+
+              for (let x = 2; x < w - 2; x += 1) {
+                let darkRun = 0;
+                let samples = 0;
+                for (let y = 0; y < h; y += colSampleStep) {
+                  samples += 1;
+                  if (workLum[y * w + x] < 210) darkRun += 1;
+                }
+                if (samples > 0 && darkRun / samples >= 0.7) {
+                  for (let y = 0; y < h; y += 1) {
+                    const p = y * w + x;
+                    if (workLum[p - 2] > 218 && workLum[p + 2] > 218) {
+                      workLum[p] = 255;
+                    }
+                  }
+                }
+              }
+            }
+
             for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
-              let norm = Math.round(((lum[p] - minL) * 255) / range);
-              if (norm < 0) norm = 0;
-              if (norm > 255) norm = 255;
-              if (autoInvert) norm = 255 - norm;
-              const clean = norm > 215 ? 255 : norm < 40 ? 0 : norm;
-              data[i] = clean;
-              data[i + 1] = clean;
-              data[i + 2] = clean;
+              const v = workLum[p];
+              data[i] = v;
+              data[i + 1] = v;
+              data[i + 2] = v;
               data[i + 3] = 255;
             }
-            ctx.putImageData(imgData, 0, 0);
+            ctx.putImageData(outImg, 0, 0);
             return canvas;
           };
 
+          const naturalCanvas = buildNaturalGrayCanvas(isDarkBg);
           const primaryCanvas = buildCanvas(false);
           const invertedCanvas = buildCanvas(true);
           URL.revokeObjectURL(url);
-          resolve({ thumbDataUrl, natW, natH, primaryCanvas, invertedCanvas });
+          resolve({
+            thumbDataUrl,
+            natW,
+            natH,
+            isDarkBg,
+            isWideTable,
+            naturalCanvas,
+            primaryCanvas,
+            invertedCanvas
+          });
         } catch (err) {
           URL.revokeObjectURL(url);
           reject(err);
@@ -1373,190 +1872,234 @@
     });
   }
 
-  function readUint16LE(bytes, off) {
-    return bytes[off] | (bytes[off + 1] << 8);
-  }
-
-  function readUint32LE(bytes, off) {
-    return (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
-  }
-
-  async function inflateBytes(bytes, format) {
-    if (typeof DecompressionStream === "undefined") {
-      throw new Error("DecompressionStream unavailable");
+  async function extractTextFromDocxBuffer(arrayBuffer) {
+    const mammothLib = await ensureMammothLoaded();
+    const lines = [];
+    try {
+      const htmlRes = await mammothLib.convertToHtml({ arrayBuffer });
+      const htmlDoc = new DOMParser().parseFromString(String(htmlRes?.value || ""), "text/html");
+      const blocks = Array.from(htmlDoc.body ? htmlDoc.body.children : []);
+      const pushTextBlock = (node) => {
+        const tag = (node.tagName || "").toLowerCase();
+        if (tag === "table") {
+          Array.from(node.querySelectorAll("tr")).forEach((tr) => {
+            const cells = Array.from(tr.querySelectorAll("th, td")).map((cell) =>
+              (cell.textContent || "").replace(/\s+/g, " ").trim()
+            );
+            const rowLine = cells.filter(Boolean).join(" | ");
+            if (rowLine) lines.push(rowLine);
+          });
+        } else if (tag === "ul" || tag === "ol") {
+          Array.from(node.querySelectorAll("li")).forEach((li) => {
+            const t = (li.textContent || "").replace(/\s+/g, " ").trim();
+            if (t) lines.push(t);
+          });
+        } else {
+          const t = (node.textContent || "").replace(/\s+/g, " ").trim();
+          if (t) lines.push(t);
+        }
+      };
+      blocks.forEach(pushTextBlock);
+    } catch {
+      // Fallback below via extractRawText
     }
-    const ds = new DecompressionStream(format);
-    const stream = new Blob([bytes]).stream().pipeThrough(ds);
-    const buf = await new Response(stream).arrayBuffer();
-    return new Uint8Array(buf);
+    if (!lines.length) {
+      const rawRes = await mammothLib.extractRawText({ arrayBuffer });
+      return String(rawRes?.value || "").normalize("NFC").trim();
+    }
+    return lines.join("\n").normalize("NFC").trim();
   }
 
-  async function unzipEntries(arrayBuffer) {
-    const bytes = new Uint8Array(arrayBuffer);
-    const files = new Map();
-    let eocdOffset = -1;
-    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i -= 1) {
-      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
-        eocdOffset = i;
-        break;
-      }
+  async function extractSpreadsheetRowsWithXlsx(file, ext) {
+    const XLSX = await ensureXlsxLoaded();
+    let wb;
+    if (ext === "csv" || ext === "tsv") {
+      const utf8Str = await readFileAsUtf8(file);
+      wb = XLSX.read(utf8Str, {
+        type: "string",
+        raw: true,
+        FS: ext === "tsv" ? "\t" : undefined
+      });
+    } else {
+      const buf = await file.arrayBuffer();
+      wb = XLSX.read(new Uint8Array(buf), {
+        type: "array",
+        cellDates: false
+      });
     }
-    if (eocdOffset === -1) return files;
-    const cdOffset = readUint32LE(bytes, eocdOffset + 16);
-    const totalEntries = readUint16LE(bytes, eocdOffset + 10);
-    let ptr = cdOffset;
-    const td = new TextDecoder("utf-8");
 
-    for (let idx = 0; idx < totalEntries && ptr + 46 <= bytes.length; idx += 1) {
-      if (readUint32LE(bytes, ptr) !== 0x02014b50) break;
-      const method = readUint16LE(bytes, ptr + 10);
-      const compSize = readUint32LE(bytes, ptr + 20);
-      const nameLen = readUint16LE(bytes, ptr + 28);
-      const extraLen = readUint16LE(bytes, ptr + 30);
-      const commentLen = readUint16LE(bytes, ptr + 32);
-      const localOffset = readUint32LE(bytes, ptr + 42);
-      const name = td.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-      ptr += 46 + nameLen + extraLen + commentLen;
-
-      if (readUint32LE(bytes, localOffset) === 0x04034b50) {
-        const lNameLen = readUint16LE(bytes, localOffset + 26);
-        const lExtraLen = readUint16LE(bytes, localOffset + 28);
-        const dataStart = localOffset + 30 + lNameLen + lExtraLen;
-        const compressed = bytes.subarray(dataStart, dataStart + compSize);
-        if (method === 0) {
-          files.set(name, compressed);
-        } else if (method === 8) {
-          try {
-            files.set(name, await inflateBytes(compressed, "deflate-raw"));
-          } catch {
-            // Skip unreadable entry
+    const formatCellValue = (cellObj) => {
+      if (!cellObj) return "";
+      if (cellObj.t === "n" && typeof cellObj.v === "number" && XLSX.SSF && typeof XLSX.SSF.parse_date_code === "function") {
+        const fmt = String(cellObj.z || "");
+        const isDateFmt = fmt && fmt !== "General" && (XLSX.SSF.is_date(fmt) || /[dmyhs]/i.test(fmt));
+        const looksSerialDate = cellObj.v >= 35000 && cellObj.v <= 70000 && !/^(0|#|,)/.test(fmt);
+        if (isDateFmt || looksSerialDate) {
+          const parsed = XLSX.SSF.parse_date_code(cellObj.v);
+          if (parsed) {
+            if (cellObj.v < 1 && cellObj.v > 0) {
+              return `${String(parsed.H || 0).padStart(2, "0")}:${String(parsed.M || 0).padStart(2, "0")}`;
+            }
+            if (parsed.y >= 1990 && parsed.m >= 1 && parsed.m <= 12 && parsed.d >= 1 && parsed.d <= 31) {
+              const dmy = `${String(parsed.d).padStart(2, "0")}/${String(parsed.m).padStart(2, "0")}/${parsed.y}`;
+              if (parsed.H || parsed.M) {
+                return `${dmy} ${String(parsed.H).padStart(2, "0")}:${String(parsed.M).padStart(2, "0")}`;
+              }
+              return dmy;
+            }
           }
         }
       }
-    }
-    return files;
-  }
-
-  async function extractTextFromDocxBuffer(arrayBuffer) {
-    const zip = await unzipEntries(arrayBuffer);
-    const docBytes = zip.get("word/document.xml");
-    if (!docBytes) return "";
-    const xmlStr = new TextDecoder("utf-8").decode(docBytes);
-    const xml = new DOMParser().parseFromString(xmlStr, "application/xml");
-    const lines = [];
-    const body = xml.getElementsByTagName("w:body")[0] || xml.documentElement;
-    Array.from(body.children).forEach((child) => {
-      if (child.localName === "p") {
-        const txt = Array.from(child.getElementsByTagName("w:t"))
-          .map((n) => n.textContent || "")
-          .join("")
-          .trim();
-        if (txt) lines.push(txt);
-      } else if (child.localName === "tbl") {
-        Array.from(child.getElementsByTagName("w:tr")).forEach((tr) => {
-          const cells = Array.from(tr.getElementsByTagName("w:tc")).map((tc) =>
-            Array.from(tc.getElementsByTagName("w:t"))
-              .map((n) => n.textContent || "")
-              .join(" ")
-              .trim()
-          );
-          const rowLine = cells.filter(Boolean).join(" | ");
-          if (rowLine) lines.push(rowLine);
-        });
+      if (cellObj.t === "n" && cellObj.v >= 0 && cellObj.v < 1 && /[hHmM]/.test(String(cellObj.z || ""))) {
+        const totalMins = Math.round(cellObj.v * 24 * 60);
+        return `${String(Math.floor(totalMins / 60) % 24).padStart(2, "0")}:${String(totalMins % 60).padStart(2, "0")}`;
       }
-    });
-    return lines.join("\n");
-  }
+      const rawVal = cellObj.t === "s" ? cellObj.v : cellObj.w !== undefined ? cellObj.w : cellObj.v;
+      return String(rawVal ?? "")
+        .replace(/\r?\n+/g, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+        .normalize("NFC");
+    };
 
-  function excelSerialToYMD(serial) {
-    const n = Number(serial);
-    if (!Number.isFinite(n) || n < 35000 || n > 65000) return null;
-    const d = new Date(Math.round((n - 25569) * 86400000));
-    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
-  }
-
-  async function extractTextFromXlsxBuffer(arrayBuffer) {
-    const zip = await unzipEntries(arrayBuffer);
-    const td = new TextDecoder("utf-8");
-    const sharedStrings = [];
-    if (zip.has("xl/sharedStrings.xml")) {
-      const ssXml = new DOMParser().parseFromString(td.decode(zip.get("xl/sharedStrings.xml")), "application/xml");
-      Array.from(ssXml.getElementsByTagName("si")).forEach((si) => {
-        const txt = Array.from(si.getElementsByTagName("t"))
-          .map((n) => n.textContent || "")
-          .join("");
-        sharedStrings.push(txt);
-      });
-    }
-    const sheetName = Array.from(zip.keys()).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
-    if (!sheetName) return "";
-    const sheetXml = new DOMParser().parseFromString(td.decode(zip.get(sheetName)), "application/xml");
-    const rows = [];
-    Array.from(sheetXml.getElementsByTagName("row")).forEach((rowNode) => {
-      const cells = Array.from(rowNode.getElementsByTagName("c")).map((c) => {
-        const type = c.getAttribute("t") || "";
-        if (type === "inlineStr") {
-          return Array.from(c.getElementsByTagName("t"))
-            .map((n) => n.textContent || "")
-            .join("")
-            .trim();
+    const allRows = [];
+    (wb.SheetNames || []).forEach((sheetName) => {
+      const ws = wb.Sheets[sheetName];
+      if (!ws || !ws["!ref"] || !XLSX.utils?.decode_range) return;
+      const range = XLSX.utils.decode_range(ws["!ref"]);
+      for (let r = range.s.r; r <= range.e.r; r += 1) {
+        const rowCells = [];
+        for (let c = range.s.c; c <= range.e.c; c += 1) {
+          const addr = XLSX.utils.encode_cell({ r, c });
+          rowCells.push(formatCellValue(ws[addr]));
         }
-        const vNode = c.getElementsByTagName("v")[0];
-        const v = vNode ? vNode.textContent || "" : "";
-        if (type === "s") return (sharedStrings[Number(v)] || "").trim();
-        return excelSerialToYMD(v) || v.trim();
-      });
-      const cleanRow = cells.filter(Boolean).join("\t");
-      if (cleanRow) rows.push(cleanRow);
+        if (rowCells.some(Boolean)) {
+          allRows.push(rowCells);
+        }
+      }
     });
-    return rows.join("\n");
+
+    const text = allRows.map((r) => r.filter(Boolean).join(" | ")).join("\n").normalize("NFC");
+    return { rows: allRows, text };
   }
 
-  function decodePdfStringLiterals(content) {
-    const pieces = [];
-    const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|\[([^\]]+)\]\s*TJ/g;
-    let match;
-    while ((match = regex.exec(content)) !== null) {
-      const block = match[1] !== undefined ? match[1] : match[2];
-      const innerStrings =
-        match[2] !== undefined ? Array.from(block.matchAll(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g)).map((m) => m[1]) : [block];
-      const decoded = innerStrings
-        .map((s) => s.replace(/\\([nrtbf()\\])/g, (_, ch) => ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" }[ch] || ch)))
-        .join("");
-      if (decoded.trim()) pieces.push(decoded.trim());
+  async function extractTextFromPdfBuffer(arrayBuffer, onProgress) {
+    const pdfjsLib = await ensurePdfJsLoaded();
+    const docOpts = {
+      data: new Uint8Array(arrayBuffer),
+      cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
+      cMapPacked: true,
+      standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/",
+      useSystemFonts: true
+    };
+    let pdf;
+    try {
+      pdf = await pdfjsLib.getDocument(docOpts).promise;
+    } catch {
+      pdf = await pdfjsLib.getDocument({ ...docOpts, disableWorker: true }).promise;
     }
-    return pieces.join("\n");
-  }
 
-  async function extractTextFromPdfBuffer(arrayBuffer) {
-    const bytes = new Uint8Array(arrayBuffer);
-    const latin1 = new TextDecoder("latin1").decode(bytes);
-    const extracted = [];
-    const direct = decodePdfStringLiterals(latin1);
-    if (direct) extracted.push(direct);
+    const pageTexts = [];
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
+      if (onProgress) {
+        onProgress(
+          currentLang === "en"
+            ? `Extracting PDF page ${pageNum}/${pdf.numPages}...`
+            : `Đang trích xuất trang PDF ${pageNum}/${pdf.numPages}...`,
+          Math.round(15 + (pageNum / Math.max(pdf.numPages, 1)) * 80)
+        );
+      }
+      const page = await pdf.getPage(pageNum);
+      const tc = await page.getTextContent();
+      const rawItems = (tc.items || [])
+        .map((it) => {
+          const rawStr = String(it.str || "").normalize("NFC");
+          const tr = Array.isArray(it.transform) ? it.transform : [1, 0, 0, 12, 0, 0];
+          const x = Number(tr[4] || 0);
+          const y = Number(tr[5] || 0);
+          const h = Math.max(4, Math.abs(Number(tr[3] || it.height || 11)));
+          const w = Math.max(0, Number(it.width || 0));
+          return {
+            rawStr,
+            str: rawStr.trim(),
+            hasLeadingSpace: /^\s/.test(rawStr),
+            hasTrailingSpace: /\s$/.test(rawStr),
+            x,
+            y,
+            w,
+            h,
+            hasEOL: Boolean(it.hasEOL)
+          };
+        })
+        .filter((it) => it.str !== "");
 
-    const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n([\s\S]*?)\r?\n?endstream/g;
-    let m;
-    while ((m = streamRegex.exec(latin1)) !== null) {
-      if (!/FlateDecode/i.test(m[1])) continue;
-      const startIdx = m.index + m[0].indexOf("stream") + 6 + (latin1[m.index + m[0].indexOf("stream") + 6] === "\r" ? 2 : 1);
-      const rawEndIdx = m.index + m[0].lastIndexOf("endstream");
-      if (rawEndIdx <= startIdx) continue;
-      try {
-        const out = await inflateBytes(bytes.subarray(startIdx, rawEndIdx), "deflate");
-        const txt = new TextDecoder("utf-8", { fatal: false }).decode(out);
-        const lit = decodePdfStringLiterals(txt);
-        if (lit) extracted.push(lit);
-      } catch {
-        // Skip invalid stream
+      if (!rawItems.length) continue;
+
+      const heights = rawItems.map((it) => it.h).sort((a, b) => a - b);
+      const medH = heights[Math.floor(heights.length / 2)] || 11;
+      const yTol = Math.max(3.5, medH * 0.48);
+      const colGap = Math.max(12, medH * 1.15);
+
+      const rows = [];
+      rawItems
+        .slice()
+        .sort((a, b) => b.y - a.y || a.x - b.x)
+        .forEach((item) => {
+          const target = rows.find((r) => Math.abs(item.y - r.avgY) <= yTol);
+          if (target) {
+            target.items.push(item);
+            target.avgY = (target.avgY * (target.items.length - 1) + item.y) / target.items.length;
+          } else {
+            rows.push({ avgY: item.y, items: [item] });
+          }
+        });
+
+      const pageLines = rows
+        .sort((a, b) => b.avgY - a.avgY)
+        .map((row) => {
+          const items = row.items.slice().sort((a, b) => a.x - b.x);
+          let line = "";
+          for (let i = 0; i < items.length; i += 1) {
+            const cur = items[i];
+            const cleanPiece = cur.str;
+            if (!cleanPiece) continue;
+            if (line) {
+              const prev = items[i - 1];
+              const gap = cur.x - (prev.x + prev.w);
+              if (gap >= colGap) {
+                line += " | ";
+              } else if (gap >= Math.max(1.6, medH * 0.18) || prev.hasTrailingSpace || cur.hasLeadingSpace) {
+                line += " ";
+              }
+            }
+            line += cleanPiece;
+          }
+          return line.replace(/\s*\|\s*\|+\s*/g, " | ").trim();
+        })
+        .filter(Boolean);
+
+      if (pageLines.length) {
+        pageTexts.push(pageLines.join("\n"));
       }
     }
 
-    const joined = extracted.join("\n").trim();
-    const printableRatio = joined
-      ? joined.replace(/[^\p{L}\p{N}\s.,:/\-–|()]/gu, "").length / Math.max(joined.length, 1)
-      : 0;
-    return printableRatio > 0.55 ? joined : "";
+    return pageTexts.join("\n").normalize("NFC").trim();
+  }
+
+  function scoreOcrCandidate(text, conf) {
+    const clean = String(text || "").normalize("NFC").trim();
+    if (!clean) return -999;
+    const words = clean.match(/\p{L}{2,}/gu) || [];
+    const viAccents = clean.match(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/gi) || [];
+    const schedHits = clean.match(/\b\d{1,2}[:hg/.-]\d{2}\b|\b(thứ\s*[2-7]|chủ nhật|tiết|phòng|môn|thi)\b/gi) || [];
+    const junkChars = clean.match(/[~_{}\[\]\\^\uFFFD]/g) || [];
+    return (
+      Number(conf || 0) * 0.7 +
+      Math.min(words.length, 140) * 1.15 +
+      Math.min(viAccents.length, 90) * 0.5 +
+      Math.min(schedHits.length, 25) * 2.5 -
+      Math.min(junkChars.length, 70) * 1.8
+    );
   }
 
   async function extractTextFromSourceFile(file, { ocrLangs = ["vie", "eng"], onProgress } = {}) {
@@ -1567,7 +2110,7 @@
     if (isImage) {
       if (onProgress) {
         onProgress(
-          currentLang === "en" ? "Preprocessing photo for multi-font OCR..." : "Đang tăng nét & chuẩn hóa chữ đa font...",
+          currentLang === "en" ? "Preprocessing photo for multi-font OCR..." : "Đang phóng nét & khử nhiễu chữ đa font...",
           10
         );
       }
@@ -1578,34 +2121,61 @@
           if (m.status === "recognizing text" && typeof m.progress === "number") {
             onProgress(
               currentLang === "en" ? "Recognizing text in image..." : "Đang nhận diện chữ trên ảnh...",
-              24 + m.progress * 64
+              22 + m.progress * 60
             );
           } else if (m.status) {
             onProgress(
               currentLang === "en" ? "Loading OCR language model..." : "Đang tải mô hình nhận diện chữ...",
-              18
+              16
             );
           }
         });
 
-        const res1 = await worker.recognize(prepared.primaryCanvas);
-        let best = (res1?.data?.text || "").trim();
-        const conf1 = Number(res1?.data?.confidence || 0);
-        if (best.length < 15 || conf1 < 48) {
+        const runPass = async (canvas, psm) => {
+          await worker.setParameters({
+            tessedit_pageseg_mode: psm,
+            preserve_interword_spaces: "1",
+            user_defined_dpi: "300"
+          });
+          const res = await worker.recognize(canvas);
+          const raw = String(res?.data?.text || "").normalize("NFC").trim();
+          const reconstructed = reconstructLinesFromOcrData(res?.data);
+          const picked = reconstructed.split("\n").length >= raw.split("\n").length ? reconstructed : raw;
+          const conf = Number(res?.data?.confidence || 0);
+          return { text: picked, conf, score: scoreOcrCandidate(picked, conf) };
+        };
+
+        let bestPass = await runPass(prepared.primaryCanvas, "3");
+
+        // Second pass on natural high-DPI sharpened grayscale (already inverted for dark-mode screenshots)
+        if (bestPass.conf < 76 || bestPass.text.length < 30) {
+          if (onProgress) {
+            onProgress(
+              currentLang === "en" ? "Refining multi-font accuracy (pass 2)..." : "Đang quét tinh chữ đa font (lượt 2)...",
+              85
+            );
+          }
+          const natPsm = !prepared.isDarkBg && prepared.isWideTable ? "11" : "6";
+          const natPass = await runPass(prepared.naturalCanvas, natPsm);
+          if (natPass.score > bestPass.score + 4) {
+            bestPass = natPass;
+          }
+        }
+
+        // Third pass on inverted canvas for white-on-dark slides/screenshots
+        if (bestPass.conf < 54 || bestPass.text.length < 18) {
           if (onProgress) {
             onProgress(
               currentLang === "en" ? "Running contrast-inverted pass..." : "Đang quét lại chế độ đảo tương phản...",
-              90
+              93
             );
           }
-          const res2 = await worker.recognize(prepared.invertedCanvas);
-          const alt = (res2?.data?.text || "").trim();
-          const conf2 = Number(res2?.data?.confidence || 0);
-          if (alt && (alt.length > best.length * 1.2 || conf2 > conf1 + 10)) {
-            best = alt;
+          const invPass = await runPass(prepared.invertedCanvas, "3");
+          if (invPass.score > bestPass.score + 4) {
+            bestPass = invPass;
           }
         }
-        return best;
+        return bestPass.text;
       });
       if (onProgress) {
         onProgress(currentLang === "en" ? "OCR completed!" : "Nhận diện ảnh hoàn tất!", 100);
@@ -1613,7 +2183,7 @@
       return {
         isImage: true,
         ext,
-        text,
+        text: String(text || "").normalize("NFC"),
         thumbDataUrl: prepared.thumbDataUrl,
         natW: prepared.natW,
         natH: prepared.natH
@@ -1621,24 +2191,35 @@
     }
 
     if (ext === "docx") {
+      if (onProgress) onProgress(currentLang === "en" ? "Reading Word document (mammoth)..." : "Đang trích xuất tài liệu Word (.docx)...", 40);
       return { isImage: false, ext, text: await extractTextFromDocxBuffer(await file.arrayBuffer()) };
     }
-    if (ext === "xlsx") {
-      return { isImage: false, ext, text: await extractTextFromXlsxBuffer(await file.arrayBuffer()) };
+    if (ext === "xlsx" || ext === "xls" || ext === "csv" || ext === "tsv") {
+      if (onProgress) onProgress(currentLang === "en" ? "Reading spreadsheet (SheetJS)..." : "Đang trích xuất bảng tính (SheetJS)...", 45);
+      const res = await extractSpreadsheetRowsWithXlsx(file, ext);
+      return { isImage: false, ext, isSpreadsheet: true, rows: res.rows, text: res.text };
     }
     if (ext === "pdf") {
-      return { isImage: false, ext, text: await extractTextFromPdfBuffer(await file.arrayBuffer()), isPdf: true };
-    }
-    if (ext === "html" || ext === "htm" || ext === "xml") {
-      const rawHtml = await file.text();
-      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      if (onProgress) onProgress(currentLang === "en" ? "Loading PDF.js parser..." : "Đang nạp trình đọc PDF chuyên dụng...", 12);
+      const text = await extractTextFromPdfBuffer(await file.arrayBuffer(), onProgress);
       return {
         isImage: false,
         ext,
-        text: doc.body ? doc.body.innerText || doc.body.textContent || "" : rawHtml
+        text,
+        isPdf: true
       };
     }
-    return { isImage: false, ext, text: await file.text() };
+    if (ext === "html" || ext === "htm" || ext === "xml") {
+      const rawHtml = await readFileAsUtf8(file);
+      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      const out = doc.body ? doc.body.innerText || doc.body.textContent || "" : rawHtml;
+      return {
+        isImage: false,
+        ext,
+        text: out.normalize("NFC")
+      };
+    }
+    return { isImage: false, ext, text: await readFileAsUtf8(file) };
   }
 
   /* =========================================================
@@ -1950,16 +2531,69 @@
       };
     };
 
+    const formatYMDToDMY = (ymd) => {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
+      const [y, m, d] = ymd.split("-");
+      return `${d}/${m}/${y}`;
+    };
+
+    const parseStrictDMYInput = (str) => {
+      const clean = String(str || "").trim();
+      const iso = clean.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+      if (iso) return makeValidYMD(iso[1], iso[2], iso[3]);
+      const dmy = clean.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
+      if (dmy) {
+        const yr = dmy[3].length === 2 ? Number(`20${dmy[3]}`) : Number(dmy[3]);
+        return makeValidYMD(yr, dmy[2], dmy[1]);
+      }
+      return null;
+    };
+
+    const formatTimePeriodLabel = (timeStr) => {
+      const m = String(timeStr || "").trim().match(/^(\d{2}):(\d{2})$/);
+      if (!m) return "";
+      const hh = Number(m[1]);
+      const mm = Number(m[2]);
+      if (hh > 23 || mm > 59) return "";
+      const hhStr = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      if (currentLang === "en") {
+        const h12 = hh % 12 === 0 ? 12 : hh % 12;
+        const ap = hh < 12 ? "AM" : "PM";
+        return `${hhStr} (${h12}:${String(mm).padStart(2, "0")} ${ap})`;
+      }
+      let period = "Tối";
+      if (hh < 5) period = "Đêm";
+      else if (hh < 11) period = "Sáng";
+      else if (hh < 13) period = "Trưa";
+      else if (hh < 18) period = "Chiều";
+      return `${hhStr} (${period})`;
+    };
+
+    const updateFormDateTimeHints = () => {
+      const dHint = document.getElementById("task-date-dmy-hint");
+      const tHint = document.getElementById("task-time-24h-hint");
+      if (dHint) {
+        const dmy = formatYMDToDMY(dateInput?.value);
+        dHint.textContent = dmy ? `DD/MM/YYYY: ${dmy}` : "";
+      }
+      if (tHint) {
+        const label = formatTimePeriodLabel(timeInput?.value);
+        tHint.textContent = label || "";
+      }
+    };
+
     const formatDisplayDate = (ymd, timeStr) => {
       const dt = parseYMD(ymd);
-      if (!dt) return timeStr || "";
-      const formatted = dt.toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN", {
-        weekday: "short",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-      });
-      return timeStr ? `${formatted} · ${timeStr}` : formatted;
+      if (!dt) return formatTimePeriodLabel(timeStr) || timeStr || "";
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const yyyy = dt.getFullYear();
+      const dowNamesVi = ["CN", "Th 2", "Th 3", "Th 4", "Th 5", "Th 6", "Th 7"];
+      const dowNamesEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const wd = (currentLang === "en" ? dowNamesEn : dowNamesVi)[dt.getDay()];
+      const dmyFormatted = `${wd}, ${dd}/${mm}/${yyyy}`;
+      const timeLabel = formatTimePeriodLabel(timeStr);
+      return timeLabel ? `${dmyFormatted} · ${timeLabel}` : dmyFormatted;
     };
 
     const sortTasksForDay = (a, b) => {
@@ -1982,6 +2616,7 @@
       if (formHeading) formHeading.textContent = t("planner.formTitle");
       if (submitBtn) submitBtn.textContent = t("planner.addBtn");
       if (cancelEditBtn) cancelEditBtn.hidden = true;
+      updateFormDateTimeHints();
     };
 
     const todayModal = setupModal({
@@ -2014,6 +2649,7 @@
         renderAll();
       }
       if (todayModal) todayModal.close();
+      updateFormDateTimeHints();
       form.scrollIntoView({ behavior: "smooth", block: "center" });
       titleInput.focus();
     };
@@ -2547,6 +3183,7 @@
         viewYear = targetDate.getFullYear();
         viewMonth = targetDate.getMonth();
         presetButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        updateFormDateTimeHints();
         renderAll();
       });
     });
@@ -2610,6 +3247,7 @@
        SMART FILE IMPORT & AUTO-DETECT ENGINE
     ========================================================= */
     let stagedImportItems = [];
+    let lastUploadedFileName = "";
 
     const setImportStatus = (msg, isError = false) => {
       if (!smartImportStatus) return;
@@ -2642,13 +3280,21 @@
       return formatDateYMD(dt);
     };
 
-    const inferYearForMonthDay = (month, day) => {
-      let y = viewYear;
-      const now = new Date();
-      if (now.getMonth() >= 10 && month <= 2 && viewYear === now.getFullYear()) {
-        y = now.getFullYear() + 1;
+    const inferYearForMonthDay = (month, day, preferredYear = null) => {
+      if (preferredYear && preferredYear >= 2020 && preferredYear <= 2035) {
+        const prefYmd = makeValidYMD(preferredYear, month, day);
+        if (prefYmd) return prefYmd;
       }
-      return makeValidYMD(y, month, day);
+      const now = new Date();
+      const thisYear = now.getFullYear();
+      let candidateYear = thisYear;
+      const candThis = new Date(thisYear, month - 1, day);
+      const todayMidnight = new Date(thisYear, now.getMonth(), now.getDate());
+      // Roll over cleanly to next year across Dec -> Jan/Feb/Mar or when date is already >60 days behind today
+      if ((now.getMonth() >= 10 && month <= 3) || todayMidnight - candThis > 60 * 86400000) {
+        candidateYear = thisYear + 1;
+      }
+      return makeValidYMD(candidateYear, month, day) || makeValidYMD(candidateYear + 1, 2, 28);
     };
 
     const setOcrProgress = (visible, stageText = "", pct = 0) => {
@@ -2663,7 +3309,13 @@
 
     const normalizeOcrTextNoise = (raw) =>
       String(raw || "")
+        .normalize("NFC")
         .replace(/\r\n/g, "\n")
+        // Strip table border artifacts glued to words
+        .replace(/^[|\[\]—_]+\s*/gm, "")
+        .replace(/\s*[|\[\]—_]+$/gm, "")
+        .replace(/([A-Za-zÀ-ỹ])\|+/g, "$1 ")
+        .replace(/\|+([A-Za-zÀ-ỹ])/g, " $1")
         // Normalize spaced date separators like "28 / 12 / 2026"
         .replace(/(\d{1,2})\s*([/.-])\s*(\d{1,2})\s*\2\s*(\d{2,4})/g, "$1$2$3$2$4")
         .replace(/(\d{1,2})\s*([/.-])\s*(\d{1,2})/g, "$1$2$3")
@@ -2672,122 +3324,354 @@
         .replace(/(\d)([lI|])(\d)/g, "$11$3")
         .replace(/(\d{1,2})\s*:\s*([0-5]\d)/g, "$1:$2");
 
-    const extractDateFromSegment = (text) => {
-      let working = ` ${normalizeOcrTextNoise(text)} `;
-      let foundDate = null;
+    const isSameOrFileNameNoise = (text, fileName = lastUploadedFileName) => {
+      const norm = normalizeTitleKey(text);
+      if (!norm) return true;
+      if (
+        /^(?:ban in|in trang|print|about blank|microsoft print to pdf|document\d*|untitled|scanned by camscanner|camscanner)$/i.test(
+          norm
+        )
+      ) {
+        return true;
+      }
+      if (/\.(?:pdf|png|jpe?g|webp|bmp|gif|docx?|xlsx?|csv|tsv|txt|ics)$/i.test(String(text || "").trim())) {
+        return true;
+      }
+      if (/^(?:img|dsc|pxl|zalo|screenshot|clipboard|scan)[_\-\s0-9]*$/i.test(norm)) {
+        return true;
+      }
+      if (fileName) {
+        const stem = fileName.includes(".") ? fileName.slice(0, fileName.lastIndexOf(".")) : fileName;
+        const fullKey = normalizeTitleKey(fileName);
+        const stemKey = normalizeTitleKey(stem);
+        if ((fullKey && norm === fullKey) || (stemKey && stemKey.length >= 2 && norm === stemKey)) {
+          return true;
+        }
+      }
+      return false;
+    };
 
-      // 1. YYYY-MM-DD or YYYY/MM/DD
+    const isNoiseOrPrintArtifactLine = (rawLine, fileName = lastUploadedFileName) => {
+      const trimmed = String(rawLine || "").normalize("NFC").trim();
+      if (!trimmed || trimmed.length < 3) return true;
+      if (/^[-_=+|*.\s/\\~`^]+$/.test(trimmed)) return true;
+
+      // URLs & web portal footers
+      if (/(?:https?:\/\/|www\.|file:\/\/\/|about:blank)/i.test(trimmed)) return true;
+      if (/\b[a-z0-9-]+\.(?:edu\.vn|gov\.vn|com\.vn|org\.vn|net|com|org|app|io)\/\S+/i.test(trimmed)) return true;
+
+      // Standalone page counters like "1/1", "1/2", "Trang 1/2", "Page 1 of 3"
+      if (/^(?:trang|page|tr\.?|p\.?)\s*\d+(?:\s*(?:\/|of|trên)\s*\d+)?$/i.test(trimmed)) return true;
+      if (/^\d{1,3}\s*\/\s*\d{1,3}$/.test(trimmed)) return true;
+
+      // Browser print header line: "25/12/2026, 16:30 | Bản in" or timestamp + filename
+      if (
+        /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}(?:[,\s]+\d{1,2}:\d{2}(?:\s*(?:am|pm|sa|ch))?)?(?:\s*[|\-–]\s*(?:bản in|ban in|print|trang\s*\d.*|page\s*\d.*))?$/i.test(
+          trimmed
+        ) &&
+        /(?:bản in|ban in|print|trang\s*\d|page\s*\d)/i.test(trimmed)
+      ) {
+        return true;
+      }
+
+      // Line matching uploaded filename ("Bản in", "Bản in.pdf", "IMG_1234.jpg", ...)
+      const pipeCols = trimmed.split("|").map((s) => s.trim()).filter(Boolean);
+      if (pipeCols.length && pipeCols.every((c) => isSameOrFileNameNoise(c, fileName) || /^\d{1,2}\/\d{1,2}\/\d{2,4}(?:,?\s*\d{1,2}:\d{2})?$/.test(c))) {
+        return true;
+      }
+      if (isSameOrFileNameNoise(trimmed, fileName)) return true;
+
+      // City + official sign-off date footer (e.g. "TP. Hồ Chí Minh, ngày 25 tháng 12 năm 2026")
+      if (
+        /(?:tp\.?\s*hcm|tp\.?\s*hồ chí minh|hồ chí minh|hà nội|đà nẵng|cần thơ|bình dương|đồng nai|huế).{0,25}ngày\s+\d{1,2}/i.test(
+          trimmed
+        )
+      ) {
+        return true;
+      }
+
+      return false;
+    };
+
+    const normalizePeriodWord = (tok) => {
+      const n = normalizeTitleKey(tok);
+      if (/^(sang|am)$/.test(n)) return "morning";
+      if (/^trua$/.test(n)) return "noon";
+      if (/^(chieu|ch)$/.test(n)) return "afternoon";
+      if (/^(toi|pm)$/.test(n)) return "evening";
+      if (/^(dem|khuya)$/.test(n)) return "night";
+      return "";
+    };
+
+    const to24Hour = (hourNum, periodKey) => {
+      let hh = Number(hourNum);
+      if (!Number.isFinite(hh)) return hh;
+      if (periodKey === "morning") {
+        if (hh === 12) hh = 0;
+      } else if (periodKey === "noon") {
+        if (hh >= 1 && hh <= 4) hh += 12;
+      } else if (periodKey === "afternoon" || periodKey === "evening") {
+        if (hh >= 1 && hh <= 11) hh += 12;
+      } else if (periodKey === "night") {
+        if (hh === 12) hh = 0;
+        else if (hh >= 7 && hh <= 11) hh += 12;
+      }
+      return hh;
+    };
+
+    const extractDateFromSegment = (text, preferredYear = null) => {
+      let working = ` ${normalizeOcrTextNoise(text)} `;
+      // Strip URLs & explicit page-number counters first so "1/1" or URL paths never parse as dates
+      working = working
+        .replace(/https?:\/\/\S+|www\.\S+/gi, " ")
+        .replace(/(?:^|\s|\|)(?:trang|page|tr\.?|p\.?)\s*\d+\s*\/\s*\d+(?=$|\s|\|)/gi, " ")
+        .replace(/(?:^|\s|\|)\d{1,2}\s*\/\s*\d{1,2}\s*$/i, (m) => (/^[\s|]*1\s*\/\s*1\s*$/.test(m) ? " " : m));
+
+      let foundDate = null;
+      let usedExplicitDateToken = false;
+
+      // 1. YYYY-MM-DD or YYYY/MM/DD (ISO unambiguous)
       const isoMatch = working.match(/(?:^|[\s([,;:|])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?=$|[\s)\],.;:|])/);
       if (isoMatch) {
         foundDate = makeValidYMD(isoMatch[1], isoMatch[2], isoMatch[3]);
-        if (foundDate) working = working.replace(isoMatch[0], " ");
+        if (foundDate) {
+          usedExplicitDateToken = true;
+          working = working.replace(isoMatch[0], " ");
+        }
       }
 
-      // 2. DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY (or 2-digit year e.g. 28/12/26)
+      // 2. DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY (Strictly DAY first, MONTH second!)
       if (!foundDate) {
         const dmyFull = working.match(
-          /(?:^|[\s([,;:|])(?:(?:ngày|ngay)\s*)?(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?=$|[\s)\],.;:|])/i
+          /(?:^|[\s([,;:|])(?:(?:vào|vào ngày|ngày|ngay)\s*)?(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?=$|[\s)\],.;:|])/i
         );
         if (dmyFull) {
           const yr = dmyFull[3].length === 2 ? Number(`20${dmyFull[3]}`) : Number(dmyFull[3]);
           foundDate = makeValidYMD(yr, dmyFull[2], dmyFull[1]);
-          if (foundDate) working = working.replace(dmyFull[0], " ");
+          if (foundDate) {
+            usedExplicitDateToken = true;
+            working = working.replace(dmyFull[0], " ");
+          }
         }
       }
 
       // 3. "ngày DD tháng MM (năm YYYY)"
       if (!foundDate) {
         const vnFull = working.match(
-          /(?:(?:ngày|ngay)\s*)?(\d{1,2})\s+(?:tháng|thang)\s+(\d{1,2})(?:\s*(?:năm|nam|,)?\s*(\d{4}))?/i
+          /(?:(?:vào|vào ngày|ngày|ngay)\s*)?(\d{1,2})\s+(?:tháng|thang)\s+(\d{1,2})(?:\s*(?:năm|nam|,)?\s*(\d{4}))?/i
         );
         if (vnFull) {
           const y = vnFull[3] ? Number(vnFull[3]) : null;
-          foundDate = y ? makeValidYMD(y, vnFull[2], vnFull[1]) : inferYearForMonthDay(Number(vnFull[2]), Number(vnFull[1]));
-          if (foundDate) working = working.replace(vnFull[0], " ");
+          foundDate = y
+            ? makeValidYMD(y, vnFull[2], vnFull[1])
+            : inferYearForMonthDay(Number(vnFull[2]), Number(vnFull[1]), preferredYear);
+          if (foundDate) {
+            usedExplicitDateToken = true;
+            working = working.replace(vnFull[0], " ");
+          }
         }
       }
 
-      // 4. Short DD/MM or DD-MM
+      // 4. Short DD/MM or DD-MM (Strictly DAY/MONTH; skip unprefixed bare 1/1 page counter)
       if (!foundDate) {
         const dmyShort = working.match(
-          /(?:^|[\s([,;:|])(?:(?:ngày|ngay)\s*)?(\d{1,2})[/-](\d{1,2})(?=$|[\s)\],.:;|])/i
+          /(?:^|[\s([,;:|])(?:(?:vào|vào ngày|ngày|ngay)\s*)?(\d{1,2})[/-](\d{1,2})(?=$|[\s)\],.:;|!?])/i
         );
         if (dmyShort) {
-          foundDate = inferYearForMonthDay(Number(dmyShort[2]), Number(dmyShort[1]));
-          if (foundDate) working = working.replace(dmyShort[0], " ");
+          const rawToken = dmyShort[0].trim();
+          const isUnprefixed11 = /^1[/-]1$/.test(rawToken);
+          if (!isUnprefixed11) {
+            foundDate = inferYearForMonthDay(Number(dmyShort[2]), Number(dmyShort[1]), preferredYear);
+            if (foundDate) {
+              usedExplicitDateToken = true;
+              working = working.replace(dmyShort[0], " ");
+            }
+          }
         }
       }
 
-      // 5. Relative keywords
+      // Strip leftover weekday tag (digits 2..7 OR words Hai..Bảy / Chủ nhật) if explicit DD/MM date already resolved the day
+      let periodHint = "";
+      if (usedExplicitDateToken) {
+        working = working.replace(
+          /(?:^|[\s([,;:|])(?:(?:buổi|buoi)\s+)?(?:(sáng|sang|trưa|trua|chiều|chieu|tối|toi)\s+)?(?:(?:thứ|thu)\s*(?:[2-7]|hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|chủ nhật|chu nhat|\bt[2-7]\b|\bcn\b)(?=$|[\s)\],.:;|!?])/gi,
+          (_, pTok) => {
+            if (pTok && !periodHint) periodHint = pTok.trim();
+            return " ";
+          }
+        );
+      }
+
+      // 5. Relative keywords & weekday names (Unicode-safe boundaries, using today as anchor)
       if (!foundDate) {
         const now = new Date();
-        if (/\b(hôm nay|hom nay|today)\b/i.test(working)) {
+        const uBoundaryEnd = "(?=$|[\\s)\\],.;:|!?])";
+        const uBoundaryStart = "(?:^|[\\s(\\[,;:|])";
+        const periodPrefixRe = "(?:(?:buổi|buoi)\\s+)?(?:(sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem)\\s+)?";
+
+        const relToday = working.match(new RegExp(`${uBoundaryStart}${periodPrefixRe}(hôm nay|hom nay|today)${uBoundaryEnd}`, "i"));
+        const relTomorrow = working.match(new RegExp(`${uBoundaryStart}${periodPrefixRe}(ngày mai|ngay mai|mai|tomorrow)${uBoundaryEnd}`, "i"));
+        const relDayAfter = working.match(new RegExp(`${uBoundaryStart}${periodPrefixRe}(ngày mốt|ngay mot)${uBoundaryEnd}`, "i"));
+        const relNextWeek = working.match(
+          new RegExp(`${uBoundaryStart}(?:(?:thứ|thu)\\s*([2-7]|hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|(chủ nhật|chu nhat|cn))?\\s*(tuần tới|tuan toi|tuần sau|tuan sau|next week)${uBoundaryEnd}`, "i")
+        );
+
+        const parseVnDowWord = (tok) => {
+          const w = normalizeTitleKey(tok);
+          if (w === "2" || w === "hai") return 1;
+          if (w === "3" || w === "ba") return 2;
+          if (w === "4" || w === "tu") return 3;
+          if (w === "5" || w === "nam") return 4;
+          if (w === "6" || w === "sau") return 5;
+          if (w === "7" || w === "bay") return 6;
+          return -1;
+        };
+
+        if (relToday) {
           foundDate = formatDateYMD(now);
-          working = working.replace(/\b(hôm nay|hom nay|today)\b/i, " ");
-        } else if (/\b(ngày mai|ngay mai|tomorrow)\b/i.test(working)) {
+          if (relToday[1]) periodHint = relToday[1].trim();
+          working = working.replace(relToday[0], " ");
+        } else if (relTomorrow) {
           foundDate = formatDateYMD(addDays(now, 1));
-          working = working.replace(/\b(ngày mai|ngay mai|tomorrow)\b/i, " ");
-        } else if (/\b(ngày mốt|ngay mot)\b/i.test(working)) {
+          if (relTomorrow[1]) periodHint = relTomorrow[1].trim();
+          working = working.replace(relTomorrow[0], " ");
+        } else if (relDayAfter) {
           foundDate = formatDateYMD(addDays(now, 2));
-          working = working.replace(/\b(ngày mốt|ngay mot)\b/i, " ");
-        } else if (/\b(tuần tới|tuan toi|next week)\b/i.test(working)) {
-          foundDate = formatDateYMD(addDays(now, 7));
-          working = working.replace(/\b(tuần tới|tuan toi|next week)\b/i, " ");
+          if (relDayAfter[1]) periodHint = relDayAfter[1].trim();
+          working = working.replace(relDayAfter[0], " ");
+        } else if (relNextWeek) {
+          if (relNextWeek[1] || relNextWeek[2]) {
+            const desiredDow = relNextWeek[1] ? parseVnDowWord(relNextWeek[1]) : 0;
+            const curMon = addDays(now, -((now.getDay() + 6) % 7));
+            const nextMon = addDays(curMon, 7);
+            const offset = desiredDow === 0 ? 6 : desiredDow - 1;
+            foundDate = formatDateYMD(addDays(nextMon, offset));
+          } else {
+            foundDate = formatDateYMD(addDays(now, 7));
+          }
+          working = working.replace(relNextWeek[0], " ");
+        } else {
+          const wdMatch = working.match(
+            /(?:^|[\s([,;:|])(?:(?:buổi|buoi)\s+)?(?:(sáng|sang|trưa|trua|chiều|chieu|tối|toi)\s+)?(?:(?:thứ|thu)\s*([2-7]|hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|t([2-7])|(chủ nhật|chu nhat|cn|monday|tuesday|wednesday|thursday|friday|saturday|sunday))(?=$|[\s)\],.;:|!?])/i
+          );
+          if (wdMatch) {
+            if (wdMatch[1]) periodHint = wdMatch[1].trim();
+            let desiredDow = -1;
+            if (wdMatch[2] || wdMatch[3]) {
+              desiredDow = parseVnDowWord(wdMatch[2] || wdMatch[3]);
+            } else {
+              const tok = wdMatch[4].toLowerCase();
+              if (/chủ nhật|chu nhat|cn|sunday/.test(tok)) desiredDow = 0;
+              else if (tok === "monday") desiredDow = 1;
+              else if (tok === "tuesday") desiredDow = 2;
+              else if (tok === "wednesday") desiredDow = 3;
+              else if (tok === "thursday") desiredDow = 4;
+              else if (tok === "friday") desiredDow = 5;
+              else if (tok === "saturday") desiredDow = 6;
+            }
+            if (desiredDow >= 0) {
+              // Nearest upcoming weekday within [today .. today + 6 days]
+              const diffDays = (desiredDow - now.getDay() + 7) % 7;
+              foundDate = formatDateYMD(addDays(now, diffDays));
+              working = working.replace(wdMatch[0], " ");
+            }
+          }
         }
       }
 
-      return { date: foundDate, cleaned: working.trim() };
+      return { date: foundDate, periodHint, cleaned: working.trim() };
     };
 
-    const extractTimeFromSegment = (text) => {
+    const extractTimeFromSegment = (text, inheritedPeriod = "") => {
       let working = ` ${normalizeOcrTextNoise(text)} `;
       let foundTime = "";
-
-      // Detect ranges like 07:30 - 09:00 or 07g30-09g00 -> keep start time, return full range string
       let rangeNote = "";
-      const rangeMatch = working.match(
-        /(?:^|[\s([,;:|@]|lúc\s)(\d{1,2})\s*[:hg]\s*(\d{2})\s*[-–~đến]+\s*(\d{1,2})\s*[:hg]\s*(\d{2})(?=$|[\s)\],.;:|])/i
+      let deadlineNote = "";
+
+      const deadlinePrefixRe = "(?:trước|trc|hạn(?:\\s+chót)?(?:\\s+trước)?|before|by)";
+      const optionalPrefixRe = `(?:(?:${deadlinePrefixRe}|lúc|vào(?:\\s+lúc)?|từ|hồi|at|from)\\s+)?`;
+      const leadPeriodRe = "(?:(?:buổi|buoi)\\s+)?(sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem|khuya)?\\s*";
+      const trailPeriodRe = "(?:\\s*(am|pm|sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem|khuya))?";
+
+      // 1. Time ranges: "07:30 - 09:00", "7h30 - 9h", "2h - 4h chiều"
+      const rangeRe = new RegExp(
+        `(?:^|[\\s([,;:|@])(?:${optionalPrefixRe})${leadPeriodRe}(\\d{1,2})\\s*[:hg]\\s*(\\d{2})?${trailPeriodRe}\\s*[-–~đến]+\\s*(\\d{1,2})\\s*[:hg]\\s*(\\d{2})?${trailPeriodRe}(?=$|[\\s)\\],.;:|!?])`,
+        "i"
       );
+      const rangeMatch = working.match(rangeRe);
       if (rangeMatch) {
-        const sH = String(Number(rangeMatch[1])).padStart(2, "0");
-        const sM = rangeMatch[2];
-        const eH = String(Number(rangeMatch[3])).padStart(2, "0");
-        const eM = rangeMatch[4];
-        if (Number(sH) <= 23 && Number(sM) <= 59 && Number(eH) <= 23 && Number(eM) <= 59) {
-          foundTime = `${sH}:${sM}`;
-          rangeNote = `${sH}:${sM} - ${eH}:${eM}`;
+        const prefixText = rangeMatch[0];
+        if (new RegExp(`^\\s*[\\s([,;:|@]?${deadlinePrefixRe}\\s`, "i").test(prefixText)) {
+          deadlineNote = "Hạn chót";
+        }
+        const sharedPeriod =
+          normalizePeriodWord(rangeMatch[8]) ||
+          normalizePeriodWord(rangeMatch[4]) ||
+          normalizePeriodWord(rangeMatch[1]) ||
+          normalizePeriodWord(inheritedPeriod);
+        let sH = to24Hour(Number(rangeMatch[2]), normalizePeriodWord(rangeMatch[4]) || sharedPeriod);
+        const sM = Number(rangeMatch[3] || 0);
+        let eH = to24Hour(Number(rangeMatch[5]), normalizePeriodWord(rangeMatch[8]) || sharedPeriod);
+        const eM = Number(rangeMatch[6] || 0);
+        if (sH >= 0 && sH <= 23 && sM <= 59 && eH >= 0 && eH <= 23 && eM <= 59) {
+          foundTime = `${String(sH).padStart(2, "0")}:${String(sM).padStart(2, "0")}`;
+          const endStr = `${String(eH).padStart(2, "0")}:${String(eM).padStart(2, "0")}`;
+          rangeNote = `${foundTime} - ${endStr}`;
           working = working.replace(rangeMatch[0], " ");
         }
       }
 
+      // 2. HH:mm (with optional preceding deadline/buổi or trailing AM/PM/buổi)
       if (!foundTime) {
-        const hmColon = working.match(/(?:^|[\s([,;:|@]|lúc\s)(\d{1,2}):(\d{2})(?:\s*(am|pm))?(?=$|[\s)\],.;:|])/i);
+        const colonRe = new RegExp(
+          `(?:^|[\\s([,;:|@])(?:(${deadlinePrefixRe}|lúc|vào(?:\\s+lúc)?|từ|hồi|at|by)\\s+)?${leadPeriodRe}(\\d{1,2}):(\\d{2})${trailPeriodRe}(?=$|[\\s)\\],.;:|!?])`,
+          "i"
+        );
+        const hmColon = working.match(colonRe);
         if (hmColon) {
-          let hh = Number(hmColon[1]);
-          const mm = Number(hmColon[2]);
-          const ampm = (hmColon[3] || "").toLowerCase();
-          if (ampm === "pm" && hh < 12) hh += 12;
-          if (ampm === "am" && hh === 12) hh = 0;
+          const prefixKw = (hmColon[1] || "").trim();
+          const periodKey =
+            normalizePeriodWord(hmColon[5]) ||
+            normalizePeriodWord(hmColon[2]) ||
+            normalizePeriodWord(inheritedPeriod);
+          const hh = to24Hour(Number(hmColon[3]), periodKey);
+          const mm = Number(hmColon[4]);
           if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
             foundTime = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+            if (/trước|trc|hạn|before|by/i.test(prefixKw)) {
+              deadlineNote = `Hạn trước ${foundTime}`;
+            }
             working = working.replace(hmColon[0], " ");
           }
         }
       }
 
+      // 3. Vietnamese hour notations: "19h", "8h30 sáng", "7g30", "2h chiều", "14h"
       if (!foundTime) {
-        const vnHour = working.match(/(?:^|[\s([,;:|@]|lúc\s)(\d{1,2})\s*[hg]\s*(\d{2})?(?=$|[\s)\],.;:|])/i);
+        const vnRe = new RegExp(
+          `(?:^|[\\s([,;:|@])(?:(${deadlinePrefixRe}|lúc|vào(?:\\s+lúc)?|từ|hồi|at|by)\\s+)?${leadPeriodRe}(\\d{1,2})\\s*[hg]\\s*(\\d{2})?${trailPeriodRe}(?=$|[\\s)\\],.;:|!?])`,
+          "i"
+        );
+        const vnHour = working.match(vnRe);
         if (vnHour) {
-          const hh = Number(vnHour[1]);
-          const mm = vnHour[2] ? Number(vnHour[2]) : 0;
+          const prefixKw = (vnHour[1] || "").trim();
+          const periodKey =
+            normalizePeriodWord(vnHour[5]) ||
+            normalizePeriodWord(vnHour[2]) ||
+            normalizePeriodWord(inheritedPeriod);
+          const hh = to24Hour(Number(vnHour[3]), periodKey);
+          const mm = vnHour[4] ? Number(vnHour[4]) : 0;
           if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
             foundTime = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+            if (/trước|trc|hạn|before|by/i.test(prefixKw)) {
+              deadlineNote = `Hạn trước ${foundTime}`;
+            }
             working = working.replace(vnHour[0], " ");
           }
         }
       }
 
-      return { time: foundTime, rangeNote, cleaned: working.trim() };
+      return { time: foundTime, rangeNote, deadlineNote, cleaned: working.trim() };
     };
 
     const inferPriorityAndCategory = (rawLine, examCtx = false) => {
@@ -2812,52 +3696,535 @@
       return { priority, category };
     };
 
-    const cleanExtractedTitle = (str) =>
-      String(str || "")
-        .replace(/\(\s*(?:ưu tiên\s*(?:cao|trung bình|thấp)|high|medium|low|urgent|important)\s*\)/gi, "")
-        .replace(/^[\s\-–—|:;•*]+/, "")
-        .replace(/[\s\-–—|:;•*]+$/, "")
+    const cleanExtractedTitle = (str) => {
+      let s = String(str || "")
+        .normalize("NFC")
+        .replace(/https?:\/\/\S+|www\.\S+/gi, " ")
+        .replace(/\(\s*(?:ưu tiên\s*(?:cao|trung bình|thấp)|uu tien\s*(?:cao|trung binh|thap)|high|medium|low|urgent|important)\s*\)/gi, " ")
+        .replace(/\(\s*[-–—|,./:\s]*\)/g, " ")
+        .replace(/\[\s*[-–—|,./:\s]*\]/g, " ")
+        .replace(/^(?:môn thi|mon thi|môn học|mon hoc|học phần|hoc phan|môn|mon|nội dung|noi dung|công việc|cong viec|sự kiện|su kien)\s*[:\-–]\s*/i, "")
+        .replace(/^[\s\-–—|:;•*,./]+/, "")
+        .replace(/[\s\-–—|:;•*,./]+$/, "")
+        // Strip dangling prepositions left over after removing date/time tokens
+        .replace(/(?:^|\s)(?:trước|trc|lúc|vào|vào lúc|từ|hồi|đến|tại|ngày|ở|before|by|at|on|from)(?=$|\s)/gi, (match, offset, full) => {
+          const trimMatch = match.trim();
+          const atStart = offset === 0;
+          const atEnd = offset + match.length === full.length;
+          if (atStart || atEnd) return " ";
+          return match;
+        });
+
+      // Repeat once in case multiple connectors stacked at start/end (e.g. "vào lúc")
+      s = s
+        .replace(/^[\s\-–—|:;•*,./]+/, "")
+        .replace(/[\s\-–—|:;•*,./]+$/, "")
+        .replace(/^(?:trước|trc|lúc|vào|từ|hồi|đến|tại|ngày|before|by|at|on|from)\s+/i, "")
+        .replace(/\s+(?:trước|trc|lúc|vào|từ|hồi|đến|tại|ngày|before|by|at|on|from)$/i, "")
+        .trim();
+
+      // Remove unmatched dangling parentheses/brackets (e.g. "Họp nhóm (" or "Đi khám)")
+      const openParens = (s.match(/\(/g) || []).length;
+      const closeParens = (s.match(/\)/g) || []).length;
+      if (openParens > closeParens) s = s.replace(/\((?=[^()]*$)/, "");
+      if (closeParens > openParens) s = s.replace(/^\s*\)|\)([^()]*)$/, "$1");
+
+      s = s
+        .replace(/^[\s\-–—|:;•*,./]+/, "")
+        .replace(/[\s\-–—|:;•*,./]+$/, "")
         .replace(/\s{2,}/g, " ")
         .trim();
 
-    const extractRoomAndNoteTokens = (text) => {
-      let working = String(text || "");
+      if (s && /^[a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/.test(s)) {
+        s = s.charAt(0).toUpperCase() + s.slice(1);
+      }
+      return s;
+    };
+
+    const extractRoomAndNoteTokens = (text, examContext = false) => {
+      let working = String(text || "").normalize("NFC");
       const extraNotes = [];
-      const roomMatch = working.match(/(?:phòng thi|phong thi|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|p\.|room)\s*[:.]?\s*([a-z0-9.\-/_ ]{2,28})/i);
+
+      const roomMatch = working.match(
+        /(?:phòng thi|phong thi|phòng học|phong hoc|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|cơ sở|co so|p\.|room)\s*[:.]?\s*([A-Za-zÀ-ỹ0-9.\-/_]+(?:\s+[A-Za-zÀ-ỹ0-9.\-/_]+){0,2})(?=$|[\s,;|(\n])/i
+      );
       if (roomMatch) {
         extraNotes.push(roomMatch[0].trim());
         working = working.replace(roomMatch[0], " ");
       }
+
+      const periodMatch = working.match(/(?:\(\s*)?(?:tiết|tiet|ca học|ca hoc|ca thi|ca)\s*[:.]?\s*\d{1,2}(?:\s*[-–~đến]+\s*\d{1,2})?(?:\s*\))?/i);
+      if (periodMatch) {
+        extraNotes.push(periodMatch[0].replace(/[()]/g, "").trim());
+        working = working.replace(periodMatch[0], " ");
+      }
+
+      const sessionMatch = working.match(
+        /(?:^|[\s|,;(])(?:buổi\s*[:\-–]?\s*)?(sáng|trưa|chiều|tối|ca\s*sáng|ca\s*chiều|ca\s*tối|ca\s*[1-4])(?=$|[\s|,;.)])/i
+      );
+      if (sessionMatch && (examContext || working.includes("|") || /buổi|ca/i.test(sessionMatch[0]))) {
+        const sTxt = sessionMatch[1].trim();
+        extraNotes.push(/^ca/i.test(sTxt) ? sTxt : `Buổi: ${sTxt.charAt(0).toUpperCase()}${sTxt.slice(1).toLowerCase()}`);
+        working = working.replace(sessionMatch[0], " ");
+      }
+
+      const examFormMatch = working.match(
+        /(?:^|[\s|,(])(?:hình thức\s*[:\-–]?\s*)?(tự luận|tu luan|trắc nghiệm|trac nghiem|vấn đáp|van dap|thực hành|thuc hanh|thi máy|thi may|thi viết|thi viet|trực tuyến|truc tuyen|online|tiểu luận|tieu luan|bài tập lớn|bai tap lon|đồ án|do an)(?=$|[\s|,.)])/i
+      );
+      if (examFormMatch && (examContext || working.includes("|") || /hình thức/i.test(examFormMatch[0]))) {
+        extraNotes.push(examFormMatch[1].trim());
+        working = working.replace(examFormMatch[0], " ");
+      }
+
+      // Extract pipe-delimited table tokens (STT | Mã HP | Tên môn | Nhóm | Ngày | Giờ | Buổi | Phòng | Hình thức)
+      if (working.includes("|")) {
+        const pipeParts = working.split("|").map((seg) => seg.trim()).filter(Boolean);
+        const keptParts = [];
+        pipeParts.forEach((seg, idx) => {
+          const isNumericOnly = /^\d{1,4}$/.test(seg);
+          const isDuration = /^\d{2,3}\s*(?:phút|phut|p|mins?)$/i.test(seg);
+          const isExplicitRoomPrefix = /^(?:PM\d{1,3}|P[A-Z]?\d{2,4}|GĐ\s*\d+|G\d{2,3}|HT\s*\S+|Hội trường\s*\S+|Lab\s*\d+|Zoom|MS\s*Teams|Google\s*Meet)$/i.test(seg);
+          const isCourseCode =
+            !isExplicitRoomPrefix &&
+            idx <= 1 &&
+            (/^[A-Za-z]{2,6}[-]?\d{2,5}[A-Za-z]?$/i.test(seg) || /^\d{5,9}$/.test(seg)) &&
+            !/^20[23]\d$/.test(seg);
+          const isGroupCode = /^(?:nhóm\s*|tổ\s*|n)?0?\d{1,2}$/i.test(seg) && !isNumericOnly;
+          const isStandaloneRoom =
+            !roomMatch &&
+            pipeParts.length >= 2 &&
+            (isExplicitRoomPrefix ||
+              (!isCourseCode && /^(?:[A-Z]{1,3}[-.]?\d{2,4}[A-Z]?|\d{3,4}[A-Z]?)$/i.test(seg)));
+
+          if (isNumericOnly) {
+            if (idx > 0 && [30, 45, 50, 60, 75, 90, 100, 120, 150, 180].includes(Number(seg))) {
+              extraNotes.push(`${seg} phút`);
+            }
+          } else if (isDuration) {
+            extraNotes.push(seg);
+          } else if (isStandaloneRoom) {
+            extraNotes.push(`Phòng: ${seg}`);
+          } else if (isCourseCode) {
+            extraNotes.push(`Mã HP: ${seg.toUpperCase()}`);
+          } else if (isGroupCode) {
+            extraNotes.push(`Nhóm ${seg.replace(/^n(?:hóm)?\s*/i, "")}`);
+          } else {
+            keptParts.push(seg);
+          }
+        });
+        working = keptParts.join(" · ");
+      } else if (examContext) {
+        // Handle space-separated OCR exam rows without pipes: leading course code & trailing room code
+        const inlineCode = working.match(/^(?:\d{1,3}\s+)?([A-Za-z]{2,6}[-]?\d{2,5}[A-Za-z]?|\d{5,9})\s+(?=\p{L})/u);
+        if (inlineCode) {
+          extraNotes.push(`Mã HP: ${inlineCode[1].toUpperCase()}`);
+          working = working.slice(inlineCode[0].length);
+        }
+        if (!roomMatch) {
+          const inlineRoom = working.match(/(?:^|\s)(PM\d{1,3}|GĐ\s*\d+|[A-Z]{1,3}[-.]?\d{2,4}[A-Z]?|Lab\s*\d+)(?=$|\s|,)/);
+          if (inlineRoom && !/^20\d{2}$/.test(inlineRoom[1])) {
+            extraNotes.push(`Phòng: ${inlineRoom[1].trim()}`);
+            working = working.replace(inlineRoom[0], " ");
+          }
+        }
+      }
+
       return {
         cleaned: cleanExtractedTitle(working),
-        notePart: extraNotes.join(" · ")
+        notePart: Array.from(new Set(extraNotes.filter(Boolean))).join(" · ")
       };
     };
 
-    const isBoilerplateHeaderLine = (text) => {
+    const isBoilerplateHeaderLine = (text, fileName = lastUploadedFileName) => {
+      if (isNoiseOrPrintArtifactLine(text, fileName)) return true;
       const n = normalizeTitleKey(text);
-      if (!n) return true;
+      if (!n || n.length < 3) return true;
       if (
-        /^(stt|ma hp|ma mon|ten mon|mon thi|ngay thi|gio thi|phong thi|ghi chu|thong bao|lich thi|thoi khoa bieu|cong hoa|doc lap|phong dao tao|ky ten|hoc ky.*)$/i.test(
+        /^(stt|ma hp|ma mon|ma lop|nhom|to|tc|so tc|tin chi|ten mon|ten hoc phan|mon thi|ngay thi|gio thi|ca thi|buoi thi|phong thi|dia diem|hinh thuc|ghi chu|thong bao|lich thi.*|thoi khoa bieu.*|lich hoc.*|cong hoa xa hoi.*|doc lap tu do.*|phong dao tao|phong khao thi|ban giam hieu|hieu truong|truong phong|nguoi lap|nguoi lap bieu|ky ten|chu ky|xac nhan|phe duyet|trang \d.*|page \d.*|tong so.*|tong cong.*|ca sang|ca chieu|ca toi|sang|chieu|toi|het|end)$/i.test(
           n
         )
       ) {
         return true;
       }
-      // Header row of an exam table containing multiple column names
+      // Institutional banners, metadata, and footers (reject when line contains no valid date/time OR is explicitly a document title)
+      const hasDateOrTimeDigits = /\d{1,2}\s*[/.-]\s*\d{1,2}|\d{1,2}\s*[:hg]\s*\d{2}/.test(String(text || ""));
       if (
-        /\b(ngay thi|gio thi)\b/.test(n) &&
-        /\b(mon|ten mon|phong|stt)\b/.test(n)
+        /^(?:truong dai hoc|hoc vien|cao dang|bo mon|thong bao ve viec|lich thi ket thuc|lich thi hoc ky|danh sach thi|danh sach sinh vien)/i.test(
+          n
+        ) &&
+        !hasDateOrTimeDigits
+      ) {
+        return true;
+      }
+      if (
+        !hasDateOrTimeDigits &&
+        /^(?:khoa |hoc ky|nam hoc|dot thi|bac dao tao|he dao tao|chuyen nganh|ho ten|ho va ten|mssv|ma sinh vien|ngay sinh|luu y chung|chu y chung|noi nhan|ky va ghi ro ho ten)/i.test(
+          n
+        )
+      ) {
+        return true;
+      }
+      // Multi-column table headers lacking actual date numbers
+      if (
+        !hasDateOrTimeDigits &&
+        ((/\b(ngay thi|gio thi|ca thi|phong thi|hinh thuc|ten mon|ten hoc phan)\b/.test(n) &&
+          /\b(mon|ten|hoc phan|phong|stt|ma|ghi chu|ngay|gio)\b/.test(n)) ||
+          (/\bthu 2\b/.test(n) && /\bthu 3\b/.test(n)) ||
+          (/\bdate\b/.test(n) && /\btime\b/.test(n) && /\bsubject|course|title\b/.test(n)))
       ) {
         return true;
       }
       return false;
     };
 
-    const parseNaturalScheduleText = (rawText, fallbackYMD) => {
+    const hasMeaningfulSubjectTitle = (title, fileName = lastUploadedFileName) => {
+      if (!title || isSameOrFileNameNoise(title, fileName)) return false;
+      if (/(?:https?:\/\/|www\.)/i.test(title)) return false;
+      const letters = (title || "").match(/\p{L}/gu) || [];
+      const multiLetterWords = (title || "").match(/\p{L}{2,}/gu) || [];
+      return letters.length >= 3 && multiLetterWords.length >= 1;
+    };
+
+    const stripSocialDecorations = (rawLine) => {
+      let s = String(rawLine || "").normalize("NFC");
+      try {
+        s = s.replace(/[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D]/gu, " ");
+      } catch {
+        // Older regex engine fallback
+      }
+      return s
+        .replace(/#[\p{L}\p{N}_-]+/gu, " ")
+        .replace(/(?:^|\s)(?:xem thêm|ẩn bớt|see more|see less)(?=$|\s|[.!])/gi, " ")
+        .replace(/^[\s©®™•▪▸►➤°*~=<>/\\|\[\]…]+/, "")
+        .replace(/[\s©®™•▪▸►➤°*~=<>/\\|\[\]…]+$/, "")
+        // Strip single-char icon OCR artifacts immediately preceding known post field labels or event headlines
+        .replace(/^(?:[A-Za-z0-9&@?!]+)\s+(?=(?:thời gian|thoi gian|địa điểm|dia diem|thành phần|thanh phan|đối tượng|doi tuong|trang phục|trang phuc|yêu cầu|yeu cau|lưu ý|luu y|hội nghị|hoi nghi|chương trình|chuong trinh|tập huấn|tap huan|lễ\s+\p{L}|cuộc thi|workshop|hội thảo|thông báo|đại hội)\b)/iu, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    };
+
+    const isSocialPostAgeLine = (rawLine) => {
+      const cleaned = stripSocialDecorations(rawLine)
+        .replace(/[·•.]/g, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+      if (!cleaned) return false;
+      return /^(?:vừa xong|just now|\d+\s*(?:phút|phut|giờ|gio|ngày|ngay|tuần|tuan|tháng|thang|năm|nam)(?:\s*trước|\s*truoc)?|\d+\s*[mhdwy]|hôm qua(?:\s+lúc\s+\d{1,2}[:hg]\d{2})?)$/i.test(
+        cleaned
+      );
+    };
+
+    const formatVietnameseHeadlineCase = (raw) => {
+      const cleaned = stripSocialDecorations(raw).replace(/\s{2,}/g, " ").trim();
+      if (!cleaned) return "";
+      const letters = cleaned.match(/\p{L}/gu) || [];
+      const upperLetters = cleaned.match(/\p{Lu}/gu) || [];
+      // Only re-case when the headline was written predominantly in ALL CAPS
+      if (!letters.length || upperLetters.length / letters.length < 0.72) {
+        return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      }
+
+      const commonUpperWords = new Set([
+        "VÀ", "CỦA", "CHO", "VỀ", "VỚI", "TẠI", "TRONG", "TRÊN", "DƯỚI", "ĐẾN", "TỪ", "LÀ", "CÁC",
+        "NĂM", "THÁNG", "NGÀY", "LẦN", "THỨ", "KỲ", "KHÓA", "MÙA", "HỌC", "SINH", "VIÊN",
+        "HỘI", "NGHỊ", "THẢO", "TỔNG", "SƠ", "KẾT", "CÔNG", "TÁC", "PHONG", "TRÀO",
+        "ĐOÀN", "ĐẢNG", "TRƯỜNG", "KHOA", "VIỆN", "BAN", "BỘ", "LỚP", "TRUNG", "TÂM",
+        "KỸ", "THUẬT", "NGHỆ", "KHOA", "HỌC", "XÃ", "TỰ", "NHIÊN", "NHÂN", "VĂN",
+        "TẬP", "HUẤN", "CHƯƠNG", "TRÌNH", "CUỘC", "THI", "LỄ", "KHAI", "MẠC", "BẾ",
+        "GIẢNG", "TỐT", "NGHIỆP", "ĐẠI", "GIAO", "LƯU", "SỰ", "KIỆN", "HOẠT", "ĐỘNG",
+        "THÔNG", "BÁO", "HỌP", "QUẢN", "LÝ", "PHÁT", "TRIỂN", "SÁNG", "TẠO", "THANH", "NIÊN"
+      ]);
+      const orgCapWords = new Set([
+        "đoàn", "hội", "đảng", "trường", "khoa", "viện", "tỉnh", "thành", "quốc", "việt", "nam"
+      ]);
+      const eventLeadPairRe = /^(hội nghị|hội thảo|tập huấn|chương trình|cuộc thi|ngày hội|đại hội|sinh hoạt|thông báo|buổi lễ|lễ)$/i;
+
+      const tokens = cleaned.split(/(\s+|[-–:/()]+)/);
+      const wordEntries = [];
+      tokens.forEach((tok, tIdx) => {
+        if (tok && /\p{L}/u.test(tok)) {
+          wordEntries.push({ tok, tIdx, lower: tok.toLowerCase(), upper: tok.toUpperCase() });
+        }
+      });
+
+      const out = tokens.slice();
+      wordEntries.forEach((entry, wIdx) => {
+        const { tok, tIdx, lower, upper } = entry;
+        const nextEntry = wordEntries[wIdx + 1];
+        const prevEntry = wordEntries[wIdx - 1];
+        const prevSep = tIdx > 0 ? tokens[tIdx - 1] : "";
+
+        // Keep short non-dictionary acronyms & codes (NTU, IT, CNTT, AI, K66, HCM, STEM) uppercase
+        const isMixedCode = /^[A-ZĐ]{1,4}\d{1,4}[A-Z]?$/i.test(tok);
+        const isAcronym =
+          /^[A-ZĐ]{2,6}$/.test(upper) &&
+          !commonUpperWords.has(upper) &&
+          (/^[^AEIOUYĂÂÊÔƠƯ]+$/i.test(upper) || /^(NTU|UIT|HCM|HN|AI|UI|UX|HR|PR|IT|BK|UEH|FTU|FPT|IUH|TDT|KHTN|KHXH|VNU|GPA|TOEIC|IELTS|STEM|CLB|HSV|BCH|TNXP)$/i.test(upper));
+
+        if (isMixedCode || isAcronym) {
+          out[tIdx] = upper;
+          return;
+        }
+
+        const capWord = lower.charAt(0).toUpperCase() + lower.slice(1);
+        const afterDash = tIdx >= 2 && /[-:/]/.test(tokens[tIdx - 1] + (tokens[tIdx - 2] || ""));
+        const afterEventPrefix =
+          prevEntry &&
+          ((eventLeadPairRe.test(prevEntry.lower)) ||
+            (wIdx >= 2 && eventLeadPairRe.test(`${wordEntries[wIdx - 2].lower} ${prevEntry.lower}`)));
+        const isOrgCap = orgCapWords.has(lower);
+        const isProperPair =
+          (lower === "kỹ" && nextEntry?.lower === "thuật") ||
+          (lower === "công" && nextEntry?.lower === "nghệ") ||
+          (lower === "thông" && nextEntry?.lower === "tin") ||
+          (lower === "kinh" && nextEntry?.lower === "tế") ||
+          (lower === "bách" && nextEntry?.lower === "khoa");
+
+        if (wIdx === 0 || isOrgCap || isProperPair || afterEventPrefix || (afterDash && lower !== "lại") || prevSep.includes("(")) {
+          out[tIdx] = capWord;
+        } else {
+          out[tIdx] = lower;
+        }
+      });
+
+      return out.join("").replace(/\s{2,}/g, " ").trim();
+    };
+
+    const parseAnnouncementPost = (rawNormalizedText, preferredDocYear, fileName) => {
+      // Multi-card exam notices belong to the card/table parser
+      if (/^(?:môn thi|mon thi|môn học|mon hoc|học phần|hoc phan)\s*[:\-–]/im.test(rawNormalizedText)) {
+        return null;
+      }
+      // Split both by newlines and inline spaced " / " delimiters (avoiding 26/12/2026 or Áo Đoàn/áo Hội)
+      const expandedLines = [];
+      String(rawNormalizedText || "")
+        .split("\n")
+        .forEach((rawLine) => {
+          const hasInlinePostSlashes =
+            /\s+\/\s+/.test(rawLine) &&
+            /(?:thời gian|địa điểm|thành phần|trang phục|yêu cầu|lưu ý|hội nghị|chương trình|1 ngày|\d+\s*giờ trước)/i.test(
+              rawLine
+            );
+          if (hasInlinePostSlashes) {
+            rawLine.split(/\s+\/\s+/).forEach((part) => expandedLines.push(part));
+          } else {
+            expandedLines.push(rawLine);
+          }
+        });
+
+      const rawCleanedLines = expandedLines
+        .map((raw) => ({ raw, cleaned: stripSocialDecorations(raw) }))
+        .filter((item) => item.cleaned.length > 0 || isSocialPostAgeLine(item.raw));
+
+      if (!rawCleanedLines.length) return null;
+
+      // Identify social author / fanpage lines (line immediately followed by "1 ngày", "2 giờ trước", "Vừa xong")
+      const skipIndices = new Set();
+      rawCleanedLines.forEach((item, idx) => {
+        if (isSocialPostAgeLine(item.raw) || isSocialPostAgeLine(item.cleaned)) {
+          skipIndices.add(idx);
+          if (idx > 0) skipIndices.add(idx - 1);
+        }
+        if (isNoiseOrPrintArtifactLine(item.raw, fileName) || isBoilerplateHeaderLine(item.cleaned, fileName)) {
+          skipIndices.add(idx);
+        }
+      });
+
+      const labelReTime = /^(?:thời gian|thoi gian|ngày|ngay|lúc|luc|thời điểm|khai mạc|bắt đầu|hạn chót|hạn|deadline)\s*[:\-–]\s*(.+)$/i;
+      const labelRePlace = /^(?:địa điểm|dia diem|nơi tổ chức|nơi diễn ra|phòng|phong|tại|tai|hội trường|hoi truong|location|venue|room)\s*[:\-–]\s*(.+)$/i;
+      const labelReAttend = /^(?:thành phần(?:\s+tham dự|\s+tham gia)?|thanh phan(?:\s+tham du|\s+tham gia)?|đối tượng(?:\s+tham gia)?|doi tuong)\s*[:\-–]\s*(.+)$/i;
+      const labelReOutfit = /^(?:trang phục|trang phuc|dress\s*code)\s*[:\-–]\s*(.+)$/i;
+      const labelReExtra = /^(?:yêu cầu|yeu cau|lưu ý|luu y|hình thức|hinh thuc|nội dung|noi dung|link(?:\s+đăng ký|\s+tham gia)?|ghi chú|ghi chu)\s*[:\-–]\s*(.+)$/i;
+      const labelReTitle = /^(?:chương trình|chuong trinh|sự kiện|su kien|hội nghị|hoi nghi|tên chương trình|chủ đề|tên sự kiện)\s*[:\-–]\s*(.+)$/i;
+
+      let timeFieldCount = 0;
+      let metaFieldCount = 0;
+      let hasExamPipeRows = 0;
+      let eventDate = null;
+      const seenEventDates = new Set();
+      let eventTime = "";
+      let eventPeriodHint = "";
+      let explicitTitleFromLabel = "";
+      const noteSegments = [];
+      let placeText = "";
+      let attendText = "";
+      let outfitText = "";
+      const extraNotes = [];
+      const candidateHeadlines = [];
+
+      const stripEndDot = (v) => String(v || "").trim().replace(/\.+$/, "").trim();
+
+      rawCleanedLines.forEach((item, idx) => {
+        if (skipIndices.has(idx)) return;
+        const line = item.cleaned;
+        if (line.includes("|") && /\d{1,2}[/-]\d{1,2}/.test(line)) {
+          hasExamPipeRows += 1;
+        }
+
+        const mTitle = line.match(labelReTitle);
+        if (mTitle && !explicitTitleFromLabel) {
+          explicitTitleFromLabel = stripEndDot(mTitle[1]);
+          return;
+        }
+
+        const mTime = line.match(labelReTime);
+        if (mTime) {
+          timeFieldCount += 1;
+          const val = mTime[1];
+          const { date, periodHint, cleaned: afterD } = extractDateFromSegment(val, preferredDocYear);
+          const { time, rangeNote, deadlineNote, cleaned: afterT } = extractTimeFromSegment(afterD, periodHint);
+          if (date) {
+            seenEventDates.add(date);
+            if (!eventDate) eventDate = date;
+          }
+          if (time && !eventTime) eventTime = time;
+          if (periodHint && !eventPeriodHint) eventPeriodHint = periodHint;
+          if (rangeNote) extraNotes.push(rangeNote);
+          if (deadlineNote) extraNotes.push(deadlineNote);
+          const leftoverPlace = afterT.match(/tại\s+(.+)/i);
+          if (leftoverPlace && !placeText) {
+            placeText = stripEndDot(leftoverPlace[1]);
+          }
+          return;
+        }
+
+        const mPlace = line.match(labelRePlace);
+        if (mPlace) {
+          metaFieldCount += 1;
+          const v = stripEndDot(mPlace[1]);
+          if (v && !placeText) placeText = v;
+          return;
+        }
+
+        const mAttend = line.match(labelReAttend);
+        if (mAttend) {
+          metaFieldCount += 1;
+          const v = stripEndDot(mAttend[1]);
+          if (v) attendText = v;
+          return;
+        }
+
+        const mOutfit = line.match(labelReOutfit);
+        if (mOutfit) {
+          metaFieldCount += 1;
+          const v = stripEndDot(mOutfit[1]);
+          if (v) outfitText = v;
+          return;
+        }
+
+        const mExtra = line.match(labelReExtra);
+        if (mExtra) {
+          metaFieldCount += 1;
+          const prefixMatch = line.match(/^([^:]+):/);
+          const lbl = prefixMatch ? prefixMatch[1].trim() : "Lưu ý";
+          const v = stripEndDot(mExtra[1]);
+          if (v) extraNotes.push(`${lbl}: ${v}`);
+          return;
+        }
+
+        candidateHeadlines.push({ idx, line });
+      });
+
+      // Trigger announcement-post mode only when input looks like a single event announcement (NOT a multi-row exam table / multi-date list)
+      if (hasExamPipeRows >= 2 || seenEventDates.size >= 2) return null;
+      if (timeFieldCount > 1 && metaFieldCount === 0) return null;
+      const isAnnouncement =
+        timeFieldCount >= 1 &&
+        (metaFieldCount >= 1 ||
+          skipIndices.size >= 1 ||
+          candidateHeadlines.some((c) => {
+            const ls = c.line.match(/\p{L}/gu) || [];
+            const us = c.line.match(/\p{Lu}/gu) || [];
+            return ls.length >= 8 && us.length / ls.length >= 0.72;
+          }));
+
+      if (!isAnnouncement) return null;
+      if (!eventDate) {
+        // Check if date/time sits inside an unlabeled short notice line before giving up (never fake today's date)
+        for (const c of candidateHeadlines) {
+          const { date } = extractDateFromSegment(c.line, preferredDocYear);
+          if (date) {
+            eventDate = date;
+            break;
+          }
+        }
+      }
+      if (!eventDate) return [];
+
+      // Choose the prominent event headline
+      let chosenTitle = explicitTitleFromLabel;
+      if (!chosenTitle && candidateHeadlines.length) {
+        let bestScore = -9999;
+        const eventKwRe = /(hội nghị|hội thảo|tập huấn|lễ\s+\p{L}|chương trình|cuộc thi|ngày hội|đại hội|sinh hoạt|thông báo|sự kiện|workshop|seminar|talkshow|tọa đàm|giao lưu|triển lãm|tổng kết|họp)/iu;
+        const hypeOrNarrativeRe = /^(?:hẹn gặp|cùng nhìn lại|một năm|nhằm\s+|đây là dịp|trân trọng|thân mời|kính mời|với mong muốn|ngoài ra)/i;
+
+        candidateHeadlines.forEach((cand) => {
+          const text = cand.line;
+          const letters = text.match(/\p{L}/gu) || [];
+          const uppers = text.match(/\p{Lu}/gu) || [];
+          const words = text.split(/\s+/).filter(Boolean);
+          const upperRatio = letters.length ? uppers.length / letters.length : 0;
+
+          let score = 0;
+          if (upperRatio >= 0.72 && words.length >= 3 && words.length <= 28) score += 60;
+          if (eventKwRe.test(text)) score += 36;
+          if (words.length >= 4 && words.length <= 24) score += 20;
+          if (cand.idx <= 3) score += 14;
+          if (/[.!?].+[.!?]/.test(text) || words.length > 30) score -= 48;
+          if (hypeOrNarrativeRe.test(text)) score -= 55;
+          if (text.endsWith(".") && upperRatio < 0.72) score -= 22;
+
+          if (score > bestScore) {
+            bestScore = score;
+            chosenTitle = text;
+          }
+        });
+      }
+
+      chosenTitle = formatVietnameseHeadlineCase(chosenTitle || "");
+      if (!chosenTitle || !hasMeaningfulSubjectTitle(chosenTitle, fileName) || isBoilerplateHeaderLine(chosenTitle, fileName)) {
+        return [];
+      }
+
+      if (placeText) noteSegments.push(placeText);
+      if (attendText) noteSegments.push(`Thành phần: ${attendText}`);
+      if (outfitText) noteSegments.push(`Trang phục: ${outfitText}`);
+      extraNotes.forEach((n) => noteSegments.push(n));
+      if (!eventTime && eventPeriodHint) {
+        noteSegments.push(`Buổi: ${eventPeriodHint.charAt(0).toUpperCase()}${eventPeriodHint.slice(1).toLowerCase()}`);
+      }
+
+      const finalNotesStr = noteSegments.length ? `${noteSegments.join("; ")}.` : "";
+      const { priority, category } = inferPriorityAndCategory(`${chosenTitle} ${finalNotesStr}`, false);
+      return [
+        {
+          title: chosenTitle,
+          date: eventDate,
+          time: eventTime,
+          priority,
+          category: category === "personal" ? "study" : category,
+          notes: finalNotesStr
+        }
+      ];
+    };
+
+    const parseNaturalScheduleText = (
+      rawText,
+      fallbackYMD,
+      { strictNoDefaultToday = true, ignoreFileName = lastUploadedFileName } = {}
+    ) => {
       const normalized = normalizeOcrTextNoise(rawText);
+      const docYearMatch = normalized.match(/(?:năm học|hoc ky|lịch thi|schedule)\D{0,25}(20[23]\d)(?:\s*[-–]\s*(20[23]\d))?/i);
+      const preferredDocYear = docYearMatch ? Number(docYearMatch[2] || docYearMatch[1]) : null;
+
+      // Try single-event Social / Announcement Post extraction first
+      const announcementResult = parseAnnouncementPost(normalized, preferredDocYear, ignoreFileName);
+      if (announcementResult !== null) {
+        return announcementResult;
+      }
+
       const lines = normalized.split("\n");
-      const globalIsExamContext = /(lịch thi|lich thi|môn thi|mon thi|phòng thi|phong thi|ca thi|thi kết thúc|thi ket thuc|kỳ thi|ky thi|final exam|midterm)/i.test(
+      const globalIsExamContext = /(lịch thi|lich thi|môn thi|mon thi|phòng thi|phong thi|ca thi|thi kết thúc|thi ket thuc|kỳ thi|ky thi|hình thức thi|mã học phần|final exam|midterm)/i.test(
         normalized
       );
 
@@ -2865,35 +4232,33 @@
       let currentSectionDate = null;
       let pendingDate = null;
       let pendingTime = "";
+      let pendingPeriodHint = "";
       let pendingNotes = [];
       let activeCard = null;
 
       const flushCard = () => {
         if (!activeCard) return;
         const subjectTitle = (activeCard.subject || "").trim();
-        if (subjectTitle) {
+        const cardDate = activeCard.date || currentSectionDate || (!strictNoDefaultToday ? fallbackYMD || getTodayYMD() : null);
+        if (
+          subjectTitle &&
+          hasMeaningfulSubjectTitle(subjectTitle, ignoreFileName) &&
+          !isBoilerplateHeaderLine(subjectTitle, ignoreFileName) &&
+          cardDate
+        ) {
           const isExam = globalIsExamContext || activeCard.isExam;
           const prefix =
-            isExam && !/^(thi|kiểm tra|làm bài|nộp|ôn)/i.test(subjectTitle)
-              ? currentLang === "en"
-                ? "Exam: "
-                : "Thi môn: "
+            isExam && !/^(?:thi(?=\s|$|:)|kiểm tra|làm bài)/i.test(subjectTitle)
+              ? "Thi môn: "
               : "";
           const { priority, category } = inferPriorityAndCategory(
             `${subjectTitle} ${activeCard.notes.join(" ")}`,
             isExam
           );
-          const finalNotes = activeCard.notes.filter(Boolean);
-          if (isExam && !finalNotes.some((n) => /thẻ sv|ôn tập|chuẩn bị/i.test(n))) {
-            finalNotes.push(
-              currentLang === "en"
-                ? "Action: Review notes, bring student ID & stationery 15 mins early."
-                : "Cần làm: Ôn tập kỹ, mang thẻ SV & có mặt trước giờ thi 15 phút."
-            );
-          }
+          const finalNotes = Array.from(new Set(activeCard.notes.filter(Boolean)));
           results.push({
             title: `${prefix}${subjectTitle}`,
-            date: activeCard.date || currentSectionDate || fallbackYMD || getTodayYMD(),
+            date: cardDate,
             time: activeCard.time || "",
             priority,
             category,
@@ -2911,8 +4276,11 @@
       };
 
       for (const raw of lines) {
-        const stripped = raw
-          .trim()
+        if (isNoiseOrPrintArtifactLine(raw, ignoreFileName) || isSocialPostAgeLine(raw)) {
+          flushCard();
+          continue;
+        }
+        const stripped = stripSocialDecorations(raw)
           .replace(/^[-*•☑✓\[\]\s]+/, "")
           .trim();
 
@@ -2921,48 +4289,53 @@
           continue;
         }
 
-        // Handle labeled Key-Value lines common in exam notices/cards (accented & unaccented OCR)
+        // Handle labeled Key-Value lines common in exam notices/cards
         const kvSubject = stripped.match(/^(?:môn thi|mon thi|môn học|mon hoc|học phần|hoc phan|tên môn|ten mon|nội dung|noi dung|sự kiện|su kien|công việc|cong viec|việc cần làm|viec can lam|subject|course|task)\s*[:\-–]\s*(.+)$/i);
         const kvDate = stripped.match(/^(?:ngày thi|ngay thi|ngày|ngay|date)\s*[:\-–]\s*(.+)$/i);
         const kvTime = stripped.match(/^(?:giờ thi|gio thi|giờ|gio|ca thi|thời gian|thoi gian|time)\s*[:\-–]\s*(.+)$/i);
-        const kvNote = stripped.match(/^(?:phòng thi|phong thi|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|hình thức|hinh thuc|ghi chú|ghi chu|lưu ý|luu y|room|location|notes?)\s*[:\-–]\s*(.+)$/i);
+        const kvNote = stripped.match(/^(?:phòng thi|phong thi|phòng|phong|địa điểm|dia diem|hội trường|hoi truong|hình thức|hinh thuc|buổi|buoi|ghi chú|ghi chu|lưu ý|luu y|room|location|notes?)\s*[:\-–]\s*(.+)$/i);
 
         if (kvSubject) {
           if (activeCard && activeCard.subject) flushCard();
           const card = ensureCard();
-          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvSubject[1]);
-          const { time: t1, rangeNote: r1, cleaned: c2 } = extractTimeFromSegment(c1);
-          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2);
+          const isCardExam = globalIsExamContext || /môn thi|học phần/i.test(stripped);
+          const { date: d1, periodHint: ph1, cleaned: c1 } = extractDateFromSegment(kvSubject[1], preferredDocYear);
+          const { time: t1, rangeNote: r1, deadlineNote: dl1, cleaned: c2 } = extractTimeFromSegment(c1, ph1);
+          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2, isCardExam);
           card.subject = c3;
           if (d1) card.date = d1;
           if (t1) card.time = t1;
+          if (!t1 && ph1) card.notes.push(`Buổi: ${ph1}`);
           if (r1) card.notes.push(r1);
+          if (dl1) card.notes.push(dl1);
           if (n3) card.notes.push(n3);
-          if (/môn thi|học phần/i.test(stripped)) card.isExam = true;
+          if (isCardExam) card.isExam = true;
           continue;
         }
 
         if (kvDate) {
           const card = ensureCard();
-          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvDate[1]);
-          const { time: t1, rangeNote: r1 } = extractTimeFromSegment(c1);
+          const { date: d1, periodHint: ph1, cleaned: c1 } = extractDateFromSegment(kvDate[1], preferredDocYear);
+          const { time: t1, rangeNote: r1 } = extractTimeFromSegment(c1, ph1);
           if (d1) {
             card.date = d1;
             currentSectionDate = d1;
           }
           if (t1 && !card.time) card.time = t1;
+          if (!t1 && ph1) card.notes.push(`Buổi: ${ph1}`);
           if (r1) card.notes.push(r1);
           continue;
         }
 
         if (kvTime) {
           const card = ensureCard();
-          const { date: d1, cleaned: c1 } = extractDateFromSegment(kvTime[1]);
-          const { time: t1, rangeNote: r1, cleaned: c2 } = extractTimeFromSegment(c1);
-          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2);
+          const { date: d1, periodHint: ph1, cleaned: c1 } = extractDateFromSegment(kvTime[1], preferredDocYear);
+          const { time: t1, rangeNote: r1, deadlineNote: dl1, cleaned: c2 } = extractTimeFromSegment(c1, ph1);
+          const { cleaned: c3, notePart: n3 } = extractRoomAndNoteTokens(c2, true);
           if (d1 && !card.date) card.date = d1;
           if (t1) card.time = t1;
           if (r1) card.notes.push(r1);
+          if (dl1) card.notes.push(dl1);
           if (n3) card.notes.push(n3);
           if (c3 && !/^[-–|,.\s]+$/.test(c3)) card.notes.push(c3);
           continue;
@@ -2982,65 +4355,85 @@
 
         flushCard();
 
-        // Standard line / exam table row
-        let line = stripped.replace(/^\d{1,2}[.)|\s]+(?=[A-Za-zÀ-ỹ0-9])/, "").trim();
-        if (!line || isBoilerplateHeaderLine(line)) continue;
+        // Standard line / exam table row / casual todo
+        let line = stripped.replace(/^\d{1,3}[.)|\s]+(?=[A-Za-zÀ-ỹ0-9])/, "").trim();
+        if (!line || isBoilerplateHeaderLine(line, ignoreFileName)) continue;
 
-        const { date: lineDate, cleaned: afterDate } = extractDateFromSegment(line);
-        const { time: lineTime, rangeNote, cleaned: afterTime } = extractTimeFromSegment(afterDate);
-        const { cleaned: bodyWithoutRoom, notePart: roomNote } = extractRoomAndNoteTokens(afterTime);
+        const hasPipeCols = line.includes("|");
+        const isExplicitExamKeywords = /(lịch thi|lich thi|môn thi|mon thi|thi cuối kỳ|thi giữa kỳ|phòng thi|phong thi|ca thi|tự luận|trắc nghiệm|vấn đáp|exam|midterm|final)/i.test(line);
+        const isLineExam = hasPipeCols ? (globalIsExamContext || isExplicitExamKeywords) : isExplicitExamKeywords;
+
+        const { date: lineDate, periodHint, cleaned: afterDate } = extractDateFromSegment(line, preferredDocYear);
+        const { time: lineTime, rangeNote, deadlineNote, cleaned: afterTime } = extractTimeFromSegment(afterDate, periodHint);
+        const { cleaned: bodyWithoutRoom, notePart: roomNote } = extractRoomAndNoteTokens(afterTime, isLineExam || hasPipeCols);
         const cleanTitle = cleanExtractedTitle(bodyWithoutRoom);
 
-        // Date / Time / Room-only line sets context for upcoming subject line without consuming pendingDate
+        // Pure Date / Time / Room header line sets context only if it actually carries a real date/time heading
         if (
           (lineDate || lineTime || roomNote) &&
-          (!cleanTitle || /^(lịch|lich|công việc|cong viec|ngày|ngay|thứ\s*\d+|chủ nhật|schedule|tasks?)[:\s-]*$/i.test(cleanTitle))
+          (!cleanTitle || /^(?:lịch|lich|công việc|cong viec|ngày|ngay|thứ\s*\d+|chủ nhật|schedule|tasks?)[:\s-]*$/i.test(cleanTitle))
         ) {
           if (lineDate) {
             currentSectionDate = lineDate;
             pendingDate = lineDate;
           }
           if (lineTime) pendingTime = lineTime;
+          if (periodHint) pendingPeriodHint = periodHint;
           if (roomNote) pendingNotes.push(roomNote);
           if (rangeNote) pendingNotes.push(rangeNote);
           continue;
         }
 
-        if (!cleanTitle || isBoilerplateHeaderLine(cleanTitle)) continue;
+        if (
+          !cleanTitle ||
+          !hasMeaningfulSubjectTitle(cleanTitle, ignoreFileName) ||
+          isBoilerplateHeaderLine(cleanTitle, ignoreFileName)
+        ) {
+          continue;
+        }
 
-        const targetDate = lineDate || pendingDate || currentSectionDate || fallbackYMD || getTodayYMD();
-        const targetTime = lineTime || pendingTime || "";
+        const resolvedDate = lineDate || pendingDate || currentSectionDate;
+        const resolvedTime = lineTime || pendingTime || "";
+        const resolvedPeriod = periodHint || pendingPeriodHint;
+
+        // Strictly reject lines with NO actual extracted date (never fake today's date)
+        if (!resolvedDate) {
+          pendingDate = null;
+          pendingTime = "";
+          pendingPeriodHint = "";
+          pendingNotes = [];
+          continue;
+        }
+
         const notesList = [...pendingNotes];
         pendingDate = null;
         pendingTime = "";
+        pendingPeriodHint = "";
         pendingNotes = [];
-
-        const isExamRow = globalIsExamContext || /(lịch thi|lich thi|môn thi|mon thi|thi cuối kỳ|thi giữa kỳ|phòng thi|phong thi|exam|midterm|final)/i.test(line);
-        const titlePrefix =
-          isExamRow && !/^(thi|kiểm tra|làm bài|ôn|nộp)/i.test(cleanTitle)
-            ? currentLang === "en"
-              ? "Exam: "
-              : "Thi môn: "
-            : "";
 
         if (roomNote) notesList.push(roomNote);
         if (rangeNote) notesList.push(rangeNote);
-        if (isExamRow) {
-          notesList.push(
-            currentLang === "en"
-              ? "Action: Review notes, bring student ID & arrive 15 mins early."
-              : "Cần làm: Ôn tập kỹ, mang thẻ SV & có mặt trước 15 phút."
-          );
+        if (deadlineNote) notesList.push(deadlineNote);
+        if (!resolvedTime && resolvedPeriod) {
+          notesList.push(`Buổi: ${resolvedPeriod.charAt(0).toUpperCase()}${resolvedPeriod.slice(1).toLowerCase()}`);
         }
 
-        const { priority, category } = inferPriorityAndCategory(line, isExamRow);
+        const isExamRow =
+          isLineExam ||
+          /(?:Mã HP:|Phòng:|Tự luận|Trắc nghiệm|Vấn đáp|Thực hành|Thi máy)/i.test(notesList.join(" "));
+        const titlePrefix =
+          isExamRow && !/^(?:thi(?=\s|$|:)|kiểm tra|làm bài)/i.test(cleanTitle)
+            ? "Thi môn: "
+            : "";
+
+        const { priority, category } = inferPriorityAndCategory(`${cleanTitle} ${notesList.join(" ")}`, isExamRow);
         results.push({
           title: `${titlePrefix}${cleanTitle}`,
-          date: targetDate,
-          time: targetTime,
+          date: resolvedDate,
+          time: resolvedTime,
           priority,
           category,
-          notes: notesList.join(" · ")
+          notes: Array.from(new Set(notesList.filter(Boolean))).join(" · ")
         });
       }
 
@@ -3048,64 +4441,629 @@
       return results;
     };
 
+    const splitDelimitedRow = (line, delimiter) => {
+      if (delimiter === "\t" || delimiter === ";") {
+        return line.split(delimiter).map((c) => c.trim().replace(/^"|"$/g, ""));
+      }
+      const cols = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          cols.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    };
+
+    const parseStructuredTableRows = (rawRows, fallbackYMD, { strictNoDefaultToday = true, ignoreFileName = lastUploadedFileName } = {}) => {
+      const rows = (rawRows || []).filter((r) => Array.isArray(r) && r.some((c) => String(c || "").trim()));
+      if (!rows.length) return [];
+
+      let headerRowIdx = -1;
+      let headerNorm = [];
+      for (let i = 0; i < Math.min(10, rows.length); i += 1) {
+        const candidateNorm = rows[i].map((c) => normalizeTitleKey(c));
+        const headerScore = candidateNorm.filter((h) =>
+          /(title|ten mon|ten hoc phan|ten|cong viec|su kien|mon thi|hoc phan|ngay thi|ngay|date|gio thi|gio|time|buoi|phong thi|phong|room|ma hp|ma mon|hinh thuc)/.test(
+            h
+          )
+        ).length;
+        if (headerScore >= 2) {
+          headerRowIdx = i;
+          headerNorm = candidateNorm;
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1) {
+        return parseNaturalScheduleText(
+          rows.map((r) => r.filter(Boolean).join(" | ")).join("\n"),
+          fallbackYMD,
+          { strictNoDefaultToday, ignoreFileName }
+        );
+      }
+
+      let titleIdx = headerNorm.findIndex((h) => /(ten mon|ten hoc phan|mon thi|hoc phan|title|ten|cong viec|su kien|task|subject|summary)/.test(h));
+      const codeIdx = headerNorm.findIndex((h) => /(ma hp|ma mon|course code|code)/.test(h));
+      const dateIdx = headerNorm.findIndex((h) => /(ngay thi|date|ngay|day)/.test(h));
+      const timeIdx = headerNorm.findIndex((h) => /(gio thi|time|gio|bat dau)/.test(h));
+      const sessionIdx = headerNorm.findIndex((h) => /^(buoi|buoi thi|ca|ca thi)$/.test(h));
+      const roomIdx = headerNorm.findIndex((h) => /(phong thi|phong|room|dia diem|hoi truong|location)/.test(h));
+      const formIdx = headerNorm.findIndex((h) => /(hinh thuc|format)/.test(h));
+      const prioIdx = headerNorm.findIndex((h) => /(priority|uu tien)/.test(h));
+      const catIdx = headerNorm.findIndex((h) => /(category|danh muc|loai)/.test(h));
+      const noteIdx = headerNorm.findIndex((h) => /(note|ghi chu|description)/.test(h));
+      if (titleIdx === -1) titleIdx = 0;
+
+      const isExamSheet = headerNorm.some((h) => /(mon thi|ngay thi|gio thi|phong thi|ma hp|hoc phan|ten mon)/.test(h));
+      const results = [];
+
+      for (let r = headerRowIdx + 1; r < rows.length; r += 1) {
+        const row = rows[r].map((c) => String(c || "").trim());
+        const rawJoined = row.filter(Boolean).join(" | ").trim();
+        if (!rawJoined || isBoilerplateHeaderLine(rawJoined, ignoreFileName)) continue;
+
+        let title = (row[titleIdx] || "").trim();
+        const dateCell = dateIdx >= 0 ? row[dateIdx] || "" : rawJoined;
+        const timeCell = timeIdx >= 0 ? row[timeIdx] || "" : rawJoined;
+        const sessionCell = sessionIdx >= 0 ? row[sessionIdx] || "" : "";
+        const { date, periodHint } = extractDateFromSegment(dateCell);
+        const { time, rangeNote } = extractTimeFromSegment(timeCell, sessionCell || periodHint);
+        const cleanTitle = cleanExtractedTitle(title);
+
+        if (
+          !cleanTitle ||
+          !hasMeaningfulSubjectTitle(cleanTitle, ignoreFileName) ||
+          isBoilerplateHeaderLine(cleanTitle, ignoreFileName) ||
+          !date
+        ) {
+          continue;
+        }
+
+        const extraNotes = [];
+        if (codeIdx >= 0 && row[codeIdx]) extraNotes.push(`Mã HP: ${row[codeIdx].toUpperCase()}`);
+        if (sessionCell) extraNotes.push(`Buổi: ${sessionCell}`);
+        if (roomIdx >= 0 && row[roomIdx]) extraNotes.push(`Phòng: ${row[roomIdx]}`);
+        if (formIdx >= 0 && row[formIdx]) extraNotes.push(row[formIdx]);
+        if (noteIdx >= 0 && row[noteIdx]) extraNotes.push(row[noteIdx]);
+        if (rangeNote) extraNotes.push(rangeNote);
+
+        const inferred = inferPriorityAndCategory(`${cleanTitle} ${extraNotes.join(" ")}`, isExamSheet);
+        let priority = inferred.priority;
+        let category = inferred.category;
+        if (prioIdx >= 0 && row[prioIdx]) {
+          const pv = normalizeTitleKey(row[prioIdx]);
+          if (/high|cao|khan|gap/.test(pv)) priority = "high";
+          else if (/low|thap/.test(pv)) priority = "low";
+          else if (/medium|trung binh/.test(pv)) priority = "medium";
+        }
+        if (catIdx >= 0 && row[catIdx]) {
+          category = inferPriorityAndCategory(row[catIdx]).category;
+        }
+
+        const prefix =
+          isExamSheet && !/^(?:thi(?=\s|$|:)|kiểm tra|làm bài)/i.test(cleanTitle)
+            ? "Thi môn: "
+            : "";
+
+        results.push({
+          title: `${prefix}${cleanTitle}`,
+          date,
+          time: time || "",
+          priority,
+          category,
+          notes: Array.from(new Set(extraNotes.filter(Boolean))).join(" · ")
+        });
+      }
+      return results;
+    };
+
+    const parseStructuredCSV = (rawText, ext, fallbackYMD, opts = {}) => {
+      const lines = String(rawText || "")
+        .replace(/^\uFEFF/, "")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (!lines.length) return [];
+
+      const delimiter = ext === "tsv" || lines[0].includes("\t") ? "\t" : lines[0].includes(";") ? ";" : ",";
+      const rows = lines.map((line) => splitDelimitedRow(line, delimiter));
+      return parseStructuredTableRows(rows, fallbackYMD, { strictNoDefaultToday: opts.strictNoDefaultToday !== false });
+    };
+
+    const parseIcsDateTime = (rawVal) => {
+      const clean = String(rawVal || "").trim();
+      const m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(?:\d{2})?(Z)?)?/i);
+      if (!m) return { date: null, time: "" };
+      const y = Number(m[1]);
+      const mo = Number(m[2]);
+      const d = Number(m[3]);
+      if (m[6] && m[6].toUpperCase() === "Z" && m[4] !== undefined && m[5] !== undefined) {
+        const dt = new Date(Date.UTC(y, mo - 1, d, Number(m[4]), Number(m[5]), 0));
+        if (Number.isNaN(dt.getTime())) return { date: null, time: "" };
+        return {
+          date: formatDateYMD(dt),
+          time: `${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`
+        };
+      }
+      const valid = makeValidYMD(y, mo, d);
+      if (!valid) return { date: null, time: "" };
+      const timeStr = m[4] && m[5] ? `${m[4]}:${m[5]}` : "";
+      return { date: valid, time: timeStr };
+    };
+
+    const parseICS = (rawText) => {
+      const unfolded = String(rawText || "").replace(/\r?\n[ \t]/g, "");
+      const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+      const results = [];
+      blocks.forEach((blk) => {
+        const chunk = blk.split(/END:VEVENT/i)[0] || "";
+        const getField = (name) => {
+          const m = chunk.match(new RegExp(`^${name}(?:;[^:]*)?:(.+)$`, "im"));
+          return m
+            ? m[1]
+                .replace(/\\n/gi, " ")
+                .replace(/\\,/g, ",")
+                .replace(/\\;/g, ";")
+                .replace(/\\\\/g, "\\")
+                .trim()
+                .normalize("NFC")
+            : "";
+        };
+        const title = getField("SUMMARY");
+        const dtStart = getField("DTSTART");
+        const dtEnd = getField("DTEND");
+        const loc = getField("LOCATION");
+        const desc = getField("DESCRIPTION");
+        if (!title) return;
+
+        const startParsed = parseIcsDateTime(dtStart);
+        if (!startParsed.date) return;
+        const endParsed = parseIcsDateTime(dtEnd);
+        const rangeNote =
+          startParsed.time && endParsed.time && startParsed.date === endParsed.date
+            ? `${startParsed.time} - ${endParsed.time}`
+            : "";
+        const { priority, category } = inferPriorityAndCategory(`${title} ${desc}`);
+        results.push({
+          title,
+          date: startParsed.date,
+          time: startParsed.time,
+          priority,
+          category,
+          notes: [loc, rangeNote, desc].filter(Boolean).join(" · ")
+        });
+      });
+      return results;
+    };
+
+    const parseStructuredJSON = (rawText, fallbackYMD) => {
+      const parsed = JSON.parse(rawText);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.tasks)
+          ? parsed.tasks
+          : Array.isArray(parsed?.events)
+            ? parsed.events
+            : Array.isArray(parsed?.items)
+              ? parsed.items
+              : [];
+      const results = [];
+      list.forEach((item) => {
+        if (!item || typeof item !== "object") return;
+        const title = String(item.title || item.name || item.summary || item.subject || "").trim();
+        if (!title) return;
+        const rawDate = String(item.date || item.day || item.startDate || "").trim();
+        const extractedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? rawDate
+          : extractDateFromSegment(rawDate).date || fallbackYMD || getTodayYMD();
+        const rawTime = String(item.time || item.startTime || "").trim();
+        const timeStr = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : extractTimeFromSegment(rawTime).time || "";
+        const inferred = inferPriorityAndCategory(`${title} ${item.notes || ""}`);
+        results.push({
+          title,
+          date: extractedDate,
+          time: timeStr,
+          priority: ["high", "medium", "low"].includes(item.priority) ? item.priority : inferred.priority,
+          category: ["study", "project", "english", "work", "personal"].includes(item.category)
+            ? item.category
+            : inferred.category,
+          notes: String(item.notes || item.description || item.location || "").trim()
+        });
+      });
+      return results;
+    };
+
+    const fillFormFromDetectedItem = (item, showFeedback = true) => {
+      if (!item) return;
+      titleInput.value = item.title || "";
+      dateInput.value = item.date || getTodayYMD();
+      timeInput.value = item.time || "";
+      prioritySelect.value = item.priority || "medium";
+      categorySelect.value = item.category || "personal";
+      horizonSelect.value = inferHorizonFromDate(dateInput.value);
+      notesInput.value = item.notes || "";
+      if (showFeedback) {
+        setFeedback(t("import.filledOneMsg"));
+      }
+    };
+
+    const getMatchIdentity = (title, notes = "") => {
+      const strippedCore = String(title || "")
+        .replace(/^(?:thi\s*môn|thi\s*mon|exam)\s*:\s*/i, "")
+        .trim();
+      const coreTitle = normalizeTitleKey(strippedCore);
+      const combined = `${title || ""} ${notes || ""}`;
+      const codeLabeled = combined.match(/Mã\s*HP\s*:\s*([A-Za-z0-9._-]{3,16})/i);
+      const codeToken = codeLabeled
+        ? codeLabeled[1].toUpperCase()
+        : (combined.match(/\b([A-Z]{2,6}[-]?\d{2,5}[A-Z]?)\b/) || [])[1]?.toUpperCase() || "";
+      const roomMatch = String(notes || "").match(/(?:phòng(?:\s*thi|\s*học)?|p\.|room)\s*[:.]?\s*([A-Za-zÀ-ỹ0-9.\-/_]+(?:\s+[A-Za-zÀ-ỹ0-9.\-/_]+){0,2})/i);
+      const roomKey = roomMatch ? normalizeTitleKey(roomMatch[1]) : "";
+      return { coreTitle, courseCode: codeToken, roomKey };
+    };
+
+    const findMatchingExistingTask = (title, notes = "") => {
+      const { coreTitle, courseCode } = getMatchIdentity(title, notes);
+      if (!coreTitle && !courseCode) return null;
+
+      return tasks.find((x) => {
+        const existingId = getMatchIdentity(x.title, x.notes);
+        if (coreTitle && existingId.coreTitle && existingId.coreTitle === coreTitle) {
+          return true;
+        }
+        if (
+          courseCode &&
+          existingId.courseCode &&
+          courseCode === existingId.courseCode &&
+          (!coreTitle || !existingId.coreTitle || existingId.coreTitle.includes(coreTitle) || coreTitle.includes(existingId.coreTitle))
+        ) {
+          return true;
+        }
+        return false;
+      }) || null;
+    };
+
+    const normalizeTimeInputTo24h = (str) => {
+      const { time } = extractTimeFromSegment(String(str || "").trim());
+      if (time) return time;
+      const simple = String(str || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (simple) {
+        const hh = Number(simple[1]);
+        const mm = Number(simple[2]);
+        if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+          return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+        }
+      }
+      return "";
+    };
+
+    const renderImportPreview = (sourceLabel, exactDupSkipped = 0) => {
+      if (!smartImportPreview || !smartImportItemsEl || !smartImportSummary) return;
+      const updateCount = stagedImportItems.filter((x) => x.matchedId).length;
+      const addCount = stagedImportItems.length - updateCount;
+      if (currentLang === "en") {
+        smartImportSummary.textContent =
+          `Detected ${stagedImportItems.length} task(s) from "${sourceLabel}" (${addCount} new · ${updateCount} update` +
+          (exactDupSkipped ? ` · ${exactDupSkipped} exact dup skipped)` : ")");
+      } else {
+        smartImportSummary.textContent =
+          `Nhận diện ${stagedImportItems.length} việc từ "${sourceLabel}" (${addCount} mới · ${updateCount} cập nhật` +
+          (exactDupSkipped ? ` · bỏ qua ${exactDupSkipped} trùng)` : ")");
+      }
+
+      smartImportItemsEl.innerHTML = "";
+      stagedImportItems.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "import-item-row";
+
+        const top = document.createElement("div");
+        top.className = "import-item-top";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "import-item-check";
+        cb.checked = item.selected !== false;
+        cb.setAttribute("aria-label", item.title || "Chọn mục");
+        cb.addEventListener("change", () => {
+          item.selected = cb.checked;
+        });
+
+        const titleInp = document.createElement("input");
+        titleInp.type = "text";
+        titleInp.className = "import-item-title-input";
+        titleInp.value = item.title;
+        titleInp.addEventListener("input", () => {
+          item.title = titleInp.value;
+        });
+
+        const modeBadge = document.createElement("span");
+        modeBadge.className = `import-mode-badge ${item.matchedId ? "is-update" : ""}`;
+        modeBadge.textContent = item.matchedId ? t("import.modeUpdate") : t("import.modeAdd");
+
+        top.appendChild(cb);
+        top.appendChild(titleInp);
+        top.appendChild(modeBadge);
+
+        const meta = document.createElement("div");
+        meta.className = "import-item-meta";
+
+        const dmyInp = document.createElement("input");
+        dmyInp.type = "text";
+        dmyInp.className = "import-item-dmy-input";
+        dmyInp.value = formatYMDToDMY(item.date);
+        dmyInp.placeholder = "dd/mm/yyyy";
+        dmyInp.title = "Định dạng DD/MM/YYYY";
+        dmyInp.setAttribute("aria-label", "Ngày DD/MM/YYYY");
+
+        const hmInp = document.createElement("input");
+        hmInp.type = "text";
+        hmInp.className = "import-item-hm-input";
+        hmInp.value = item.time || "";
+        hmInp.placeholder = "HH:mm";
+        hmInp.title = "Giờ 24h (HH:mm)";
+        hmInp.setAttribute("aria-label", "Giờ 24h");
+
+        const periodPill = document.createElement("span");
+        periodPill.className = "import-item-period-pill";
+        const refreshPeriodPill = () => {
+          const label = formatTimePeriodLabel(item.time);
+          periodPill.textContent = label || (currentLang === "en" ? "No hour" : "Không ghi giờ");
+        };
+        refreshPeriodPill();
+
+        dmyInp.addEventListener("change", () => {
+          const parsedYmd = parseStrictDMYInput(dmyInp.value);
+          if (parsedYmd) {
+            item.date = parsedYmd;
+            dmyInp.value = formatYMDToDMY(parsedYmd);
+          } else {
+            dmyInp.value = formatYMDToDMY(item.date);
+          }
+        });
+
+        hmInp.addEventListener("change", () => {
+          const cleanTime = normalizeTimeInputTo24h(hmInp.value);
+          item.time = cleanTime;
+          hmInp.value = cleanTime;
+          refreshPeriodPill();
+        });
+
+        const fillBtn = document.createElement("button");
+        fillBtn.type = "button";
+        fillBtn.className = "import-fill-one-btn";
+        fillBtn.textContent = t("import.fillOne");
+        fillBtn.addEventListener("click", () => {
+          editingId = item.matchedId || null;
+          fillFormFromDetectedItem(stagedImportItems[idx], true);
+          titleInput.focus();
+        });
+
+        meta.appendChild(dmyInp);
+        meta.appendChild(hmInp);
+        meta.appendChild(periodPill);
+        meta.appendChild(fillBtn);
+
+        row.appendChild(top);
+        row.appendChild(meta);
+
+        if (item.notes || item.updateDiff) {
+          const noteInput = document.createElement("input");
+          noteInput.type = "text";
+          noteInput.className = "import-item-note-input";
+          noteInput.value = item.notes || "";
+          noteInput.placeholder = currentLang === "en" ? "Room, format, notes..." : "Phòng thi, buổi, ghi chú...";
+          noteInput.addEventListener("input", () => {
+            item.notes = noteInput.value;
+          });
+          row.appendChild(noteInput);
+
+          if (item.updateDiff) {
+            const diffEl = document.createElement("small");
+            diffEl.className = "import-item-diff-note";
+            diffEl.textContent = item.updateDiff;
+            row.appendChild(diffEl);
+          }
+        }
+
+        smartImportItemsEl.appendChild(row);
+      });
+
+      smartImportPreview.hidden = false;
+    };
+
+    const processSchedulePayload = (detected, sourceLabel) => {
+      const seen = new Set();
+      const cleaned = [];
+      let exactDupCount = 0;
+
+      (detected || []).forEach((rawItem) => {
+        const title = String(rawItem?.title || "").trim();
+        const cleanDate = String(rawItem?.date || "").trim();
+        const timeStr = String(rawItem?.time || "").trim();
+        const notesStr = String(rawItem?.notes || "").trim();
+
+        // Reject missing valid title, filename noise, or missing real YYYY-MM-DD date
+        if (
+          !title ||
+          !hasMeaningfulSubjectTitle(title, lastUploadedFileName) ||
+          isBoilerplateHeaderLine(title, lastUploadedFileName) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)
+        ) {
+          return;
+        }
+
+        const identity = getMatchIdentity(title, notesStr);
+        const batchKey = `${cleanDate}|${timeStr}|${identity.coreTitle}`;
+        if (seen.has(batchKey)) {
+          exactDupCount += 1;
+          return;
+        }
+        seen.add(batchKey);
+
+        const existingMatch = findMatchingExistingTask(title, notesStr);
+        if (existingMatch) {
+          const exNotesNorm = normalizeTitleKey(existingMatch.notes || "");
+          const newNotesNorm = normalizeTitleKey(notesStr);
+          const sameDate = existingMatch.date === cleanDate;
+          const sameTime = (existingMatch.time || "") === timeStr;
+          const sameNotes = exNotesNorm === newNotesNorm || (!newNotesNorm && Boolean(exNotesNorm));
+
+          // Exact duplicate -> skip completely!
+          if (sameDate && sameTime && sameNotes) {
+            exactDupCount += 1;
+            return;
+          }
+
+          const diffParts = [];
+          if (!sameDate) diffParts.push(`${formatYMDToDMY(existingMatch.date)} → ${formatYMDToDMY(cleanDate)}`);
+          if (!sameTime) diffParts.push(`${existingMatch.time || "--:--"} → ${timeStr || "--:--"}`);
+          if (!sameNotes && notesStr) diffParts.push(`Ghi chú mới: ${notesStr}`);
+
+          cleaned.push({
+            title,
+            date: cleanDate,
+            time: timeStr,
+            priority: rawItem.priority || existingMatch.priority || "medium",
+            category: rawItem.category || existingMatch.category || "personal",
+            notes: notesStr || existingMatch.notes || "",
+            matchedId: existingMatch.id,
+            updateDiff: diffParts.length ? `Cập nhật từ bản cũ (${diffParts.join(" · ")})` : "",
+            selected: true
+          });
+          return;
+        }
+
+        cleaned.push({
+          title,
+          date: cleanDate,
+          time: timeStr,
+          priority: rawItem.priority || "medium",
+          category: rawItem.category || "personal",
+          notes: notesStr,
+          matchedId: null,
+          updateDiff: "",
+          selected: true
+        });
+      });
+
+      stagedImportItems = cleaned;
+      if (!stagedImportItems.length) {
+        if (smartImportPreview) smartImportPreview.hidden = true;
+        if (exactDupCount > 0) {
+          setImportStatus(t("import.allDupSkipped").replace("{dup}", String(exactDupCount)), false);
+          return;
+        }
+        if (importOcrRawWrap && importOcrRawText && importOcrRawText.value.trim()) {
+          importOcrRawWrap.open = true;
+        }
+        setImportStatus(t("import.emptyErr"), true);
+        return;
+      }
+
+      setImportStatus("");
+      renderImportPreview(sourceLabel || "Tệp", exactDupCount);
+
+      // Automatically pre-fill form with the first item
+      if (!editingId) {
+        fillFormFromDetectedItem(stagedImportItems[0], stagedImportItems.length === 1);
+      }
+    };
+
     const handleImportedFile = async (file) => {
       if (!file) return;
-      const name = file.name || "";
+      const name = file.name || "Tệp";
+      lastUploadedFileName = name;
       const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
       const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
       const fallback = dateInput.value || selectedDateStr || getTodayYMD();
 
-      if (!isImage && importImageThumbBox) {
-        importImageThumbBox.hidden = true;
-      }
+      const showRawExtractedBox = (rawText, metaInfo, thumbUrl = "") => {
+        if (importImageThumbBox) {
+          importImageThumbBox.hidden = false;
+        }
+        if (importImageThumb) {
+          if (isImage && thumbUrl) {
+            importImageThumb.src = thumbUrl;
+            importImageThumb.hidden = false;
+          } else {
+            importImageThumb.removeAttribute("src");
+            importImageThumb.hidden = true;
+          }
+        }
+        if (importImageInfo) {
+          importImageInfo.textContent = metaInfo;
+        }
+        if (importOcrRawText) {
+          importOcrRawText.value = rawText || "";
+        }
+        if (importOcrRawWrap) {
+          importOcrRawWrap.open = true;
+        }
+      };
 
       try {
         let detected = [];
+        let rawExtracted = "";
+
         if (ext === "ics") {
-          detected = parseICS(await file.text(), fallback);
+          rawExtracted = await readFileAsUtf8(file);
+          showRawExtractedBox(rawExtracted, `${name} · ICS (${rawExtracted.length.toLocaleString()} ký tự)`);
+          detected = parseICS(rawExtracted);
         } else if (ext === "json") {
-          detected = parseStructuredJSON(await file.text(), fallback);
-        } else if (ext === "csv" || ext === "tsv") {
-          detected = parseStructuredCSV(await file.text(), ext, fallback);
+          rawExtracted = await readFileAsUtf8(file);
+          showRawExtractedBox(rawExtracted, `${name} · JSON (${rawExtracted.length.toLocaleString()} ký tự)`);
+          detected = parseStructuredJSON(rawExtracted, fallback);
         } else {
           const extracted = await extractTextFromSourceFile(file, {
             ocrLangs: ["vie", "eng"],
             onProgress: (msg, pct) => setOcrProgress(true, msg, pct)
           });
 
-          if (extracted.isPdf && !extracted.text) {
+          rawExtracted = String(extracted.text || "").normalize("NFC");
+          const metaLabel = extracted.isImage
+            ? `${name || "Ảnh dán"} (${extracted.natW}×${extracted.natH}px · ${rawExtracted.length.toLocaleString()} ký tự)`
+            : `${name} · ${ext ? ext.toUpperCase() : "TXT"} (${rawExtracted.length.toLocaleString()} ký tự)`;
+          showRawExtractedBox(rawExtracted, metaLabel, extracted.thumbDataUrl || "");
+
+          if (extracted.isPdf && !rawExtracted.trim()) {
             setImportStatus(t("import.pdfScannedErr"), true);
             return;
           }
 
-          if (extracted.isImage) {
-            if (importImageThumbBox && importImageThumb && extracted.thumbDataUrl) {
-              importImageThumb.src = extracted.thumbDataUrl;
-              importImageThumbBox.hidden = false;
-              if (importImageInfo) {
-                importImageInfo.textContent = `${name || "Ảnh dán"} (${extracted.natW}×${extracted.natH}px)`;
-              }
-            }
-            if (importOcrRawText) importOcrRawText.value = extracted.text || "";
-            if (ext === "xlsx") {
-              detected = parseStructuredCSV(extracted.text, "tsv", fallback);
-            } else {
-              detected = parseNaturalScheduleText(extracted.text, fallback);
-            }
-            if (importOcrRawWrap) importOcrRawWrap.open = !detected.length;
-          } else if (ext === "xlsx") {
-            detected = parseStructuredCSV(extracted.text, "tsv", fallback);
+          if (extracted.isSpreadsheet && Array.isArray(extracted.rows)) {
+            detected = parseStructuredTableRows(extracted.rows, fallback, {
+              strictNoDefaultToday: true,
+              ignoreFileName: name
+            });
           } else {
-            detected = parseNaturalScheduleText(extracted.text, fallback);
+            detected = parseNaturalScheduleText(rawExtracted, fallback, {
+              strictNoDefaultToday: true,
+              ignoreFileName: name
+            });
           }
         }
 
         processSchedulePayload(detected, name || (isImage ? "Ảnh chụp" : "Tệp"));
       } catch (err) {
-        if (isImage || (err && err.isOcrLoadError)) {
-          setImportStatus(t("import.ocrOfflineErr"), true);
+        console.error("[SmartImport]", err);
+        if (err && err.isOcrLoadError) {
+          const detail = err.message || "OCR error";
+          setImportStatus(t("import.ocrOfflineErr").replace("{detail}", detail), true);
+        } else if (isImage) {
+          const detail = (err && err.message) ? err.message : "";
+          setImportStatus(detail ? `Lỗi nhận diện ảnh: ${detail}` : t("import.emptyErr"), true);
         } else {
-          setImportStatus(t("import.emptyErr"), true);
+          const detail = (err && err.message) ? err.message : "";
+          setImportStatus(detail ? `Không đọc được tệp (${detail})` : t("import.emptyErr"), true);
         }
       } finally {
         setOcrProgress(false);
@@ -3117,8 +5075,11 @@
       ocrReparseBtn.addEventListener("click", () => {
         const raw = importOcrRawText.value.trim();
         const fallback = dateInput.value || selectedDateStr || getTodayYMD();
-        const detected = parseNaturalScheduleText(raw, fallback);
-        processSchedulePayload(detected, currentLang === "en" ? "Edited OCR text" : "Chữ đã sửa từ ảnh");
+        const detected = parseNaturalScheduleText(raw, fallback, {
+          strictNoDefaultToday: true,
+          ignoreFileName: lastUploadedFileName
+        });
+        processSchedulePayload(detected, currentLang === "en" ? "Edited raw text" : "Chữ đã sửa từ ảnh / tệp");
       });
     }
 
@@ -3203,9 +5164,10 @@
 
     if (taskPasteParseBtn && taskPasteRaw) {
       taskPasteParseBtn.addEventListener("click", () => {
+        lastUploadedFileName = "";
         const raw = taskPasteRaw.value.trim();
         const fallback = dateInput.value || selectedDateStr || getTodayYMD();
-        const detected = parseNaturalScheduleText(raw, fallback);
+        const detected = parseNaturalScheduleText(raw, fallback, { strictNoDefaultToday: true, ignoreFileName: "" });
         processSchedulePayload(detected, currentLang === "en" ? "Pasted text" : "Văn bản dán");
       });
     }
@@ -3213,6 +5175,7 @@
     if (smartImportClearBtn) {
       smartImportClearBtn.addEventListener("click", () => {
         stagedImportItems = [];
+        lastUploadedFileName = "";
         if (smartImportPreview) smartImportPreview.hidden = true;
         if (importImageThumbBox) importImageThumbBox.hidden = true;
         setImportStatus("");
@@ -3221,7 +5184,9 @@
 
     if (smartImportApplyBtn) {
       smartImportApplyBtn.addEventListener("click", () => {
-        const chosen = stagedImportItems.filter((item) => item.selected !== false && item.title.trim());
+        const chosen = stagedImportItems.filter(
+          (item) => item.selected !== false && hasMeaningfulSubjectTitle(item.title, lastUploadedFileName) && /^\d{4}-\d{2}-\d{2}$/.test(item.date || "")
+        );
         if (!chosen.length) {
           setImportStatus(t("import.emptyErr"), true);
           return;
@@ -3230,7 +5195,7 @@
         let addedCount = 0;
         let updatedCount = 0;
         chosen.forEach((item, idx) => {
-          const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : getTodayYMD();
+          const cleanDate = item.date;
           const payload = {
             title: item.title.trim(),
             date: cleanDate,
@@ -3241,12 +5206,12 @@
             notes: item.notes || ""
           };
 
-          const targetId =
-            item.matchedId ||
-            tasks.find((x) => x.date === cleanDate && normalizeTitleKey(x.title) === normalizeTitleKey(payload.title))?.id;
+          const existingMatch = item.matchedId
+            ? tasks.find((x) => x.id === item.matchedId)
+            : findMatchingExistingTask(payload.title, payload.notes);
 
-          if (targetId) {
-            tasks = tasks.map((x) => (x.id === targetId ? { ...x, ...payload } : x));
+          if (existingMatch) {
+            tasks = tasks.map((x) => (x.id === existingMatch.id ? { ...x, ...payload } : x));
             updatedCount += 1;
           } else {
             tasks.unshift({
@@ -3433,7 +5398,7 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          const text = await file.text();
+          const text = await readFileAsUtf8(file);
           const data = JSON.parse(text);
           if (!Array.isArray(data)) throw new Error("Invalid format");
           const valid = data
@@ -3465,6 +5430,11 @@
     loadFocus();
     dateInput.value = selectedDateStr;
     horizonSelect.value = inferHorizonFromDate(selectedDateStr);
+    updateFormDateTimeHints();
+    if (dateInput) dateInput.addEventListener("input", updateFormDateTimeHints);
+    if (dateInput) dateInput.addEventListener("change", updateFormDateTimeHints);
+    if (timeInput) timeInput.addEventListener("input", updateFormDateTimeHints);
+    if (timeInput) timeInput.addEventListener("change", updateFormDateTimeHints);
     renderAll();
 
     onLanguageChangedCallbacks.push(() => {
@@ -3474,6 +5444,7 @@
       if (submitBtn) {
         submitBtn.textContent = editingId ? t("planner.updateBtn") : t("planner.addBtn");
       }
+      updateFormDateTimeHints();
       renderAll();
     });
   }
@@ -4653,46 +6624,332 @@
     const hasViChars = (text) =>
       /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text || "");
 
-    const splitTranslateChunks = (text, maxChars = 380) => {
-      const cleaned = String(text || "").replace(/\r\n/g, "\n").trim();
+    const normalizeInputForTranslate = (text) =>
+      String(text || "")
+        .replace(/\r\n/g, "\n")
+        // Join hyphenated words broken across lines in OCR/PDF scans
+        .replace(/([A-Za-z])-\n([A-Za-z])/g, "$1$2")
+        .trim();
+
+    const splitTranslateChunks = (text, maxChars = 900) => {
+      const cleaned = normalizeInputForTranslate(text);
       if (!cleaned) return [];
-      const paragraphs = cleaned.split(/\n+/);
+      // Preserve intentional paragraph breaks (\n\n) while joining soft single wraps in paragraphs
+      const rawParas = cleaned.split(/\n{2,}/);
       const chunks = [];
-      paragraphs.forEach((p, idx) => {
-        let rest = p.trim();
-        if (!rest) return;
-        while (rest.length > maxChars) {
-          let cut = rest.lastIndexOf(". ", maxChars);
-          if (cut < 80) cut = rest.lastIndexOf(" ", maxChars);
-          if (cut < 40) cut = maxChars;
-          chunks.push({ text: rest.slice(0, cut + 1).trim(), newPara: false });
-          rest = rest.slice(cut + 1).trim();
+      rawParas.forEach((rawP, pIdx) => {
+        const p = rawP.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
+        if (!p) return;
+        if (p.length <= maxChars) {
+          chunks.push({ text: p, newPara: pIdx < rawParas.length - 1 });
+          return;
         }
-        if (rest) chunks.push({ text: rest, newPara: idx < paragraphs.length - 1 });
+        const sentences = p.match(/[^.!?]+(?:[.!?]+["')\]]*|$)/g) || [p];
+        let buf = "";
+        sentences.forEach((sent) => {
+          const s = sent.trim();
+          if (!s) return;
+          if (s.length > maxChars) {
+            if (buf) {
+              chunks.push({ text: buf, newPara: false });
+              buf = "";
+            }
+            let rest = s;
+            while (rest.length > maxChars) {
+              let cut = rest.lastIndexOf(", ", maxChars);
+              if (cut < 120) cut = rest.lastIndexOf(" ", maxChars);
+              if (cut < 60) cut = maxChars;
+              chunks.push({ text: rest.slice(0, cut + 1).trim(), newPara: false });
+              rest = rest.slice(cut + 1).trim();
+            }
+            if (rest) buf = rest;
+          } else if (`${buf} ${s}`.trim().length > maxChars) {
+            if (buf) chunks.push({ text: buf, newPara: false });
+            buf = s;
+          } else {
+            buf = buf ? `${buf} ${s}` : s;
+          }
+        });
+        if (buf) chunks.push({ text: buf, newPara: pIdx < rawParas.length - 1 });
       });
       return chunks;
     };
 
-    const renderMatches = (matches) => {
+    const translatePosViMap = {
+      noun: "Danh từ (n)",
+      verb: "Động từ (v)",
+      adjective: "Tính từ (adj)",
+      adverb: "Trạng từ (adv)",
+      preposition: "Giới từ (prep)",
+      conjunction: "Liên từ (conj)",
+      pronoun: "Đại từ (pron)",
+      exclamation: "Thán từ",
+      interjection: "Thán từ"
+    };
+
+    const parseGoogleTranslatePayload = (data) => {
+      let text = "";
+      let phonetic = "";
+      if (Array.isArray(data?.[0])) {
+        data[0].forEach((part) => {
+          if (Array.isArray(part) && typeof part[0] === "string") {
+            text += part[0];
+          } else if (Array.isArray(part) && !part[0] && typeof part[3] === "string" && !phonetic) {
+            phonetic = part[3].trim();
+          }
+        });
+      }
+
+      const dictEntries = [];
+      const matches = [];
+      if (Array.isArray(data?.[1])) {
+        data[1].forEach((group) => {
+          if (!Array.isArray(group)) return;
+          const pos = String(group[0] || "").trim();
+          const terms = Array.isArray(group[1]) ? group[1].map((x) => String(x || "").trim()).filter(Boolean) : [];
+          if (terms.length) {
+            dictEntries.push({ pos, terms: terms.slice(0, 6) });
+            matches.push(...terms);
+          }
+        });
+      }
+
+      const definitions = [];
+      if (Array.isArray(data?.[12])) {
+        data[12].forEach((dGroup) => {
+          const pos = String(dGroup?.[0] || "").trim();
+          const defs = Array.isArray(dGroup?.[1]) ? dGroup[1] : [];
+          defs.slice(0, 2).forEach((item) => {
+            if (item?.[0]) {
+              definitions.push({
+                pos,
+                definition: String(item[0]).trim(),
+                example: item[2] ? String(item[2]).trim() : ""
+              });
+            }
+          });
+        });
+      }
+
+      const examples = [];
+      if (Array.isArray(data?.[13]?.[0])) {
+        data[13][0].slice(0, 2).forEach((ex) => {
+          if (ex?.[0]) {
+            examples.push(String(ex[0]).replace(/<\/?b>/gi, "").trim());
+          }
+        });
+      }
+
+      return {
+        text: text.trim(),
+        detectedLang: typeof data?.[2] === "string" ? data[2] : "",
+        phonetic,
+        dictEntries,
+        definitions,
+        examples,
+        matches: Array.from(new Set(matches)).slice(0, 8)
+      };
+    };
+
+    const fetchGoogleChunk = async (chunkText, sl, tl) => {
+      const url =
+        `https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex` +
+        `&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}` +
+        `&dt=t&dt=bd&dt=rm&dt=md&dt=ex&q=${encodeURIComponent(chunkText)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const parsed = parseGoogleTranslatePayload(json);
+      if (!parsed.text) throw new Error("Empty translation");
+      return parsed;
+    };
+
+    const fetchEnglishDictionaryEnrich = async (word) => {
+      const clean = String(word || "").trim().toLowerCase();
+      if (!clean || clean.split(/\s+/).length > 2 || !/^[a-z\s'-]+$/i.test(clean)) return null;
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+        if (!res.ok) return null;
+        const arr = await res.json();
+        const entry = Array.isArray(arr) ? arr[0] : null;
+        if (!entry) return null;
+        let ipa = entry.phonetic || "";
+        let audioUrl = "";
+        if (Array.isArray(entry.phonetics)) {
+          const withAudio = entry.phonetics.find((p) => p?.audio);
+          const withText = entry.phonetics.find((p) => p?.text);
+          if (!ipa && withText) ipa = withText.text;
+          if (withAudio) audioUrl = withAudio.audio;
+        }
+        const defs = [];
+        if (Array.isArray(entry.meanings)) {
+          entry.meanings.slice(0, 3).forEach((m) => {
+            const firstDef = m.definitions?.[0];
+            if (firstDef?.definition) {
+              defs.push({
+                pos: m.partOfSpeech || "",
+                definition: firstDef.definition,
+                example: firstDef.example || ""
+              });
+            }
+          });
+        }
+        return { ipa, audioUrl, defs };
+      } catch {
+        return null;
+      }
+    };
+
+    const fetchMyMemoryChunk = async (chunkText, sl, tl) => {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunkText)}&langpair=${encodeURIComponent(`${sl}|${tl}`)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
+      const json = await res.json();
+      const mainRaw = String(json?.responseData?.translatedText || "").trim();
+      const mainMatch = Number(json?.responseData?.match || 0);
+      const cleanMatches = Array.isArray(json?.matches)
+        ? json.matches
+            .map((m) => ({
+              text: String(m?.translation || "").trim(),
+              quality: Number(m?.quality || 0),
+              match: Number(m?.match || 0)
+            }))
+            .filter((m) => m.text && !/MYMEMORY WARNING/i.test(m.text))
+            .sort((a, b) => b.quality - a.quality || b.match - a.match)
+        : [];
+
+      let chosen = mainRaw;
+      if (!chosen || /MYMEMORY WARNING/i.test(chosen) || (mainMatch < 0.45 && cleanMatches[0]?.quality >= 70 && cleanMatches[0]?.match >= 0.85)) {
+        chosen = cleanMatches[0]?.text || mainRaw;
+      }
+      if (/MYMEMORY WARNING/i.test(chosen)) chosen = "";
+      return {
+        text: chosen,
+        matches: cleanMatches.map((m) => m.text).slice(0, 6)
+      };
+    };
+
+    const renderRichDictionaryBox = ({
+      provider = "",
+      phonetic = "",
+      audioUrl = "",
+      dictEntries = [],
+      definitions = [],
+      examples = [],
+      matches = []
+    }) => {
       if (!matchesBox) return;
-      const uniq = Array.from(new Set((matches || []).filter(Boolean))).slice(0, 5);
-      if (!uniq.length) {
+      const hasContent =
+        Boolean(phonetic) ||
+        dictEntries.length > 0 ||
+        definitions.length > 0 ||
+        examples.length > 0 ||
+        matches.length > 0;
+
+      if (!hasContent && !provider) {
         matchesBox.hidden = true;
         matchesBox.innerHTML = "";
         return;
       }
-      matchesBox.hidden = false;
+
       matchesBox.innerHTML = "";
-      const lbl = document.createElement("span");
-      lbl.className = "tr-match-label";
-      lbl.textContent = t("tr.matchesLabel");
-      matchesBox.appendChild(lbl);
-      uniq.forEach((m) => {
-        const chip = document.createElement("span");
-        chip.className = "tr-match-chip";
-        chip.textContent = m;
-        matchesBox.appendChild(chip);
-      });
+      matchesBox.hidden = false;
+
+      if (phonetic || provider) {
+        const topBar = document.createElement("div");
+        topBar.className = "tr-dict-top";
+        if (phonetic) {
+          const ipaSpan = document.createElement("span");
+          ipaSpan.className = "tr-phonetic-pill";
+          const cleanIpa = phonetic.startsWith("/") ? phonetic : `/${phonetic}/`;
+          ipaSpan.textContent = cleanIpa;
+          if (audioUrl) {
+            const audioBtn = document.createElement("button");
+            audioBtn.type = "button";
+            audioBtn.className = "btn-ghost-sm";
+            audioBtn.textContent = currentLang === "en" ? "Native Audio" : "Nghe chuẩn";
+            audioBtn.addEventListener("click", () => {
+              const a = new Audio(audioUrl);
+              a.play().catch(() => {});
+            });
+            ipaSpan.appendChild(audioBtn);
+          }
+          topBar.appendChild(ipaSpan);
+        }
+        if (provider) {
+          const badge = document.createElement("span");
+          badge.className = "tr-engine-badge";
+          badge.textContent =
+            provider === "google-neural"
+              ? currentLang === "en"
+                ? "Google Neural Translate"
+                : "Google Neural · Dịch ngữ cảnh"
+              : "MyMemory Fallback";
+          topBar.appendChild(badge);
+        }
+        matchesBox.appendChild(topBar);
+      }
+
+      if (dictEntries.length) {
+        dictEntries.forEach((group) => {
+          const row = document.createElement("div");
+          row.className = "tr-dict-group";
+          if (group.pos) {
+            const posEl = document.createElement("span");
+            posEl.className = "tr-pos-tag";
+            posEl.textContent = currentLang === "vi" ? translatePosViMap[group.pos.toLowerCase()] || group.pos : group.pos;
+            row.appendChild(posEl);
+          }
+          group.terms.forEach((term) => {
+            const chip = document.createElement("span");
+            chip.className = "tr-match-chip";
+            chip.textContent = term;
+            row.appendChild(chip);
+          });
+          matchesBox.appendChild(row);
+        });
+      } else if (matches.length) {
+        const row = document.createElement("div");
+        row.className = "tr-match-chips-row";
+        const lbl = document.createElement("span");
+        lbl.className = "tr-match-label";
+        lbl.textContent = t("tr.matchesLabel");
+        row.appendChild(lbl);
+        Array.from(new Set(matches.filter(Boolean)))
+          .slice(0, 6)
+          .forEach((m) => {
+            const chip = document.createElement("span");
+            chip.className = "tr-match-chip";
+            chip.textContent = m;
+            row.appendChild(chip);
+          });
+        matchesBox.appendChild(row);
+      }
+
+      if (definitions.length || examples.length) {
+        const defsWrap = document.createElement("div");
+        defsWrap.className = "tr-dict-defs";
+        definitions.slice(0, 2).forEach((d) => {
+          const line = document.createElement("div");
+          line.textContent = `${d.pos ? `[${d.pos}] ` : ""}${d.definition}`;
+          defsWrap.appendChild(line);
+          if (d.example) {
+            const exP = document.createElement("p");
+            exP.className = "tr-dict-example";
+            exP.textContent = `Ex: "${d.example}"`;
+            defsWrap.appendChild(exP);
+          }
+        });
+        if (!definitions.some((d) => d.example) && examples.length) {
+          examples.slice(0, 2).forEach((exText) => {
+            const exP = document.createElement("p");
+            exP.className = "tr-dict-example";
+            exP.textContent = `Ex: "${exText}"`;
+            defsWrap.appendChild(exP);
+          });
+        }
+        matchesBox.appendChild(defsWrap);
+      }
     };
 
     const runTranslation = async () => {
@@ -4718,23 +6975,37 @@
 
       translateBtn.disabled = true;
       try {
-        // Prefer same-origin Vercel serverless endpoint when not running static localhost
+        const isShortEnLookup = sl === "en" && raw.split(/\s+/).length <= 2 && /^[a-z\s'-]+$/i.test(raw);
+        const dictPromise = isShortEnLookup ? fetchEnglishDictionaryEnrich(raw) : Promise.resolve(null);
+
+        // Prefer /api/translate when deployed on Vercel
         const isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
         if (!isLocalhost) {
           setTrProgress(true, t("tr.translating").replace("{cur}", "1").replace("{tot}", "1"), 45);
           try {
-            const apiRes = await fetch("/api/translate", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ text: raw, source: sl, target: tl })
-            });
+            const [apiRes, dictExtra] = await Promise.all([
+              fetch("/api/translate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text: raw, source: sl, target: tl })
+              }),
+              dictPromise
+            ]);
             if (apiRes.ok) {
               const data = await apiRes.json();
               if (data?.translation) {
                 lastTranslation = data.translation;
                 outputBox.textContent = lastTranslation;
                 outputBox.classList.remove("is-placeholder");
-                renderMatches(data.matches || []);
+                renderRichDictionaryBox({
+                  provider: data.provider || "google-neural",
+                  phonetic: dictExtra?.ipa || data.phonetic || "",
+                  audioUrl: dictExtra?.audioUrl || "",
+                  dictEntries: data.dictEntries || [],
+                  definitions: dictExtra?.defs?.length ? dictExtra.defs : data.definitions || [],
+                  examples: data.examples || [],
+                  matches: data.matches || []
+                });
                 setTrProgress(true, t("tr.doneMsg"), 100);
                 setTrStatus(t("tr.doneMsg"), false);
                 window.setTimeout(() => setTrProgress(false), 500);
@@ -4742,37 +7013,52 @@
               }
             }
           } catch {
-            // Fall through to CORS-friendly browser API
+            // Fall through to browser Neural Translate
           }
         }
 
-        // Direct CORS GET via MyMemory API in smart chunks
-        const chunks = splitTranslateChunks(raw, 360);
+        // Direct CORS neural translation via Google dict-chrome-ex with sentence-boundary chunks
+        const chunks = splitTranslateChunks(raw, 900);
         const outParts = [];
-        let collectedMatches = [];
+        let firstMeta = null;
+        let usedProvider = "google-neural";
+
         for (let i = 0; i < chunks.length; i += 1) {
           setTrProgress(
             true,
             t("tr.translating").replace("{cur}", String(i + 1)).replace("{tot}", String(chunks.length)),
-            Math.round(((i + 0.4) / chunks.length) * 100)
+            Math.round(((i + 0.45) / chunks.length) * 100)
           );
-          const url =
-            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunks[i].text)}` +
-            `&langpair=${encodeURIComponent(`${sl}|${tl}`)}&de=quockhang.dev@example.com`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error("Upstream failed");
-          const json = await res.json();
-          const trText = String(json?.responseData?.translatedText || "").trim();
-          outParts.push(trText + (chunks[i].newPara ? "\n\n" : " "));
-          if (!collectedMatches.length && Array.isArray(json?.matches)) {
-            collectedMatches = json.matches.map((m) => String(m.translation || "").trim());
+          let resChunk = null;
+          try {
+            resChunk = await fetchGoogleChunk(chunks[i].text, sl, tl);
+          } catch {
+            usedProvider = "mymemory";
+            resChunk = await fetchMyMemoryChunk(chunks[i].text, sl, tl);
           }
+          if (i === 0) firstMeta = resChunk;
+          outParts.push((resChunk?.text || "") + (chunks[i].newPara ? "\n\n" : " "));
         }
 
-        lastTranslation = outParts.join("").replace(/[ \t]+\n/g, "\n").trim();
+        const dictExtra = await dictPromise;
+        lastTranslation = outParts
+          .join("")
+          .replace(/[ \t]+([,.!?;:])/g, "$1")
+          .replace(/[ \t]+\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+
         outputBox.textContent = lastTranslation || t("tr.outputPlaceholder");
         outputBox.classList.toggle("is-placeholder", !lastTranslation);
-        renderMatches(collectedMatches);
+        renderRichDictionaryBox({
+          provider: usedProvider,
+          phonetic: dictExtra?.ipa || firstMeta?.phonetic || "",
+          audioUrl: dictExtra?.audioUrl || "",
+          dictEntries: firstMeta?.dictEntries || [],
+          definitions: dictExtra?.defs?.length ? dictExtra.defs : firstMeta?.definitions || [],
+          examples: firstMeta?.examples || [],
+          matches: firstMeta?.matches || []
+        });
         setTrStatus(t("tr.doneMsg"), false);
       } catch {
         setTrStatus(t("tr.networkErr"), true);
@@ -4786,9 +7072,12 @@
       const clean = String(txt || "").trim();
       if (!clean || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean.slice(0, 600));
-      u.lang = lang === "vi" ? "vi-VN" : "en-US";
-      window.speechSynthesis.speak(u);
+      const parts = splitEnglishIntoChunks(clean);
+      parts.forEach((p) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.lang = lang === "vi" ? "vi-VN" : "en-US";
+        window.speechSynthesis.speak(u);
+      });
     };
 
     const handleTrFile = async (file) => {

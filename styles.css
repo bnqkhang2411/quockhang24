@@ -119,9 +119,9 @@
 }
 
 :root {
-  --font-heading: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Be Vietnam Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-height: 74px;
   --section-padding: 84px;
   --transition-smooth: all 280ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1905,6 +1905,11 @@ select {
   transition: width 0.2s ease;
 }
 
+.import-image-thumb-box[hidden],
+.import-image-thumb-box img[hidden] {
+  display: none;
+}
+
 .import-image-thumb-box {
   display: flex;
   align-items: flex-start;
@@ -1954,9 +1959,9 @@ select {
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.45;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
   resize: vertical;
 }
 
@@ -2165,6 +2170,55 @@ select {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.import-item-dmy-input {
+  width: 110px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.import-item-hm-input {
+  width: 68px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.import-item-period-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ocean);
+}
+
+.import-item-diff-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-amber);
+}
+
+.form-datetime-hint {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ocean);
 }
 
 .import-item-date,
@@ -2971,14 +3025,93 @@ select {
 
 .tr-matches-box {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding-top: 4px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-top: 2px;
+  border-radius: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glass);
 }
 
 .tr-matches-box[hidden] {
   display: none;
+}
+
+.tr-dict-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tr-phonetic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ocean);
+}
+
+.tr-engine-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--color-ocean);
+}
+
+.tr-match-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tr-dict-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tr-pos-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(2, 132, 199, 0.14);
+  color: var(--color-ocean);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tr-dict-defs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-glass);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.tr-dict-example {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--color-sky);
+  font-style: italic;
+  color: var(--text-muted);
 }
 
 .tr-match-label {
@@ -2990,7 +3123,7 @@ select {
 .tr-match-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--bg-card-solid);
+  background: var(--bg-input);
   border: 1px solid var(--border-strong);
   font-size: 12px;
   font-weight: 600;
