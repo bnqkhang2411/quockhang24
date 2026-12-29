@@ -4,9 +4,10 @@
   const PLANNER_STORAGE_KEY_V1 = "quockhang-planner-tasks-v1";
   const PLANNER_STORAGE_KEY = "quockhang-planner-tasks-v2";
   const FOCUS_STORAGE_KEY = "quockhang-planner-focus-v1";
-  const READER_STORAGE_KEY = "quockhang-reader-text-v1";
   const CASHFLOW_STORAGE_KEY = "quockhang-cashflow-v1";
   const CASHFLOW_BUDGET_KEY = "quockhang-cashflow-budget-v1";
+  const SYNC_META_STORAGE_KEY = "quockhang-sync-meta-v1";
+  const DEFAULT_SYNC_ROOM = "quockhang-workspace";
 
   const TRANSLATIONS = {
     vi: {
@@ -14,8 +15,6 @@
       "nav.home": "TRANG CHỦ",
       "nav.planner": "LỊCH BIỂU",
       "nav.cashflow": "DÒNG TIỀN",
-      "nav.reader": "ĐỌC TIẾNG ANH",
-      "nav.translator": "DỊCH THUẬT",
       "nav.about": "GIỚI THIỆU",
       "nav.projects": "DỰ ÁN",
       "nav.services": "CHUYÊN MÔN",
@@ -30,11 +29,10 @@
       "hero.greeting1": "Xin chào,",
       "hero.greeting2": "tôi là",
       "hero.bio":
-        "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và công cụ luyện nghe Tiếng Anh không giới hạn.",
+        "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và theo dõi dòng tiền mỗi ngày.",
       "hero.ctaPlanner": "Mở quyển lịch",
       "hero.ctaToday": "Việc hôm nay",
       "hero.ctaCashflow": "Quản lý dòng tiền",
-      "hero.ctaReader": "Đọc Tiếng Anh",
       "hero.scroll": "CUỘN XUỐNG",
       "planner.eyebrow": "// KHÔNG GIAN CÁ NHÂN HÓA",
       "planner.title": "Quyển Lịch & Thông Báo Hàng Ngày",
@@ -137,7 +135,6 @@
       "dock.calendar": "Lịch",
       "dock.today": "Hôm nay",
       "dock.cashflow": "Dòng tiền",
-      "dock.reader": "Đọc EN",
       "planner.focusBadge": "MỤC TIÊU CÁ NHÂN",
       "planner.editFocus": "Đổi mục tiêu",
       "planner.statToday": "Hôm nay",
@@ -196,65 +193,19 @@
       "planner.importErr": "Tệp JSON không hợp lệ.",
       "planner.empty": "Chưa có lịch biểu nào khớp bộ lọc. Hãy thêm kế hoạch mới ở khung bên cạnh!",
       "planner.focusPrompt": "Nhập mục tiêu cá nhân nổi bật của bạn:",
-      "reader.eyebrow": "// STUDIO LUYỆN NGHE & PHÁT ÂM",
-      "reader.title": "Đọc Văn Bản Tiếng Anh",
-      "reader.subtitle":
-        "Nhập hoặc dán bất kỳ đoạn văn, bài báo hay tài liệu tiếng Anh dài bao nhiêu cũng được — hệ thống tự chia câu thông minh để đọc liên tục không bị ngắt và không giới hạn số từ.",
-      "reader.unlimitedBadge": "KHÔNG GIỚI HẠN SỐ TỪ · UNLIMITED WORDS",
-      "reader.wordsLabel": "Số từ:",
-      "reader.charsLabel": "Ký tự:",
-      "reader.chunksLabel": "Đoạn đọc:",
-      "reader.estLabel": "Thời lượng:",
-      "reader.loadSample": "Tải đoạn mẫu",
-      "reader.uploadBtn": "Tải Ảnh / Tệp để đọc",
-      "reader.pasteBtn": "Dán văn bản",
-      "reader.clearBtn": "Xóa trắng",
-      "reader.ocrLoaded": "Đã nhận diện {words} từ từ \"{name}\" — sẵn sàng bấm Đọc ngay!",
-      "reader.ocrEmpty": "Không đọc được chữ từ tệp/ảnh này — thử ảnh rõ nét hơn hoặc dán trực tiếp.",
-      "reader.ocrOffline": "Không thể tải bộ nhận dạng ảnh OCR (kiểm tra mạng tới cdn.jsdelivr.net hoặc dùng tệp .txt/.docx).",
-      "tr.eyebrow": "// TIỆN ÍCH DỊCH THUẬT THÔNG MINH",
-      "tr.title": "Dịch Từ Ngữ, Ảnh & Tài Liệu",
-      "tr.subtitle":
-        "Dịch chuẩn ngữ cảnh hai chiều Anh ⇄ Việt bằng bộ máy Neural + Từ điển phát âm IPA, loại từ, ví dụ thực tế — hỗ trợ gõ tay, dán văn bản hoặc tải tệp/ảnh chụp.",
-      "tr.pullReaderBtn": "Lấy văn bản từ mục Đọc Tiếng Anh ở trên",
-      "tr.langEn": "Tiếng Anh",
-      "tr.langVi": "Tiếng Việt",
-      "tr.langAuto": "Tự nhận diện (Anh / Việt)",
-      "tr.uploadBtn": "Tải tệp / ảnh để dịch",
-      "tr.sourceLabel": "Nội dung cần dịch",
-      "tr.targetLabel": "Kết quả bản dịch",
-      "tr.speakBtn": "Nghe",
-      "tr.sendReaderBtn": "Đưa lên đọc",
-      "tr.translateBtn": "Dịch ngay",
-      "tr.placeholder": "Nhập từ tiếng Anh, câu, đoạn văn hoặc tải tệp / ảnh lên để dịch sang Tiếng Việt...",
-      "tr.outputPlaceholder": "Bản dịch sẽ hiển thị tại đây...",
-      "tr.emptyErr": "Hãy nhập từ ngữ, đoạn văn hoặc tải tệp/ảnh cần dịch trước.",
-      "tr.translating": "Đang dịch chuẩn ngữ cảnh ({cur}/{tot})...",
-      "tr.doneMsg": "Đã dịch xong văn bản chính xác!",
-      "tr.networkErr": "Không kết nối được máy chủ dịch trực tuyến (kiểm tra kết nối mạng).",
-      "tr.matchesLabel": "Nghĩa theo từ loại & Từ điển:",
-      "reader.inputLabel": "Nhập văn bản tiếng Anh không giới hạn số từ",
-      "reader.placeholder":
-        "Nhập hoặc dán bất kỳ văn bản tiếng Anh nào vào đây — bài luận, tin tức, tài liệu chuyên ngành, truyện ngắn... Không giới hạn số từ!",
-      "reader.voiceLabel": "Giọng đọc Tiếng Anh (Voice)",
-      "reader.rateLabel": "Tốc độ đọc",
-      "reader.pitchLabel": "Cao độ giọng (Pitch)",
-      "reader.playBtn": "Đọc ngay",
-      "reader.playRestartBtn": "Đọc lại từ đầu",
-      "reader.pauseBtn": "Tạm dừng",
-      "reader.resumeBtn": "Tiếp tục",
-      "reader.prevBtn": "Câu trước",
-      "reader.nextBtn": "Câu tiếp",
-      "reader.stopBtn": "Dừng hẳn",
-      "reader.statusReady": "Sẵn sàng đọc",
-      "reader.statusSpeaking": "Đang đọc câu {cur} / {tot}",
-      "reader.statusPaused": "Đang tạm dừng ở câu {cur} / {tot}",
-      "reader.statusDone": "Đã đọc xong toàn bộ văn bản!",
-      "reader.statusEmpty": "Hãy nhập văn bản tiếng Anh trước khi bấm đọc.",
-      "reader.statusUnsupported": "Trình duyệt hiện tại không hỗ trợ Web Speech API.",
-      "reader.stageLabel": "NỘI DUNG ĐANG ĐỌC TRỰC TIẾP",
-      "reader.stageIdle": "Nhập hoặc dán đoạn văn tiếng Anh ở trên và bấm \"Đọc ngay\" để nghe phát âm rõ ràng từng câu.",
-      "reader.pasteDenied": "Trình duyệt không cho đọc clipboard tự động — hãy bấm Ctrl+V vào ô văn bản.",
+      "sync.title": "Đồng bộ Điện thoại ⇄ Laptop",
+      "sync.connecting": "Đang kết nối đồng bộ...",
+      "sync.roomPrefix": "Mã phòng:",
+      "sync.syncNow": "Đồng bộ ngay",
+      "sync.copyPhoneLink": "Copy link ĐT",
+      "sync.statusSynced": "Đã tự động đồng bộ hai chiều · lúc {time}",
+      "sync.statusSyncing": "Đang đồng bộ dữ liệu hai chiều...",
+      "sync.statusLocalOnly": "Đã lưu trên máy này (bật Vercel Cloud Storage để đồng bộ ĐT ⇄ Laptop)",
+      "sync.statusOffline": "Chưa có mạng — tạm lưu trên thiết bị, sẽ tự đồng bộ khi có mạng",
+      "sync.statusError": "Chưa kết nối được máy chủ đồng bộ — dữ liệu vẫn an toàn trên máy",
+      "sync.roomPrompt": "Nhập mã phòng đồng bộ chung giữa Điện thoại và Laptop (viết liền không dấu, ví dụ: quockhang-workspace):",
+      "sync.copiedLink": "Đã sao chép link đồng bộ! Mở link này trên điện thoại để đồng bộ dữ liệu tức thì.",
+      "sync.roomSwitched": "Đã chuyển sang mã phòng \"{room}\" — đang đồng bộ...",
       "about.watermark": "GIỚI THIỆU",
       "about.cardRole": "Sinh viên CNTT & Web Developer",
       "about.stat1": "Dự án cá nhân",
@@ -391,8 +342,6 @@
       "nav.home": "HOME",
       "nav.planner": "CALENDAR",
       "nav.cashflow": "CASH FLOW",
-      "nav.reader": "EN READER",
-      "nav.translator": "TRANSLATE",
       "nav.about": "ABOUT",
       "nav.projects": "PROJECTS",
       "nav.services": "EXPERTISE",
@@ -407,11 +356,10 @@
       "hero.greeting1": "Hello,",
       "hero.greeting2": "I am",
       "hero.bio":
-        "IT Student & Web Developer based in Ho Chi Minh City. Focused on vibrant Ocean Blue Light & Dark UI, an interactive physical desk calendar, and an unlimited English voice reader.",
+        "IT Student & Web Developer based in Ho Chi Minh City. Focused on vibrant Ocean Blue Light & Dark UI, an interactive physical desk calendar, and daily cash flow tracking.",
       "hero.ctaPlanner": "Open Calendar",
       "hero.ctaToday": "Today's Tasks",
       "hero.ctaCashflow": "Cash Flow",
-      "hero.ctaReader": "English Reader",
       "hero.scroll": "SCROLL DOWN",
       "planner.eyebrow": "// PERSONALIZED WORKSPACE",
       "planner.title": "Desk Calendar & Daily Briefing",
@@ -514,7 +462,6 @@
       "dock.calendar": "Calendar",
       "dock.today": "Today",
       "dock.cashflow": "Cash Flow",
-      "dock.reader": "Reader",
       "planner.focusBadge": "PERSONAL GOAL",
       "planner.editFocus": "Edit goal",
       "planner.statToday": "Today",
@@ -573,65 +520,19 @@
       "planner.importErr": "Invalid JSON file.",
       "planner.empty": "No schedule items match this filter yet. Add a plan on the left!",
       "planner.focusPrompt": "Enter your current personal goal:",
-      "reader.eyebrow": "// LISTENING & PRONUNCIATION STUDIO",
-      "reader.title": "English Text-to-Speech Reader",
-      "reader.subtitle":
-        "Type or paste English articles, essays, or study notes of any length — smart sentence chunking keeps speech flowing smoothly with zero word limits.",
-      "reader.unlimitedBadge": "NO WORD LIMIT · UNLIMITED WORDS",
-      "reader.wordsLabel": "Words:",
-      "reader.charsLabel": "Chars:",
-      "reader.chunksLabel": "Chunks:",
-      "reader.estLabel": "Est. Time:",
-      "reader.loadSample": "Load sample",
-      "reader.uploadBtn": "Upload Photo / File",
-      "reader.pasteBtn": "Paste text",
-      "reader.clearBtn": "Clear all",
-      "reader.ocrLoaded": "Extracted {words} words from \"{name}\" — press Read Now to listen!",
-      "reader.ocrEmpty": "Could not extract text from this file/photo — try a sharper image or paste text.",
-      "reader.ocrOffline": "Unable to load OCR engine (check internet access to cdn.jsdelivr.net or upload .txt/.docx).",
-      "tr.eyebrow": "// SMART TRANSLATION UTILITY",
-      "tr.title": "Translate Words, Photos & Files",
-      "tr.subtitle":
-        "Context-accurate EN ⇄ VI Neural Translation with IPA phonetics, part-of-speech breakdown, and real examples — supports typing, documents, or photos.",
-      "tr.pullReaderBtn": "Pull text from English Reader above",
-      "tr.langEn": "English",
-      "tr.langVi": "Vietnamese",
-      "tr.langAuto": "Auto Detect (EN / VI)",
-      "tr.uploadBtn": "Upload File / Photo",
-      "tr.sourceLabel": "Source Text",
-      "tr.targetLabel": "Translation Result",
-      "tr.speakBtn": "Speak",
-      "tr.sendReaderBtn": "Send to Reader",
-      "tr.translateBtn": "Translate Now",
-      "tr.placeholder": "Type an English word, sentence, paragraph, or upload a file/image to translate...",
-      "tr.outputPlaceholder": "Translation will appear here...",
-      "tr.emptyErr": "Please enter text or upload a file/image first.",
-      "tr.translating": "Translating ({cur}/{tot})...",
-      "tr.doneMsg": "Accurate translation complete!",
-      "tr.networkErr": "Translation server unreachable (check internet connection).",
-      "tr.matchesLabel": "Dictionary & Alternatives:",
-      "reader.inputLabel": "Enter unlimited English text",
-      "reader.placeholder":
-        "Paste or type any English text here — articles, essays, books, study notes... There is NO word limit!",
-      "reader.voiceLabel": "English Voice",
-      "reader.rateLabel": "Reading Speed",
-      "reader.pitchLabel": "Voice Pitch",
-      "reader.playBtn": "Read Now",
-      "reader.playRestartBtn": "Restart",
-      "reader.pauseBtn": "Pause",
-      "reader.resumeBtn": "Resume",
-      "reader.prevBtn": "Prev",
-      "reader.nextBtn": "Next",
-      "reader.stopBtn": "Stop",
-      "reader.statusReady": "Ready to read",
-      "reader.statusSpeaking": "Reading chunk {cur} / {tot}",
-      "reader.statusPaused": "Paused at chunk {cur} / {tot}",
-      "reader.statusDone": "Finished reading all text!",
-      "reader.statusEmpty": "Please enter some English text first.",
-      "reader.statusUnsupported": "This browser does not support the Web Speech API.",
-      "reader.stageLabel": "LIVE READING STAGE",
-      "reader.stageIdle": "Enter or paste English text above and click \"Read Now\" to listen sentence by sentence.",
-      "reader.pasteDenied": "Clipboard permission denied — press Ctrl+V directly inside the text box.",
+      "sync.title": "Phone ⇄ Laptop Sync",
+      "sync.connecting": "Connecting to sync...",
+      "sync.roomPrefix": "Room:",
+      "sync.syncNow": "Sync now",
+      "sync.copyPhoneLink": "Copy phone link",
+      "sync.statusSynced": "Two-way auto-synced · at {time}",
+      "sync.statusSyncing": "Syncing data across devices...",
+      "sync.statusLocalOnly": "Saved locally (connect Vercel Cloud Storage to enable Phone ⇄ Laptop sync)",
+      "sync.statusOffline": "Offline — saved locally, will auto-sync when back online",
+      "sync.statusError": "Sync server unreachable right now — data remains saved locally",
+      "sync.roomPrompt": "Enter shared sync room code for Phone & Laptop (letters, numbers, dashes):",
+      "sync.copiedLink": "Sync link copied! Open it on your phone to access the exact same data.",
+      "sync.roomSwitched": "Switched sync room to \"{room}\" — syncing...",
       "about.watermark": "ABOUT ME",
       "about.cardRole": "IT Student & Web Developer",
       "about.stat1": "Personal projects",
@@ -810,6 +711,618 @@
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.vi[key] || key;
   }
 
+  function normalizeSyncRoom(raw) {
+    const cleaned = String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 48);
+    return cleaned.length >= 2 ? cleaned : DEFAULT_SYNC_ROOM;
+  }
+
+  const workspaceSync = (() => {
+    const plannerListeners = [];
+    const cashflowListeners = [];
+
+    let pushTimer = null;
+    let pollTimer = null;
+    let isSyncing = false;
+    let pendingPush = false;
+    let initialPullDone = false;
+    let lastStatusMode = "syncing";
+    let lastStatusCustom = "";
+
+    const sanitizeDeletedMapClient = (raw) => {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+      const out = [];
+      for (const [k, v] of Object.entries(raw)) {
+        const id = String(k || "").trim();
+        const ts = Number(v);
+        if (id && Number.isFinite(ts) && ts > 0) out.push([id, Math.round(ts)]);
+      }
+      out.sort((a, b) => b[1] - a[1]);
+      return Object.fromEntries(out.slice(0, 500));
+    };
+
+    const loadMeta = () => {
+      const base = {
+        room: DEFAULT_SYNC_ROOM,
+        deletedTasks: {},
+        deletedExpenses: {},
+        focusUpdatedAt: 0,
+        budgetUpdatedAt: 0,
+        lastSyncedAt: 0
+      };
+      try {
+        const raw = localStorage.getItem(SYNC_META_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            base.room = normalizeSyncRoom(parsed.room);
+            base.deletedTasks = sanitizeDeletedMapClient(parsed.deletedTasks);
+            base.deletedExpenses = sanitizeDeletedMapClient(parsed.deletedExpenses);
+            base.focusUpdatedAt = Math.max(0, Math.round(Number(parsed.focusUpdatedAt) || 0));
+            base.budgetUpdatedAt = Math.max(0, Math.round(Number(parsed.budgetUpdatedAt) || 0));
+            base.lastSyncedAt = Math.max(0, Math.round(Number(parsed.lastSyncedAt) || 0));
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+      try {
+        const search = window.location?.search || "";
+        if (search) {
+          const roomParam = new URLSearchParams(search).get("sync");
+          if (roomParam && roomParam.trim().length >= 2) {
+            base.room = normalizeSyncRoom(roomParam);
+            localStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify(base));
+          }
+        }
+      } catch {
+        // Ignore URL parsing errors
+      }
+      return base;
+    };
+
+    let meta = loadMeta();
+
+    const saveMeta = () => {
+      try {
+        localStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify(meta));
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
+    const formatClock = (ts) => {
+      const d = new Date(ts || Date.now());
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    };
+
+    const updateSyncBarUI = (mode = lastStatusMode, customMsg = "") => {
+      lastStatusMode = mode;
+      lastStatusCustom = customMsg;
+      const bar = document.getElementById("workspace-sync-bar");
+      const statusTextEl = document.getElementById("sync-status-text");
+      const roomLabelEl = document.getElementById("sync-room-label");
+      if (roomLabelEl) roomLabelEl.textContent = meta.room;
+      if (bar) bar.setAttribute("data-sync", mode);
+      if (!statusTextEl) return;
+      if (customMsg) {
+        statusTextEl.textContent = customMsg;
+        return;
+      }
+      if (mode === "synced") {
+        statusTextEl.textContent = t("sync.statusSynced").replace("{time}", formatClock(meta.lastSyncedAt || Date.now()));
+      } else if (mode === "syncing") {
+        statusTextEl.textContent = t("sync.statusSyncing");
+      } else if (mode === "local") {
+        statusTextEl.textContent = navigator?.onLine === false ? t("sync.statusOffline") : t("sync.statusLocalOnly");
+      } else {
+        statusTextEl.textContent = t("sync.statusError");
+      }
+    };
+
+    const collectLocalState = () => {
+      let tasksArr = [];
+      let expensesArr = [];
+      let focusGoal = "";
+      let monthlyBudget = 0;
+
+      try {
+        const rawT = localStorage.getItem(PLANNER_STORAGE_KEY);
+        const parsedT = rawT ? JSON.parse(rawT) : [];
+        if (Array.isArray(parsedT)) {
+          tasksArr = parsedT.map((x) => {
+            const id = String(x?.id || "");
+            const isSeed = id.startsWith("seed-");
+            const created = Number(x?.createdAt) || (isSeed ? 1700000000000 : Date.now());
+            const updated = Number(x?.updatedAt) || (isSeed ? (x?.done ? created : 0) : created);
+            return { ...x, createdAt: created, updatedAt: updated };
+          });
+        }
+      } catch {}
+
+      try {
+        focusGoal = localStorage.getItem(FOCUS_STORAGE_KEY) || "";
+        if (focusGoal && !meta.focusUpdatedAt) {
+          meta.focusUpdatedAt = 1;
+        }
+      } catch {}
+
+      try {
+        const rawE = localStorage.getItem(CASHFLOW_STORAGE_KEY);
+        const parsedE = rawE ? JSON.parse(rawE) : [];
+        if (Array.isArray(parsedE)) {
+          expensesArr = parsedE.map((x) => {
+            const created = Number(x?.createdAt) || Date.now();
+            return { ...x, createdAt: created, updatedAt: Number(x?.updatedAt) || created };
+          });
+        }
+      } catch {}
+
+      try {
+        const b = Math.round(Number(localStorage.getItem(CASHFLOW_BUDGET_KEY) || 0));
+        monthlyBudget = Number.isFinite(b) && b > 0 ? b : 0;
+        if (monthlyBudget > 0 && !meta.budgetUpdatedAt) {
+          meta.budgetUpdatedAt = 1;
+        }
+      } catch {}
+
+      return {
+        version: 1,
+        updatedAt: Date.now(),
+        tasks: tasksArr,
+        deletedTasks: meta.deletedTasks,
+        focusGoal,
+        focusUpdatedAt: meta.focusUpdatedAt,
+        expenses: expensesArr,
+        deletedExpenses: meta.deletedExpenses,
+        monthlyBudget,
+        budgetUpdatedAt: meta.budgetUpdatedAt
+      };
+    };
+
+    const itemFreshnessClient = (item) => {
+      if (!item) return 0;
+      const upd = Number(item.updatedAt) || 0;
+      const cre = item.id?.startsWith("seed-") ? 0 : Number(item.createdAt) || 0;
+      return Math.max(upd, cre);
+    };
+
+    const mergeCollectionsClient = (listA, delA, listB, delB) => {
+      const mapA = new Map((listA || []).map((x) => [x.id, x]));
+      const mapB = new Map((listB || []).map((x) => [x.id, x]));
+      const ids = new Set([
+        ...mapA.keys(),
+        ...mapB.keys(),
+        ...Object.keys(delA || {}),
+        ...Object.keys(delB || {})
+      ]);
+      const items = [];
+      const deleted = {};
+      for (const id of ids) {
+        const a = mapA.get(id) || null;
+        const b = mapB.get(id) || null;
+        const tA = itemFreshnessClient(a);
+        const tB = itemFreshnessClient(b);
+        const best = !a ? b : !b ? a : tB > tA ? b : a;
+        const bestTime = Math.max(tA, tB);
+        const delTime = Math.max(Number(delA?.[id]) || 0, Number(delB?.[id]) || 0);
+        if (delTime > 0 && (!best || delTime >= bestTime)) {
+          deleted[id] = delTime;
+        } else if (best) {
+          items.push(best);
+        }
+      }
+      items.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      return { items, deleted: sanitizeDeletedMapClient(deleted) };
+    };
+
+    const mergeStatesClient = (localState, remoteState) => {
+      if (!remoteState) return localState;
+      const tasksMerged = mergeCollectionsClient(
+        localState.tasks,
+        localState.deletedTasks,
+        remoteState.tasks,
+        remoteState.deletedTasks
+      );
+      const expensesMerged = mergeCollectionsClient(
+        localState.expenses,
+        localState.deletedExpenses,
+        remoteState.expenses,
+        remoteState.deletedExpenses
+      );
+
+      let focusGoal = localState.focusGoal;
+      let focusUpdatedAt = localState.focusUpdatedAt;
+      const rFocusTs = Number(remoteState.focusUpdatedAt) || 0;
+      if (rFocusTs > focusUpdatedAt || (rFocusTs === focusUpdatedAt && !focusGoal && remoteState.focusGoal)) {
+        focusGoal = remoteState.focusGoal || "";
+        focusUpdatedAt = rFocusTs;
+      }
+
+      let monthlyBudget = localState.monthlyBudget;
+      let budgetUpdatedAt = localState.budgetUpdatedAt;
+      const rBudgetTs = Number(remoteState.budgetUpdatedAt) || 0;
+      if (rBudgetTs > budgetUpdatedAt) {
+        monthlyBudget = Math.max(0, Math.round(Number(remoteState.monthlyBudget) || 0));
+        budgetUpdatedAt = rBudgetTs;
+      }
+
+      return {
+        version: 1,
+        updatedAt: Math.max(Number(localState.updatedAt) || 0, Number(remoteState.updatedAt) || 0, Date.now()),
+        tasks: tasksMerged.items,
+        deletedTasks: tasksMerged.deleted,
+        focusGoal,
+        focusUpdatedAt,
+        expenses: expensesMerged.items,
+        deletedExpenses: expensesMerged.deleted,
+        monthlyBudget,
+        budgetUpdatedAt
+      };
+    };
+
+    const applyStateAndRefresh = (merged) => {
+      if (!merged) return;
+      try {
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(merged.tasks || []));
+        if (merged.focusUpdatedAt > 0 && merged.focusGoal) {
+          localStorage.setItem(FOCUS_STORAGE_KEY, merged.focusGoal);
+        }
+        localStorage.setItem(CASHFLOW_STORAGE_KEY, JSON.stringify(merged.expenses || []));
+        if (merged.budgetUpdatedAt > 0) {
+          localStorage.setItem(CASHFLOW_BUDGET_KEY, String(merged.monthlyBudget || 0));
+        }
+      } catch {
+        // Ignore storage errors
+      }
+
+      meta.deletedTasks = sanitizeDeletedMapClient(merged.deletedTasks);
+      meta.deletedExpenses = sanitizeDeletedMapClient(merged.deletedExpenses);
+      meta.focusUpdatedAt = Math.max(0, Math.round(Number(merged.focusUpdatedAt) || 0));
+      meta.budgetUpdatedAt = Math.max(0, Math.round(Number(merged.budgetUpdatedAt) || 0));
+      meta.lastSyncedAt = Date.now();
+      saveMeta();
+
+      plannerListeners.forEach((fn) => {
+        try {
+          fn({
+            tasks: Array.isArray(merged.tasks) ? merged.tasks : [],
+            focusGoal: merged.focusGoal || "",
+            hasFocus: meta.focusUpdatedAt > 0 && Boolean(merged.focusGoal)
+          });
+        } catch {}
+      });
+
+      cashflowListeners.forEach((fn) => {
+        try {
+          fn({
+            expenses: Array.isArray(merged.expenses) ? merged.expenses : [],
+            monthlyBudget: Math.max(0, Math.round(Number(merged.monthlyBudget) || 0)),
+            hasBudget: meta.budgetUpdatedAt > 0
+          });
+        } catch {}
+      });
+    };
+
+    const canUseCloudEndpoint = () => {
+      try {
+        return typeof fetch === "function" && /^https?:$/i.test(window.location?.protocol || "");
+      } catch {
+        return false;
+      }
+    };
+
+    const syncNow = async ({ pushLocal = false, reason = "poll" } = {}) => {
+      if (!canUseCloudEndpoint()) {
+        updateSyncBarUI("local");
+        return null;
+      }
+      if (navigator?.onLine === false) {
+        updateSyncBarUI("local");
+        return null;
+      }
+      if (isSyncing) {
+        if (pushLocal) pendingPush = true;
+        return null;
+      }
+
+      isSyncing = true;
+      if (reason === "manual" || !initialPullDone) {
+        updateSyncBarUI("syncing");
+      }
+
+      try {
+        let shouldPush = pushLocal || pendingPush;
+        pendingPush = false;
+
+        if (!initialPullDone && !shouldPush) {
+          const getRes = await fetch(`/api/sync?room=${encodeURIComponent(meta.room)}&_=${Date.now()}`, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (!getRes.ok) throw new Error(`HTTP ${getRes.status}`);
+          const getJson = await getRes.json();
+          if (!getJson?.configured) {
+            initialPullDone = true;
+            updateSyncBarUI("local");
+            return getJson;
+          }
+          initialPullDone = true;
+          const localState = collectLocalState();
+          if (getJson.empty || !getJson.state) {
+            shouldPush = true;
+          } else {
+            const remoteJsonStr = JSON.stringify(getJson.state);
+            const merged = mergeStatesClient(localState, getJson.state);
+            applyStateAndRefresh(merged);
+            // Push back if local device has items/deletions newer than remote
+            const localHasNewer =
+              JSON.stringify(merged.tasks) !== JSON.stringify(getJson.state.tasks || []) ||
+              JSON.stringify(merged.expenses) !== JSON.stringify(getJson.state.expenses || []) ||
+              merged.focusUpdatedAt > (getJson.state.focusUpdatedAt || 0) ||
+              merged.budgetUpdatedAt > (getJson.state.budgetUpdatedAt || 0) ||
+              Object.keys(merged.deletedTasks).length > Object.keys(getJson.state.deletedTasks || {}).length ||
+              Object.keys(merged.deletedExpenses).length > Object.keys(getJson.state.deletedExpenses || {}).length;
+            if (!localHasNewer && remoteJsonStr) {
+              updateSyncBarUI("synced");
+              return getJson;
+            }
+            shouldPush = true;
+          }
+        }
+
+        if (shouldPush) {
+          const localState = collectLocalState();
+          const postRes = await fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ room: meta.room, state: localState }),
+            cache: "no-store"
+          });
+          if (!postRes.ok) throw new Error(`HTTP ${postRes.status}`);
+          const postJson = await postRes.json();
+          initialPullDone = true;
+          if (!postJson?.configured) {
+            updateSyncBarUI("local");
+            return postJson;
+          }
+          if (postJson.state) {
+            applyStateAndRefresh(postJson.state);
+          }
+          updateSyncBarUI("synced");
+          return postJson;
+        }
+
+        // Background poll (cheap GET unless local is dirty)
+        const pollRes = await fetch(`/api/sync?room=${encodeURIComponent(meta.room)}&_=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!pollRes.ok) throw new Error(`HTTP ${pollRes.status}`);
+        const pollJson = await pollRes.json();
+        if (!pollJson?.configured) {
+          updateSyncBarUI("local");
+          return pollJson;
+        }
+        if (pollJson.state) {
+          const merged = mergeStatesClient(collectLocalState(), pollJson.state);
+          applyStateAndRefresh(merged);
+        }
+        meta.lastSyncedAt = Date.now();
+        saveMeta();
+        updateSyncBarUI("synced");
+        return pollJson;
+      } catch {
+        updateSyncBarUI("error");
+        return null;
+      } finally {
+        isSyncing = false;
+        if (pendingPush) {
+          window.setTimeout(() => {
+            syncNow({ pushLocal: true, reason: "pending" });
+          }, 120);
+        }
+      }
+    };
+
+    const schedulePush = (reason = "edit") => {
+      pendingPush = true;
+      if (pushTimer) window.clearTimeout(pushTimer);
+      pushTimer = window.setTimeout(() => {
+        pushTimer = null;
+        syncNow({ pushLocal: true, reason });
+      }, 450);
+    };
+
+    const flushPushBeacon = () => {
+      if (!pendingPush && !pushTimer) return;
+      if (!canUseCloudEndpoint() || navigator?.onLine === false) return;
+      if (pushTimer) {
+        window.clearTimeout(pushTimer);
+        pushTimer = null;
+      }
+      pendingPush = false;
+      try {
+        fetch("/api/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ room: meta.room, state: collectLocalState() }),
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+    };
+
+    const markTasksDeleted = (ids) => {
+      const now = Date.now();
+      let changed = false;
+      (ids || []).forEach((id) => {
+        const clean = String(id || "").trim();
+        if (clean) {
+          meta.deletedTasks[clean] = now;
+          changed = true;
+        }
+      });
+      if (changed) {
+        meta.deletedTasks = sanitizeDeletedMapClient(meta.deletedTasks);
+        saveMeta();
+      }
+    };
+
+    const markExpensesDeleted = (ids) => {
+      const now = Date.now();
+      let changed = false;
+      (ids || []).forEach((id) => {
+        const clean = String(id || "").trim();
+        if (clean) {
+          meta.deletedExpenses[clean] = now;
+          changed = true;
+        }
+      });
+      if (changed) {
+        meta.deletedExpenses = sanitizeDeletedMapClient(meta.deletedExpenses);
+        saveMeta();
+      }
+    };
+
+    const setFocusUpdatedAt = (ts = Date.now()) => {
+      meta.focusUpdatedAt = Math.max(meta.focusUpdatedAt + 1, Math.round(ts));
+      saveMeta();
+    };
+
+    const setBudgetUpdatedAt = (ts = Date.now()) => {
+      meta.budgetUpdatedAt = Math.max(meta.budgetUpdatedAt + 1, Math.round(ts));
+      saveMeta();
+    };
+
+    const bindUI = () => {
+      const roomBtn = document.getElementById("sync-room-btn");
+      const nowBtn = document.getElementById("sync-now-btn");
+      const copyBtn = document.getElementById("sync-copy-link-btn");
+
+      updateSyncBarUI(lastStatusMode, lastStatusCustom);
+
+      if (nowBtn) {
+        nowBtn.addEventListener("click", () => {
+          syncNow({ pushLocal: true, reason: "manual" });
+        });
+      }
+
+      if (roomBtn) {
+        roomBtn.addEventListener("click", () => {
+          const next = window.prompt(t("sync.roomPrompt"), meta.room);
+          if (!next || !next.trim()) return;
+          const clean = normalizeSyncRoom(next);
+          if (clean === meta.room) {
+            syncNow({ pushLocal: true, reason: "manual" });
+            return;
+          }
+          meta.room = clean;
+          initialPullDone = false;
+          saveMeta();
+          updateSyncBarUI("syncing", t("sync.roomSwitched").replace("{room}", clean));
+          syncNow({ pushLocal: false, reason: "room-switch" });
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const base = /^https?:$/i.test(window.location?.protocol || "")
+            ? `${window.location.origin}${window.location.pathname}`
+            : "https://quockhang-portfolio.vercel.app/";
+          const link = `${base}?sync=${encodeURIComponent(meta.room)}#planner`;
+          let copied = false;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              await navigator.clipboard.writeText(link);
+              copied = true;
+            }
+          } catch {}
+          if (!copied) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = link;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand("copy");
+              ta.remove();
+            } catch {}
+          }
+          updateSyncBarUI(lastStatusMode, copied ? t("sync.copiedLink") : link);
+        });
+      }
+
+      onLanguageChangedCallbacks.push(() => {
+        updateSyncBarUI(lastStatusMode);
+      });
+    };
+
+    const start = () => {
+      bindUI();
+      if (!canUseCloudEndpoint()) {
+        updateSyncBarUI("local");
+        return;
+      }
+
+      syncNow({ pushLocal: false, reason: "boot" });
+
+      if (pollTimer) window.clearInterval(pollTimer);
+      pollTimer = window.setInterval(() => {
+        if (document.visibilityState === "visible") {
+          syncNow({ pushLocal: pendingPush, reason: "poll" });
+        }
+      }, 8000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          flushPushBeacon();
+        } else if (document.visibilityState === "visible") {
+          syncNow({ pushLocal: pendingPush, reason: "visibility" });
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        syncNow({ pushLocal: pendingPush, reason: "focus" });
+      });
+
+      window.addEventListener("online", () => {
+        syncNow({ pushLocal: true, reason: "online" });
+      });
+
+      window.addEventListener("pagehide", flushPushBeacon);
+
+      window.addEventListener("storage", (e) => {
+        if (
+          e.key === PLANNER_STORAGE_KEY ||
+          e.key === FOCUS_STORAGE_KEY ||
+          e.key === CASHFLOW_STORAGE_KEY ||
+          e.key === CASHFLOW_BUDGET_KEY
+        ) {
+          meta = loadMeta();
+          applyStateAndRefresh(collectLocalState());
+        }
+      });
+    };
+
+    return {
+      start,
+      syncNow,
+      schedulePush,
+      markTasksDeleted,
+      markExpensesDeleted,
+      setFocusUpdatedAt,
+      setBudgetUpdatedAt,
+      getMeta: () => meta,
+      onPlannerUpdate: (fn) => plannerListeners.push(fn),
+      onCashflowUpdate: (fn) => cashflowListeners.push(fn)
+    };
+  })();
+
   function formatDateYMD(dateObj) {
     const y = dateObj.getFullYear();
     const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -973,14 +1486,12 @@
       ["task-title", "planner.titlePlaceholder"],
       ["task-notes", "planner.notesPlaceholder"],
       ["planner-search", "planner.searchPlaceholder"],
-      ["reader-input", "reader.placeholder"],
       ["today-quick-title", "today.quickPlaceholder"],
       ["task-paste-raw", "import.pastePlaceholder"],
       ["cf-amount", "cf.amountPlaceholder"],
       ["cf-title", "cf.titlePlaceholder"],
       ["cf-note", "cf.notePlaceholder"],
-      ["cf-search", "cf.searchPlaceholder"],
-      ["tr-input", "tr.placeholder"]
+      ["cf-search", "cf.searchPlaceholder"]
     ];
     placeholderMap.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -2337,15 +2848,16 @@
       return [
         {
           id: "seed-today-1",
-          title: "Ôn luyện nghe & đọc 1 bài Tiếng Anh (dùng Studio bên dưới)",
+          title: "Ôn luyện Tiếng Anh 30 phút (Từ vựng & Nghe nói)",
           horizon: "this-week",
           priority: "high",
           date: formatDateYMD(now),
           time: "09:00",
           category: "english",
-          notes: "Nghe ở tốc độ 0.9x rồi tăng lên 1.1x để luyện phản xạ tự nhiên.",
+          notes: "Ghi chú lại các từ mới trọng tâm trong ngày.",
           done: false,
-          createdAt: Date.now()
+          createdAt: 1700000000000,
+          updatedAt: 0
         },
         {
           id: "seed-today-2",
@@ -2357,7 +2869,8 @@
           category: "personal",
           notes: "Bấm vào từng ngày trong tháng để ghi chú việc cần làm.",
           done: false,
-          createdAt: Date.now() + 1
+          createdAt: 1700000000001,
+          updatedAt: 0
         },
         {
           id: "seed-week-1",
@@ -2369,7 +2882,8 @@
           category: "project",
           notes: "Kiểm tra hiển thị Sáng/Tối trên điện thoại và cập nhật GitHub.",
           done: false,
-          createdAt: Date.now() + 2
+          createdAt: 1700000000002,
+          updatedAt: 0
         },
         {
           id: "seed-week-2",
@@ -2381,7 +2895,8 @@
           category: "study",
           notes: "Hoàn thành 5 bài tập luyện tập cuối tuần.",
           done: false,
-          createdAt: Date.now() + 3
+          createdAt: 1700000000003,
+          updatedAt: 0
         },
         {
           id: "seed-month-1",
@@ -2393,7 +2908,8 @@
           category: "work",
           notes: "Cập nhật thêm các dự án React/Node.js mới nhất.",
           done: false,
-          createdAt: Date.now() + 4
+          createdAt: 1700000000004,
+          updatedAt: 0
         }
       ];
     };
@@ -2425,12 +2941,13 @@
 
     let tasks = loadTasks();
 
-    const saveTasks = () => {
+    const saveTasks = ({ skipSync = false } = {}) => {
       try {
         localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(tasks));
       } catch {
         // Ignore storage errors
       }
+      if (!skipSync) workspaceSync.schedulePush("tasks");
     };
 
     const loadFocus = () => {
@@ -2671,6 +3188,7 @@
       }
       checkBtn.addEventListener("click", () => {
         item.done = !item.done;
+        item.updatedAt = Date.now();
         saveTasks();
         renderAll();
       });
@@ -2747,6 +3265,7 @@
       delBtn.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
       delBtn.addEventListener("click", () => {
+        workspaceSync.markTasksDeleted([item.id]);
         tasks = tasks.filter((x) => x.id !== item.id);
         if (editingId === item.id) resetFormMode(true);
         saveTasks();
@@ -4691,6 +5210,7 @@
       categorySelect.value = item.category || "personal";
       horizonSelect.value = inferHorizonFromDate(dateInput.value);
       notesInput.value = item.notes || "";
+      updateFormDateTimeHints();
       if (showFeedback) {
         setFeedback(t("import.filledOneMsg"));
       }
@@ -5211,14 +5731,17 @@
             : findMatchingExistingTask(payload.title, payload.notes);
 
           if (existingMatch) {
-            tasks = tasks.map((x) => (x.id === existingMatch.id ? { ...x, ...payload } : x));
+            const updTs = Date.now();
+            tasks = tasks.map((x) => (x.id === existingMatch.id ? { ...x, ...payload, updatedAt: updTs } : x));
             updatedCount += 1;
           } else {
+            const addTs = Date.now() + idx;
             tasks.unshift({
               id: `imp-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
               ...payload,
               done: false,
-              createdAt: Date.now() + idx
+              createdAt: addTs,
+              updatedAt: addTs
             });
             addedCount += 1;
           }
@@ -5271,8 +5794,9 @@
           return;
         }
         const todayYMD = getTodayYMD();
+        const nowTs = Date.now();
         tasks.unshift({
-          id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          id: `task-${nowTs}-${Math.random().toString(36).slice(2, 7)}`,
           title: val,
           horizon: "this-week",
           priority: "high",
@@ -5281,7 +5805,8 @@
           category: "personal",
           notes: "",
           done: false,
-          createdAt: Date.now()
+          createdAt: nowTs,
+          updatedAt: nowTs
         });
         saveTasks();
         todayQuickForm.reset();
@@ -5314,15 +5839,17 @@
         notes: notesInput.value.trim()
       };
 
+      const nowTs = Date.now();
       if (editingId) {
-        tasks = tasks.map((item) => (item.id === editingId ? { ...item, ...payload } : item));
+        tasks = tasks.map((item) => (item.id === editingId ? { ...item, ...payload, updatedAt: nowTs } : item));
         setFeedback(t("planner.updatedMsg"));
       } else {
         tasks.unshift({
-          id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          id: `task-${nowTs}-${Math.random().toString(36).slice(2, 7)}`,
           ...payload,
           done: false,
-          createdAt: Date.now()
+          createdAt: nowTs,
+          updatedAt: nowTs
         });
         setFeedback(t("planner.savedMsg"));
       }
@@ -5367,12 +5894,16 @@
           } catch {
             // Ignore storage errors
           }
+          workspaceSync.setFocusUpdatedAt(Date.now());
+          workspaceSync.schedulePush("focus");
         }
       });
     }
 
     if (clearDoneBtn) {
       clearDoneBtn.addEventListener("click", () => {
+        const doneIds = tasks.filter((item) => item.done).map((item) => item.id);
+        workspaceSync.markTasksDeleted(doneIds);
         tasks = tasks.filter((item) => !item.done);
         saveTasks();
         renderAll();
@@ -5413,8 +5944,11 @@
               category: item.category || "personal",
               notes: typeof item.notes === "string" ? item.notes : "",
               done: Boolean(item.done),
-              createdAt: Number(item.createdAt || Date.now())
+              createdAt: Number(item.createdAt || Date.now()),
+              updatedAt: Number(item.updatedAt || Date.now())
             }));
+          const newIdSet = new Set(valid.map((x) => x.id));
+          workspaceSync.markTasksDeleted(tasks.filter((x) => !newIdSet.has(x.id)).map((x) => x.id));
           tasks = valid;
           saveTasks();
           renderAll();
@@ -5436,6 +5970,18 @@
     if (timeInput) timeInput.addEventListener("input", updateFormDateTimeHints);
     if (timeInput) timeInput.addEventListener("change", updateFormDateTimeHints);
     renderAll();
+
+    workspaceSync.onPlannerUpdate(({ tasks: nextTasks, focusGoal, hasFocus }) => {
+      tasks = Array.isArray(nextTasks) ? nextTasks : [];
+      if (hasFocus && focusTextEl && focusGoal) {
+        focusTextEl.textContent = focusGoal;
+      }
+      renderAll();
+      const todayModalEl = document.getElementById("today-modal");
+      if (todayModalEl && !todayModalEl.hidden) {
+        renderTodayModal();
+      }
+    });
 
     onLanguageChangedCallbacks.push(() => {
       if (formHeading) {
@@ -5513,20 +6059,22 @@
       }
     };
 
-    const saveCashflow = () => {
+    const saveCashflow = ({ skipSync = false } = {}) => {
       try {
         localStorage.setItem(CASHFLOW_STORAGE_KEY, JSON.stringify(expenses));
       } catch {
         // Ignore storage error
       }
+      if (!skipSync) workspaceSync.schedulePush("expenses");
     };
 
-    const saveBudget = () => {
+    const saveBudget = ({ skipSync = false } = {}) => {
       try {
         localStorage.setItem(CASHFLOW_BUDGET_KEY, String(monthlyBudget));
       } catch {
         // Ignore storage error
       }
+      if (!skipSync) workspaceSync.schedulePush("budget");
     };
 
     const formatMoney = (num) => {
@@ -5855,6 +6403,7 @@
         delBtn.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
         delBtn.addEventListener("click", () => {
+          workspaceSync.markExpensesDeleted([item.id]);
           expenses = expenses.filter((x) => x.id !== item.id);
           if (editingId === item.id) resetFormMode(true);
           saveCashflow();
@@ -5915,14 +6464,16 @@
         note: noteInput.value.trim()
       };
 
+      const nowTs = Date.now();
       if (editingId) {
-        expenses = expenses.map((x) => (x.id === editingId ? { ...x, ...payload } : x));
+        expenses = expenses.map((x) => (x.id === editingId ? { ...x, ...payload, updatedAt: nowTs } : x));
         setFeedback(t("cf.updatedMsg"));
       } else {
         expenses.unshift({
-          id: `cf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          id: `cf-${nowTs}-${Math.random().toString(36).slice(2, 7)}`,
           ...payload,
-          createdAt: Date.now()
+          createdAt: nowTs,
+          updatedAt: nowTs
         });
         setFeedback(t("cf.savedMsg"));
       }
@@ -5944,6 +6495,7 @@
         const nextStr = window.prompt(t("cf.budgetPrompt"), monthlyBudget ? String(monthlyBudget) : "3000000");
         if (nextStr === null) return;
         monthlyBudget = parseMoneyInput(nextStr);
+        workspaceSync.setBudgetUpdatedAt(Date.now());
         saveBudget();
         renderKpis();
       });
@@ -6003,6 +6555,7 @@
       clearAllBtn.addEventListener("click", () => {
         if (!expenses.length) return;
         if (!window.confirm(t("cf.confirmClear"))) return;
+        workspaceSync.markExpensesDeleted(expenses.map((x) => x.id));
         expenses = [];
         saveCashflow();
         resetFormMode(false);
@@ -6015,1210 +6568,19 @@
     updateAmountPreview();
     renderCashflowAll();
 
+    workspaceSync.onCashflowUpdate(({ expenses: nextExpenses, monthlyBudget: nextBudget, hasBudget }) => {
+      expenses = Array.isArray(nextExpenses) ? nextExpenses : [];
+      if (hasBudget) {
+        monthlyBudget = nextBudget;
+      }
+      renderCashflowAll();
+    });
+
     onLanguageChangedCallbacks.push(() => {
       if (formHeading) formHeading.textContent = editingId ? t("cf.editFormTitle") : t("cf.formTitle");
       if (submitBtn) submitBtn.textContent = editingId ? t("cf.updateBtn") : t("cf.addBtn");
       updateAmountPreview();
       renderCashflowAll();
-    });
-  }
-
-  /* =========================================================
-     UNLIMITED ENGLISH TEXT-TO-SPEECH READER STUDIO
-  ========================================================= */
-  function splitEnglishIntoChunks(rawText) {
-    const cleaned = (rawText || "").replace(/\r\n/g, "\n").trim();
-    if (!cleaned) return [];
-
-    const maxChunkLen = 175;
-    const chunks = [];
-    const paragraphs = cleaned.split(/\n+/);
-
-    paragraphs.forEach((para) => {
-      const trimmedPara = para.trim();
-      if (!trimmedPara) return;
-
-      const sentences = trimmedPara.match(/[^.!?;]+(?:[.!?;]+|$)/g) || [trimmedPara];
-      sentences.forEach((sentence) => {
-        let rest = sentence.trim();
-        while (rest.length > maxChunkLen) {
-          let sliceAt = -1;
-          for (const sep of [", ", " — ", " - ", " "]) {
-            const idx = rest.lastIndexOf(sep, maxChunkLen);
-            if (idx > 40) {
-              sliceAt = idx + sep.length;
-              break;
-            }
-          }
-          if (sliceAt === -1) sliceAt = maxChunkLen;
-          chunks.push(rest.slice(0, sliceAt).trim());
-          rest = rest.slice(sliceAt).trim();
-        }
-        if (rest) chunks.push(rest);
-      });
-    });
-
-    return chunks;
-  }
-
-  function initEnglishReader() {
-    const inputEl = document.getElementById("reader-input");
-    const voiceSelect = document.getElementById("reader-voice");
-    const rateInput = document.getElementById("reader-rate");
-    const rateVal = document.getElementById("reader-rate-val");
-    const pitchInput = document.getElementById("reader-pitch");
-    const pitchVal = document.getElementById("reader-pitch-val");
-    const speedBtns = Array.from(document.querySelectorAll(".speed-btn"));
-
-    const wordCountEl = document.getElementById("reader-word-count");
-    const charCountEl = document.getElementById("reader-char-count");
-    const chunkCountEl = document.getElementById("reader-chunk-count");
-    const estTimeEl = document.getElementById("reader-est-time");
-
-    const sampleBtn = document.getElementById("reader-sample-btn");
-    const readerFileInput = document.getElementById("reader-file-input");
-    const readerPasteImgBtn = document.getElementById("reader-paste-img-btn");
-    const readerOcrProgress = document.getElementById("reader-ocr-progress");
-    const readerOcrStage = document.getElementById("reader-ocr-stage");
-    const readerOcrPct = document.getElementById("reader-ocr-pct");
-    const readerOcrFill = document.getElementById("reader-ocr-fill");
-    const readerImportStatus = document.getElementById("reader-import-status");
-    const pasteBtn = document.getElementById("reader-paste-btn");
-    const clearBtn = document.getElementById("reader-clear-btn");
-
-    const playBtn = document.getElementById("reader-play-btn");
-    const pauseBtn = document.getElementById("reader-pause-btn");
-    const prevBtn = document.getElementById("reader-prev-btn");
-    const nextBtn = document.getElementById("reader-next-btn");
-    const stopBtn = document.getElementById("reader-stop-btn");
-
-    const statusPill = document.getElementById("reader-status-pill");
-    const statusText = document.getElementById("reader-status-text");
-    const progressLabel = document.getElementById("reader-progress-label");
-    const progressBar = document.getElementById("reader-progress-bar");
-    const liveSentenceEl = document.getElementById("reader-live-sentence");
-    const chunkPillsEl = document.getElementById("reader-chunk-pills");
-
-    if (!inputEl || !playBtn) return;
-
-    const SAMPLE_TEXT =
-      "Success in software engineering rarely comes from a single breakthrough. Instead, it grows out of consistent daily habits: reading technical documentation in English, breaking complex problems into manageable steps, and reviewing your code with curiosity.\n\nWhen you practice listening to long English passages every day, your ear naturally adapts to rhythm, stress, and intonation. Paste any article, essay, or book chapter here — there is no word limit, so you can focus entirely on learning and fluency.";
-
-    const speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-    let availableVoices = [];
-    let chunks = [];
-    let currentIndex = 0;
-    let isPlaying = false;
-    let isPaused = false;
-    let playbackSession = 0;
-
-    const populateVoices = () => {
-      if (!speechSupported || !voiceSelect) return;
-      const all = window.speechSynthesis.getVoices() || [];
-      const englishVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
-      availableVoices = englishVoices.length ? englishVoices : all;
-
-      const prevSelected = voiceSelect.value;
-      voiceSelect.innerHTML = "";
-
-      if (!availableVoices.length) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "Default System Voice (English)";
-        voiceSelect.appendChild(opt);
-        return;
-      }
-
-      availableVoices.forEach((voice) => {
-        const opt = document.createElement("option");
-        opt.value = voice.name;
-        opt.textContent = `${voice.name} (${voice.lang})`;
-        voiceSelect.appendChild(opt);
-      });
-
-      if (prevSelected && availableVoices.some((v) => v.name === prevSelected)) {
-        voiceSelect.value = prevSelected;
-      } else {
-        const preferred =
-          availableVoices.find((v) => /natural|google us english|aria|jenny|guy|david|zira/i.test(v.name)) ||
-          availableVoices.find((v) => v.lang.toLowerCase() === "en-us") ||
-          availableVoices[0];
-        if (preferred) voiceSelect.value = preferred.name;
-      }
-    };
-
-    if (speechSupported) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    const updateMetrics = () => {
-      const text = inputEl.value;
-      const trimmed = text.trim();
-      const words = trimmed ? trimmed.split(/\s+/).length : 0;
-      const rate = Number(rateInput?.value || 1);
-      chunks = splitEnglishIntoChunks(text);
-
-      if (wordCountEl) wordCountEl.textContent = words.toLocaleString();
-      if (charCountEl) charCountEl.textContent = text.length.toLocaleString();
-      if (chunkCountEl) chunkCountEl.textContent = chunks.length.toLocaleString();
-
-      if (estTimeEl) {
-        if (!words) {
-          estTimeEl.textContent = "0s";
-        } else {
-          const totalSec = Math.max(1, Math.round((words / (155 * rate)) * 60));
-          const mins = Math.floor(totalSec / 60);
-          const secs = totalSec % 60;
-          estTimeEl.textContent = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
-        }
-      }
-
-      try {
-        localStorage.setItem(READER_STORAGE_KEY, text);
-      } catch {
-        // Ignore storage errors
-      }
-
-      if (!isPlaying && !isPaused) {
-        renderStage(false);
-      }
-    };
-
-    const renderChunkPills = () => {
-      if (!chunkPillsEl) return;
-      chunkPillsEl.innerHTML = "";
-      if (!chunks.length) return;
-
-      const total = chunks.length;
-      let start = 0;
-      let end = total;
-      if (total > 60) {
-        start = Math.max(0, currentIndex - 20);
-        end = Math.min(total, start + 50);
-      }
-
-      for (let i = start; i < end; i += 1) {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = `chunk-pill${i === currentIndex && (isPlaying || isPaused) ? " active" : ""}`;
-        pill.textContent = `#${i + 1}`;
-        pill.title = chunks[i];
-        pill.addEventListener("click", () => {
-          jumpToChunk(i);
-        });
-        chunkPillsEl.appendChild(pill);
-      }
-    };
-
-    const renderStage = (finished = false) => {
-      const total = chunks.length;
-      const shownIndex = total ? Math.min(currentIndex + 1, total) : 0;
-      const pct = finished
-        ? 100
-        : total && (isPlaying || isPaused)
-          ? Math.round((shownIndex / total) * 100)
-          : 0;
-
-      if (progressLabel) {
-        progressLabel.textContent = `${finished ? total : isPlaying || isPaused ? shownIndex : 0} / ${total} (${pct}%)`;
-      }
-      if (progressBar) {
-        progressBar.style.width = `${pct}%`;
-      }
-
-      if (liveSentenceEl) {
-        if (!total) {
-          liveSentenceEl.textContent = t("reader.stageIdle");
-        } else if (isPlaying || isPaused) {
-          liveSentenceEl.textContent = chunks[currentIndex] || chunks[0];
-        } else if (finished) {
-          liveSentenceEl.textContent = chunks[total - 1];
-        } else {
-          liveSentenceEl.textContent = chunks[0];
-        }
-      }
-
-      if (statusPill) {
-        statusPill.classList.toggle("is-speaking", isPlaying && !isPaused);
-      }
-
-      if (statusText) {
-        if (!speechSupported) {
-          statusText.textContent = t("reader.statusUnsupported");
-        } else if (isPlaying && !isPaused) {
-          statusText.textContent = t("reader.statusSpeaking")
-            .replace("{cur}", String(shownIndex))
-            .replace("{tot}", String(total));
-        } else if (isPaused) {
-          statusText.textContent = t("reader.statusPaused")
-            .replace("{cur}", String(shownIndex))
-            .replace("{tot}", String(total));
-        } else if (finished) {
-          statusText.textContent = t("reader.statusDone");
-        } else {
-          statusText.textContent = t("reader.statusReady");
-        }
-      }
-
-      const playLabel = playBtn.querySelector("span");
-      if (playLabel) {
-        playLabel.textContent = isPlaying || isPaused ? t("reader.playRestartBtn") : t("reader.playBtn");
-      }
-
-      if (pauseBtn) {
-        pauseBtn.disabled = !isPlaying && !isPaused;
-        const pauseLabel = pauseBtn.querySelector("span");
-        if (pauseLabel) {
-          pauseLabel.textContent = isPaused ? t("reader.resumeBtn") : t("reader.pauseBtn");
-        }
-      }
-      if (prevBtn) prevBtn.disabled = !total || (!isPlaying && !isPaused) || currentIndex <= 0;
-      if (nextBtn) nextBtn.disabled = !total || (!isPlaying && !isPaused) || currentIndex >= total - 1;
-      if (stopBtn) stopBtn.disabled = !isPlaying && !isPaused;
-
-      renderChunkPills();
-    };
-
-    const speakChunk = (index, sessionId) => {
-      if (!speechSupported || sessionId !== playbackSession || isPaused) return;
-      if (index >= chunks.length) {
-        isPlaying = false;
-        isPaused = false;
-        currentIndex = 0;
-        renderStage(true);
-        return;
-      }
-
-      currentIndex = index;
-      renderStage(false);
-
-      const utterance = new SpeechSynthesisUtterance(chunks[index]);
-      const selectedVoice = availableVoices.find((v) => v.name === voiceSelect?.value);
-      if (selectedVoice) {
-        utterance.voice = selectedVoice;
-        utterance.lang = selectedVoice.lang || "en-US";
-      } else {
-        utterance.lang = "en-US";
-      }
-
-      utterance.rate = Number(rateInput?.value || 1);
-      utterance.pitch = Number(pitchInput?.value || 1);
-
-      utterance.onend = () => {
-        if (sessionId !== playbackSession || isPaused) return;
-        speakChunk(index + 1, sessionId);
-      };
-
-      utterance.onerror = (err) => {
-        if (sessionId !== playbackSession || isPaused) return;
-        if (err && (err.error === "canceled" || err.error === "interrupted")) return;
-        speakChunk(index + 1, sessionId);
-      };
-
-      window.speechSynthesis.speak(utterance);
-    };
-
-    const startPlayback = (startIdx = 0) => {
-      if (!speechSupported) {
-        renderStage(false);
-        return;
-      }
-      chunks = splitEnglishIntoChunks(inputEl.value);
-      if (!chunks.length) {
-        if (statusText) statusText.textContent = t("reader.statusEmpty");
-        inputEl.focus();
-        return;
-      }
-
-      playbackSession += 1;
-      const mySession = playbackSession;
-      window.speechSynthesis.cancel();
-      isPlaying = true;
-      isPaused = false;
-      currentIndex = Math.max(0, Math.min(startIdx, chunks.length - 1));
-      speakChunk(currentIndex, mySession);
-    };
-
-    const jumpToChunk = (index) => {
-      if (!chunks.length) return;
-      startPlayback(index);
-    };
-
-    const stopPlayback = () => {
-      playbackSession += 1;
-      if (speechSupported) {
-        window.speechSynthesis.cancel();
-      }
-      isPlaying = false;
-      isPaused = false;
-      currentIndex = 0;
-      renderStage(false);
-    };
-
-    playBtn.addEventListener("click", () => startPlayback(0));
-
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", () => {
-        if (!isPlaying && !isPaused) return;
-        if (!isPaused) {
-          playbackSession += 1;
-          isPaused = true;
-          isPlaying = false;
-          if (speechSupported) window.speechSynthesis.cancel();
-          renderStage(false);
-        } else {
-          startPlayback(currentIndex);
-        }
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        if (currentIndex > 0) startPlayback(currentIndex - 1);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        if (currentIndex < chunks.length - 1) startPlayback(currentIndex + 1);
-      });
-    }
-
-    if (stopBtn) stopBtn.addEventListener("click", stopPlayback);
-
-    inputEl.addEventListener("input", () => {
-      if (isPlaying || isPaused) stopPlayback();
-      updateMetrics();
-    });
-
-    if (rateInput && rateVal) {
-      rateInput.addEventListener("input", () => {
-        const val = Number(rateInput.value);
-        rateVal.textContent = `${val.toFixed(2)}x`;
-        speedBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.speed) === val));
-        updateMetrics();
-      });
-    }
-
-    speedBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = Number(btn.dataset.speed || 1);
-        if (rateInput) rateInput.value = String(val);
-        if (rateVal) rateVal.textContent = `${val.toFixed(2)}x`;
-        speedBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        updateMetrics();
-        if (isPlaying && !isPaused) {
-          startPlayback(currentIndex);
-        }
-      });
-    });
-
-    if (pitchInput && pitchVal) {
-      pitchInput.addEventListener("input", () => {
-        pitchVal.textContent = Number(pitchInput.value).toFixed(2);
-      });
-    }
-
-    if (sampleBtn) {
-      sampleBtn.addEventListener("click", () => {
-        stopPlayback();
-        inputEl.value = SAMPLE_TEXT;
-        updateMetrics();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        stopPlayback();
-        inputEl.value = "";
-        updateMetrics();
-        inputEl.focus();
-      });
-    }
-
-    if (pasteBtn) {
-      pasteBtn.addEventListener("click", async () => {
-        try {
-          const clipText = await navigator.clipboard.readText();
-          if (clipText) {
-            stopPlayback();
-            inputEl.value = clipText;
-            updateMetrics();
-          }
-        } catch {
-          if (statusText) statusText.textContent = t("reader.pasteDenied");
-          inputEl.focus();
-        }
-      });
-    }
-
-    const setReaderProgress = (visible, msg = "", pct = 0) => {
-      if (!readerOcrProgress) return;
-      readerOcrProgress.hidden = !visible;
-      if (!visible) return;
-      const safe = Math.max(0, Math.min(100, Math.round(pct)));
-      if (readerOcrStage) readerOcrStage.textContent = msg;
-      if (readerOcrPct) readerOcrPct.textContent = `${safe}%`;
-      if (readerOcrFill) readerOcrFill.style.width = `${safe}%`;
-    };
-
-    const setReaderStatus = (msg, isError = false) => {
-      if (!readerImportStatus) return;
-      if (!msg) {
-        readerImportStatus.hidden = true;
-        readerImportStatus.textContent = "";
-        readerImportStatus.classList.remove("is-error");
-        return;
-      }
-      readerImportStatus.hidden = false;
-      readerImportStatus.textContent = msg;
-      readerImportStatus.classList.toggle("is-error", isError);
-    };
-
-    const handleReaderFile = async (file) => {
-      if (!file) return;
-      const name = file.name || "Ảnh";
-      const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
-      const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
-      setReaderStatus("");
-
-      try {
-        const res = await extractTextFromSourceFile(file, {
-          ocrLangs: ["eng"],
-          onProgress: (m, pct) => setReaderProgress(true, m, pct)
-        });
-        const cleanText = String(res.text || "").trim();
-        if (!cleanText) {
-          setReaderStatus(t("reader.ocrEmpty"), true);
-          return;
-        }
-        stopPlayback();
-        inputEl.value = cleanText;
-        updateMetrics();
-        const words = cleanText.split(/\s+/).filter(Boolean).length;
-        setReaderStatus(
-          t("reader.ocrLoaded").replace("{words}", String(words)).replace("{name}", name),
-          false
-        );
-      } catch (err) {
-        setReaderStatus(isImage || err?.isOcrLoadError ? t("reader.ocrOffline") : t("reader.ocrEmpty"), true);
-      } finally {
-        setReaderProgress(false);
-        if (readerFileInput) readerFileInput.value = "";
-      }
-    };
-
-    if (readerFileInput) {
-      readerFileInput.addEventListener("change", (e) => {
-        const f = e.target.files?.[0];
-        if (f) handleReaderFile(f);
-      });
-    }
-
-    if (readerPasteImgBtn) {
-      readerPasteImgBtn.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.read) {
-            const items = await navigator.clipboard.read();
-            for (const clipItem of items) {
-              const imgType = clipItem.types.find((type) => type.startsWith("image/"));
-              if (imgType) {
-                const blob = await clipItem.getType(imgType);
-                const file = new File([blob], "clipboard-english.png", { type: imgType });
-                await handleReaderFile(file);
-                return;
-              }
-            }
-          }
-          setReaderStatus(t("import.ocrNoImageClip"), true);
-        } catch {
-          setReaderStatus(t("import.ocrNoImageClip"), true);
-        }
-      });
-    }
-
-    // Drag-and-drop file or image directly onto reader textarea
-    inputEl.addEventListener("dragover", (e) => e.preventDefault());
-    inputEl.addEventListener("drop", (e) => {
-      const f = e.dataTransfer?.files?.[0];
-      if (f) {
-        e.preventDefault();
-        handleReaderFile(f);
-      }
-    });
-
-    try {
-      const savedText = localStorage.getItem(READER_STORAGE_KEY);
-      inputEl.value = savedText !== null ? savedText : SAMPLE_TEXT;
-    } catch {
-      inputEl.value = SAMPLE_TEXT;
-    }
-
-    updateMetrics();
-    onLanguageChangedCallbacks.push(() => {
-      renderStage(false);
-    });
-  }
-
-  /* =========================================================
-     05. SMART TRANSLATOR (WORDS, DOCS & IMAGES)
-  ========================================================= */
-  function initTranslator() {
-    const srcSelect = document.getElementById("tr-source-lang");
-    const dstSelect = document.getElementById("tr-target-lang");
-    const swapBtn = document.getElementById("tr-swap-btn");
-    const pullReaderBtn = document.getElementById("tr-pull-reader-btn");
-    const fileInput = document.getElementById("tr-file-input");
-    const pasteBtn = document.getElementById("tr-paste-btn");
-    const clearBtn = document.getElementById("tr-clear-btn");
-    const inputEl = document.getElementById("tr-input");
-    const wordCountEl = document.getElementById("tr-word-count");
-    const translateBtn = document.getElementById("tr-translate-btn");
-    const speakSrcBtn = document.getElementById("tr-speak-src-btn");
-    const speakDstBtn = document.getElementById("tr-speak-dst-btn");
-    const copyBtn = document.getElementById("tr-copy-btn");
-    const sendReaderBtn = document.getElementById("tr-send-reader-btn");
-    const outputBox = document.getElementById("tr-output");
-    const matchesBox = document.getElementById("tr-matches-box");
-    const statusEl = document.getElementById("tr-status");
-    const progressWrap = document.getElementById("tr-progress");
-    const progressStage = document.getElementById("tr-progress-stage");
-    const progressPct = document.getElementById("tr-progress-pct");
-    const progressFill = document.getElementById("tr-progress-fill");
-
-    if (!inputEl || !outputBox || !translateBtn) return;
-
-    let lastTranslation = "";
-
-    const setTrProgress = (visible, msg = "", pct = 0) => {
-      if (!progressWrap) return;
-      progressWrap.hidden = !visible;
-      if (!visible) return;
-      const safe = Math.max(0, Math.min(100, Math.round(pct)));
-      if (progressStage) progressStage.textContent = msg;
-      if (progressPct) progressPct.textContent = `${safe}%`;
-      if (progressFill) progressFill.style.width = `${safe}%`;
-    };
-
-    const setTrStatus = (msg, isError = false) => {
-      if (!statusEl) return;
-      if (!msg) {
-        statusEl.hidden = true;
-        statusEl.textContent = "";
-        statusEl.classList.remove("is-error");
-        return;
-      }
-      statusEl.hidden = false;
-      statusEl.textContent = msg;
-      statusEl.classList.toggle("is-error", isError);
-    };
-
-    const updateTrCount = () => {
-      const words = inputEl.value.trim() ? inputEl.value.trim().split(/\s+/).length : 0;
-      if (wordCountEl) {
-        wordCountEl.textContent = currentLang === "en" ? `${words} words` : `${words} từ`;
-      }
-    };
-
-    const hasViChars = (text) =>
-      /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text || "");
-
-    const normalizeInputForTranslate = (text) =>
-      String(text || "")
-        .replace(/\r\n/g, "\n")
-        // Join hyphenated words broken across lines in OCR/PDF scans
-        .replace(/([A-Za-z])-\n([A-Za-z])/g, "$1$2")
-        .trim();
-
-    const splitTranslateChunks = (text, maxChars = 900) => {
-      const cleaned = normalizeInputForTranslate(text);
-      if (!cleaned) return [];
-      // Preserve intentional paragraph breaks (\n\n) while joining soft single wraps in paragraphs
-      const rawParas = cleaned.split(/\n{2,}/);
-      const chunks = [];
-      rawParas.forEach((rawP, pIdx) => {
-        const p = rawP.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
-        if (!p) return;
-        if (p.length <= maxChars) {
-          chunks.push({ text: p, newPara: pIdx < rawParas.length - 1 });
-          return;
-        }
-        const sentences = p.match(/[^.!?]+(?:[.!?]+["')\]]*|$)/g) || [p];
-        let buf = "";
-        sentences.forEach((sent) => {
-          const s = sent.trim();
-          if (!s) return;
-          if (s.length > maxChars) {
-            if (buf) {
-              chunks.push({ text: buf, newPara: false });
-              buf = "";
-            }
-            let rest = s;
-            while (rest.length > maxChars) {
-              let cut = rest.lastIndexOf(", ", maxChars);
-              if (cut < 120) cut = rest.lastIndexOf(" ", maxChars);
-              if (cut < 60) cut = maxChars;
-              chunks.push({ text: rest.slice(0, cut + 1).trim(), newPara: false });
-              rest = rest.slice(cut + 1).trim();
-            }
-            if (rest) buf = rest;
-          } else if (`${buf} ${s}`.trim().length > maxChars) {
-            if (buf) chunks.push({ text: buf, newPara: false });
-            buf = s;
-          } else {
-            buf = buf ? `${buf} ${s}` : s;
-          }
-        });
-        if (buf) chunks.push({ text: buf, newPara: pIdx < rawParas.length - 1 });
-      });
-      return chunks;
-    };
-
-    const translatePosViMap = {
-      noun: "Danh từ (n)",
-      verb: "Động từ (v)",
-      adjective: "Tính từ (adj)",
-      adverb: "Trạng từ (adv)",
-      preposition: "Giới từ (prep)",
-      conjunction: "Liên từ (conj)",
-      pronoun: "Đại từ (pron)",
-      exclamation: "Thán từ",
-      interjection: "Thán từ"
-    };
-
-    const parseGoogleTranslatePayload = (data) => {
-      let text = "";
-      let phonetic = "";
-      if (Array.isArray(data?.[0])) {
-        data[0].forEach((part) => {
-          if (Array.isArray(part) && typeof part[0] === "string") {
-            text += part[0];
-          } else if (Array.isArray(part) && !part[0] && typeof part[3] === "string" && !phonetic) {
-            phonetic = part[3].trim();
-          }
-        });
-      }
-
-      const dictEntries = [];
-      const matches = [];
-      if (Array.isArray(data?.[1])) {
-        data[1].forEach((group) => {
-          if (!Array.isArray(group)) return;
-          const pos = String(group[0] || "").trim();
-          const terms = Array.isArray(group[1]) ? group[1].map((x) => String(x || "").trim()).filter(Boolean) : [];
-          if (terms.length) {
-            dictEntries.push({ pos, terms: terms.slice(0, 6) });
-            matches.push(...terms);
-          }
-        });
-      }
-
-      const definitions = [];
-      if (Array.isArray(data?.[12])) {
-        data[12].forEach((dGroup) => {
-          const pos = String(dGroup?.[0] || "").trim();
-          const defs = Array.isArray(dGroup?.[1]) ? dGroup[1] : [];
-          defs.slice(0, 2).forEach((item) => {
-            if (item?.[0]) {
-              definitions.push({
-                pos,
-                definition: String(item[0]).trim(),
-                example: item[2] ? String(item[2]).trim() : ""
-              });
-            }
-          });
-        });
-      }
-
-      const examples = [];
-      if (Array.isArray(data?.[13]?.[0])) {
-        data[13][0].slice(0, 2).forEach((ex) => {
-          if (ex?.[0]) {
-            examples.push(String(ex[0]).replace(/<\/?b>/gi, "").trim());
-          }
-        });
-      }
-
-      return {
-        text: text.trim(),
-        detectedLang: typeof data?.[2] === "string" ? data[2] : "",
-        phonetic,
-        dictEntries,
-        definitions,
-        examples,
-        matches: Array.from(new Set(matches)).slice(0, 8)
-      };
-    };
-
-    const fetchGoogleChunk = async (chunkText, sl, tl) => {
-      const url =
-        `https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex` +
-        `&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}` +
-        `&dt=t&dt=bd&dt=rm&dt=md&dt=ex&q=${encodeURIComponent(chunkText)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      const parsed = parseGoogleTranslatePayload(json);
-      if (!parsed.text) throw new Error("Empty translation");
-      return parsed;
-    };
-
-    const fetchEnglishDictionaryEnrich = async (word) => {
-      const clean = String(word || "").trim().toLowerCase();
-      if (!clean || clean.split(/\s+/).length > 2 || !/^[a-z\s'-]+$/i.test(clean)) return null;
-      try {
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
-        if (!res.ok) return null;
-        const arr = await res.json();
-        const entry = Array.isArray(arr) ? arr[0] : null;
-        if (!entry) return null;
-        let ipa = entry.phonetic || "";
-        let audioUrl = "";
-        if (Array.isArray(entry.phonetics)) {
-          const withAudio = entry.phonetics.find((p) => p?.audio);
-          const withText = entry.phonetics.find((p) => p?.text);
-          if (!ipa && withText) ipa = withText.text;
-          if (withAudio) audioUrl = withAudio.audio;
-        }
-        const defs = [];
-        if (Array.isArray(entry.meanings)) {
-          entry.meanings.slice(0, 3).forEach((m) => {
-            const firstDef = m.definitions?.[0];
-            if (firstDef?.definition) {
-              defs.push({
-                pos: m.partOfSpeech || "",
-                definition: firstDef.definition,
-                example: firstDef.example || ""
-              });
-            }
-          });
-        }
-        return { ipa, audioUrl, defs };
-      } catch {
-        return null;
-      }
-    };
-
-    const fetchMyMemoryChunk = async (chunkText, sl, tl) => {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunkText)}&langpair=${encodeURIComponent(`${sl}|${tl}`)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
-      const json = await res.json();
-      const mainRaw = String(json?.responseData?.translatedText || "").trim();
-      const mainMatch = Number(json?.responseData?.match || 0);
-      const cleanMatches = Array.isArray(json?.matches)
-        ? json.matches
-            .map((m) => ({
-              text: String(m?.translation || "").trim(),
-              quality: Number(m?.quality || 0),
-              match: Number(m?.match || 0)
-            }))
-            .filter((m) => m.text && !/MYMEMORY WARNING/i.test(m.text))
-            .sort((a, b) => b.quality - a.quality || b.match - a.match)
-        : [];
-
-      let chosen = mainRaw;
-      if (!chosen || /MYMEMORY WARNING/i.test(chosen) || (mainMatch < 0.45 && cleanMatches[0]?.quality >= 70 && cleanMatches[0]?.match >= 0.85)) {
-        chosen = cleanMatches[0]?.text || mainRaw;
-      }
-      if (/MYMEMORY WARNING/i.test(chosen)) chosen = "";
-      return {
-        text: chosen,
-        matches: cleanMatches.map((m) => m.text).slice(0, 6)
-      };
-    };
-
-    const renderRichDictionaryBox = ({
-      provider = "",
-      phonetic = "",
-      audioUrl = "",
-      dictEntries = [],
-      definitions = [],
-      examples = [],
-      matches = []
-    }) => {
-      if (!matchesBox) return;
-      const hasContent =
-        Boolean(phonetic) ||
-        dictEntries.length > 0 ||
-        definitions.length > 0 ||
-        examples.length > 0 ||
-        matches.length > 0;
-
-      if (!hasContent && !provider) {
-        matchesBox.hidden = true;
-        matchesBox.innerHTML = "";
-        return;
-      }
-
-      matchesBox.innerHTML = "";
-      matchesBox.hidden = false;
-
-      if (phonetic || provider) {
-        const topBar = document.createElement("div");
-        topBar.className = "tr-dict-top";
-        if (phonetic) {
-          const ipaSpan = document.createElement("span");
-          ipaSpan.className = "tr-phonetic-pill";
-          const cleanIpa = phonetic.startsWith("/") ? phonetic : `/${phonetic}/`;
-          ipaSpan.textContent = cleanIpa;
-          if (audioUrl) {
-            const audioBtn = document.createElement("button");
-            audioBtn.type = "button";
-            audioBtn.className = "btn-ghost-sm";
-            audioBtn.textContent = currentLang === "en" ? "Native Audio" : "Nghe chuẩn";
-            audioBtn.addEventListener("click", () => {
-              const a = new Audio(audioUrl);
-              a.play().catch(() => {});
-            });
-            ipaSpan.appendChild(audioBtn);
-          }
-          topBar.appendChild(ipaSpan);
-        }
-        if (provider) {
-          const badge = document.createElement("span");
-          badge.className = "tr-engine-badge";
-          badge.textContent =
-            provider === "google-neural"
-              ? currentLang === "en"
-                ? "Google Neural Translate"
-                : "Google Neural · Dịch ngữ cảnh"
-              : "MyMemory Fallback";
-          topBar.appendChild(badge);
-        }
-        matchesBox.appendChild(topBar);
-      }
-
-      if (dictEntries.length) {
-        dictEntries.forEach((group) => {
-          const row = document.createElement("div");
-          row.className = "tr-dict-group";
-          if (group.pos) {
-            const posEl = document.createElement("span");
-            posEl.className = "tr-pos-tag";
-            posEl.textContent = currentLang === "vi" ? translatePosViMap[group.pos.toLowerCase()] || group.pos : group.pos;
-            row.appendChild(posEl);
-          }
-          group.terms.forEach((term) => {
-            const chip = document.createElement("span");
-            chip.className = "tr-match-chip";
-            chip.textContent = term;
-            row.appendChild(chip);
-          });
-          matchesBox.appendChild(row);
-        });
-      } else if (matches.length) {
-        const row = document.createElement("div");
-        row.className = "tr-match-chips-row";
-        const lbl = document.createElement("span");
-        lbl.className = "tr-match-label";
-        lbl.textContent = t("tr.matchesLabel");
-        row.appendChild(lbl);
-        Array.from(new Set(matches.filter(Boolean)))
-          .slice(0, 6)
-          .forEach((m) => {
-            const chip = document.createElement("span");
-            chip.className = "tr-match-chip";
-            chip.textContent = m;
-            row.appendChild(chip);
-          });
-        matchesBox.appendChild(row);
-      }
-
-      if (definitions.length || examples.length) {
-        const defsWrap = document.createElement("div");
-        defsWrap.className = "tr-dict-defs";
-        definitions.slice(0, 2).forEach((d) => {
-          const line = document.createElement("div");
-          line.textContent = `${d.pos ? `[${d.pos}] ` : ""}${d.definition}`;
-          defsWrap.appendChild(line);
-          if (d.example) {
-            const exP = document.createElement("p");
-            exP.className = "tr-dict-example";
-            exP.textContent = `Ex: "${d.example}"`;
-            defsWrap.appendChild(exP);
-          }
-        });
-        if (!definitions.some((d) => d.example) && examples.length) {
-          examples.slice(0, 2).forEach((exText) => {
-            const exP = document.createElement("p");
-            exP.className = "tr-dict-example";
-            exP.textContent = `Ex: "${exText}"`;
-            defsWrap.appendChild(exP);
-          });
-        }
-        matchesBox.appendChild(defsWrap);
-      }
-    };
-
-    const runTranslation = async () => {
-      const raw = inputEl.value.trim();
-      if (!raw) {
-        setTrStatus(t("tr.emptyErr"), true);
-        inputEl.focus();
-        return;
-      }
-
-      setTrStatus("");
-      if (matchesBox) matchesBox.hidden = true;
-      const srcVal = srcSelect?.value || "en";
-      const sl = srcVal === "auto" ? (hasViChars(raw) ? "vi" : "en") : srcVal;
-      let tl = dstSelect?.value || "vi";
-      if (srcVal === "auto") {
-        tl = sl === "vi" ? "en" : "vi";
-        if (dstSelect) dstSelect.value = tl;
-      } else if (sl === tl) {
-        tl = sl === "en" ? "vi" : "en";
-        if (dstSelect) dstSelect.value = tl;
-      }
-
-      translateBtn.disabled = true;
-      try {
-        const isShortEnLookup = sl === "en" && raw.split(/\s+/).length <= 2 && /^[a-z\s'-]+$/i.test(raw);
-        const dictPromise = isShortEnLookup ? fetchEnglishDictionaryEnrich(raw) : Promise.resolve(null);
-
-        // Prefer /api/translate when deployed on Vercel
-        const isLocalhost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
-        if (!isLocalhost) {
-          setTrProgress(true, t("tr.translating").replace("{cur}", "1").replace("{tot}", "1"), 45);
-          try {
-            const [apiRes, dictExtra] = await Promise.all([
-              fetch("/api/translate", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text: raw, source: sl, target: tl })
-              }),
-              dictPromise
-            ]);
-            if (apiRes.ok) {
-              const data = await apiRes.json();
-              if (data?.translation) {
-                lastTranslation = data.translation;
-                outputBox.textContent = lastTranslation;
-                outputBox.classList.remove("is-placeholder");
-                renderRichDictionaryBox({
-                  provider: data.provider || "google-neural",
-                  phonetic: dictExtra?.ipa || data.phonetic || "",
-                  audioUrl: dictExtra?.audioUrl || "",
-                  dictEntries: data.dictEntries || [],
-                  definitions: dictExtra?.defs?.length ? dictExtra.defs : data.definitions || [],
-                  examples: data.examples || [],
-                  matches: data.matches || []
-                });
-                setTrProgress(true, t("tr.doneMsg"), 100);
-                setTrStatus(t("tr.doneMsg"), false);
-                window.setTimeout(() => setTrProgress(false), 500);
-                return;
-              }
-            }
-          } catch {
-            // Fall through to browser Neural Translate
-          }
-        }
-
-        // Direct CORS neural translation via Google dict-chrome-ex with sentence-boundary chunks
-        const chunks = splitTranslateChunks(raw, 900);
-        const outParts = [];
-        let firstMeta = null;
-        let usedProvider = "google-neural";
-
-        for (let i = 0; i < chunks.length; i += 1) {
-          setTrProgress(
-            true,
-            t("tr.translating").replace("{cur}", String(i + 1)).replace("{tot}", String(chunks.length)),
-            Math.round(((i + 0.45) / chunks.length) * 100)
-          );
-          let resChunk = null;
-          try {
-            resChunk = await fetchGoogleChunk(chunks[i].text, sl, tl);
-          } catch {
-            usedProvider = "mymemory";
-            resChunk = await fetchMyMemoryChunk(chunks[i].text, sl, tl);
-          }
-          if (i === 0) firstMeta = resChunk;
-          outParts.push((resChunk?.text || "") + (chunks[i].newPara ? "\n\n" : " "));
-        }
-
-        const dictExtra = await dictPromise;
-        lastTranslation = outParts
-          .join("")
-          .replace(/[ \t]+([,.!?;:])/g, "$1")
-          .replace(/[ \t]+\n/g, "\n")
-          .replace(/\n{3,}/g, "\n\n")
-          .trim();
-
-        outputBox.textContent = lastTranslation || t("tr.outputPlaceholder");
-        outputBox.classList.toggle("is-placeholder", !lastTranslation);
-        renderRichDictionaryBox({
-          provider: usedProvider,
-          phonetic: dictExtra?.ipa || firstMeta?.phonetic || "",
-          audioUrl: dictExtra?.audioUrl || "",
-          dictEntries: firstMeta?.dictEntries || [],
-          definitions: dictExtra?.defs?.length ? dictExtra.defs : firstMeta?.definitions || [],
-          examples: firstMeta?.examples || [],
-          matches: firstMeta?.matches || []
-        });
-        setTrStatus(t("tr.doneMsg"), false);
-      } catch {
-        setTrStatus(t("tr.networkErr"), true);
-      } finally {
-        setTrProgress(false);
-        translateBtn.disabled = false;
-      }
-    };
-
-    const speakText = (txt, lang) => {
-      const clean = String(txt || "").trim();
-      if (!clean || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const parts = splitEnglishIntoChunks(clean);
-      parts.forEach((p) => {
-        const u = new SpeechSynthesisUtterance(p);
-        u.lang = lang === "vi" ? "vi-VN" : "en-US";
-        window.speechSynthesis.speak(u);
-      });
-    };
-
-    const handleTrFile = async (file) => {
-      if (!file) return;
-      const ext = (file.name || "").split(".").pop().toLowerCase();
-      const isImage = (file.type && file.type.startsWith("image/")) || /^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext);
-      setTrStatus("");
-      try {
-        const res = await extractTextFromSourceFile(file, {
-          ocrLangs: srcSelect?.value === "vi" ? ["vie", "eng"] : ["eng", "vie"],
-          onProgress: (m, pct) => setTrProgress(true, m, pct)
-        });
-        const txt = String(res.text || "").trim();
-        if (!txt) {
-          setTrStatus(t("reader.ocrEmpty"), true);
-          return;
-        }
-        inputEl.value = txt;
-        updateTrCount();
-        await runTranslation();
-      } catch (err) {
-        setTrStatus(isImage || err?.isOcrLoadError ? t("reader.ocrOffline") : t("reader.ocrEmpty"), true);
-      } finally {
-        setTrProgress(false);
-        if (fileInput) fileInput.value = "";
-      }
-    };
-
-    inputEl.addEventListener("input", updateTrCount);
-    translateBtn.addEventListener("click", runTranslation);
-
-    if (swapBtn && srcSelect && dstSelect) {
-      swapBtn.addEventListener("click", () => {
-        const curSrc = srcSelect.value === "auto" ? "en" : srcSelect.value;
-        const curDst = dstSelect.value;
-        srcSelect.value = curDst;
-        dstSelect.value = curSrc;
-        if (lastTranslation) {
-          inputEl.value = lastTranslation;
-          lastTranslation = "";
-          outputBox.textContent = t("tr.outputPlaceholder");
-          outputBox.classList.add("is-placeholder");
-          updateTrCount();
-        }
-      });
-    }
-
-    if (pullReaderBtn) {
-      pullReaderBtn.addEventListener("click", () => {
-        const readerVal = document.getElementById("reader-input")?.value.trim() || "";
-        if (!readerVal) {
-          setTrStatus(t("tr.emptyErr"), true);
-          return;
-        }
-        inputEl.value = readerVal;
-        if (srcSelect) srcSelect.value = "en";
-        if (dstSelect) dstSelect.value = "vi";
-        updateTrCount();
-        runTranslation();
-      });
-    }
-
-    if (fileInput) {
-      fileInput.addEventListener("change", (e) => {
-        const f = e.target.files?.[0];
-        if (f) handleTrFile(f);
-      });
-    }
-
-    if (pasteBtn) {
-      pasteBtn.addEventListener("click", async () => {
-        try {
-          const clipText = await navigator.clipboard.readText();
-          if (clipText) {
-            inputEl.value = clipText;
-            updateTrCount();
-          }
-        } catch {
-          setTrStatus(t("reader.pasteDenied"), true);
-          inputEl.focus();
-        }
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        inputEl.value = "";
-        lastTranslation = "";
-        outputBox.textContent = t("tr.outputPlaceholder");
-        outputBox.classList.add("is-placeholder");
-        if (matchesBox) matchesBox.hidden = true;
-        setTrStatus("");
-        updateTrCount();
-      });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        if (!lastTranslation) return;
-        try {
-          await navigator.clipboard.writeText(lastTranslation);
-          copyBtn.textContent = t("contact.copied");
-          window.setTimeout(() => {
-            copyBtn.textContent = t("contact.copy");
-          }, 1800);
-        } catch {
-          setTrStatus(t("contact.copyError"), true);
-        }
-      });
-    }
-
-    if (speakSrcBtn) {
-      speakSrcBtn.addEventListener("click", () => {
-        const lang = srcSelect?.value === "vi" || (srcSelect?.value === "auto" && hasViChars(inputEl.value)) ? "vi" : "en";
-        speakText(inputEl.value, lang);
-      });
-    }
-
-    if (speakDstBtn) {
-      speakDstBtn.addEventListener("click", () => {
-        speakText(lastTranslation, dstSelect?.value || "vi");
-      });
-    }
-
-    if (sendReaderBtn) {
-      sendReaderBtn.addEventListener("click", () => {
-        const targetText =
-          dstSelect?.value === "en" && lastTranslation ? lastTranslation : inputEl.value.trim();
-        const readerBox = document.getElementById("reader-input");
-        if (!readerBox || !targetText) return;
-        readerBox.value = targetText;
-        readerBox.dispatchEvent(new Event("input", { bubbles: true }));
-        document.getElementById("english-reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-
-    outputBox.classList.add("is-placeholder");
-    updateTrCount();
-    onLanguageChangedCallbacks.push(() => {
-      updateTrCount();
-      if (!lastTranslation) outputBox.textContent = t("tr.outputPlaceholder");
     });
   }
 
@@ -7424,13 +6786,12 @@
     initMobileDrawer();
     initSchedulePlanner();
     initCashFlowManager();
-    initEnglishReader();
-    initTranslator();
     initStickyDeckAndParallax();
     initProjectFilters();
     initPortfolioModals();
     initCopyEmail();
     initContactForm();
     initFooterYear();
+    workspaceSync.start();
   });
 })();
