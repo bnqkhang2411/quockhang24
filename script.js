@@ -15,6 +15,7 @@
       "nav.home": "TRANG CHỦ",
       "nav.planner": "LỊCH BIỂU",
       "nav.cashflow": "DÒNG TIỀN",
+      "nav.utilities": "TIỆN ÍCH",
       "nav.about": "GIỚI THIỆU",
       "nav.projects": "DỰ ÁN",
       "nav.services": "CHUYÊN MÔN",
@@ -33,6 +34,7 @@
       "hero.ctaPlanner": "Mở quyển lịch",
       "hero.ctaToday": "Việc hôm nay",
       "hero.ctaCashflow": "Quản lý dòng tiền",
+      "hero.ctaUtilities": "Đổi ảnh .JPG",
       "hero.scroll": "CUỘN XUỐNG",
       "planner.eyebrow": "// KHÔNG GIAN CÁ NHÂN HÓA",
       "planner.title": "Quyển Lịch & Thông Báo Hàng Ngày",
@@ -156,6 +158,7 @@
       "dock.calendar": "Lịch",
       "dock.today": "Hôm nay",
       "dock.cashflow": "Dòng tiền",
+      "dock.utilities": "Ảnh .JPG",
       "planner.focusBadge": "MỤC TIÊU CÁ NHÂN",
       "planner.editFocus": "Đổi mục tiêu",
       "planner.statToday": "Hôm nay",
@@ -227,6 +230,30 @@
       "sync.roomPrompt": "Nhập mã phòng đồng bộ chung giữa Điện thoại và Laptop (viết liền không dấu, ví dụ: quockhang-workspace):",
       "sync.copiedLink": "Đã sao chép link đồng bộ! Mở link này trên điện thoại để đồng bộ dữ liệu tức thì.",
       "sync.roomSwitched": "Đã chuyển sang mã phòng \"{room}\" — đang đồng bộ...",
+      "util.eyebrow": "// TIỆN ÍCH XỬ LÝ ẢNH",
+      "util.title": "Chuyển Đổi Ảnh Hàng Loạt Sang .JPG",
+      "util.subtitle":
+        "Tải lên nhiều ảnh hoặc chọn hàng loạt cùng lúc (tối đa 100 MB / lần) từ PNG, WEBP, BMP, GIF, SVG, AVIF... Hệ thống chuyển toàn bộ sang đuôi .JPG chuẩn ngay trên trình duyệt và cho phép tải về tất cả chỉ với 1 nút bấm.",
+      "util.limitBadge": "TỐI ĐA 100 MB / LẦN · NHIỀU ẢNH CÙNG LÚC",
+      "util.dropTitle": "Chọn hoặc kéo thả hàng loạt ảnh vào đây",
+      "util.dropHint": "Hỗ trợ chọn cùng lúc nhiều file ảnh (PNG, WEBP, JPG, JPEG, BMP, GIF, SVG, AVIF...) · Tổng tối đa 100 MB/lần",
+      "util.pickBtn": "+ Chọn nhiều ảnh (≤ 100 MB)",
+      "util.qualityLabel": "Chất lượng ảnh .JPG",
+      "util.bgLabel": "Nền cho ảnh trong suốt (PNG/WEBP)",
+      "util.bgWhite": "Trắng tinh (Mặc định)",
+      "util.bgLight": "Trắng ngà / Xám nhạt",
+      "util.bgDark": "Tối (Slate Đậm)",
+      "util.bgBlack": "Đen tuyền",
+      "util.reconvertBtn": "Chuyển lại hàng loạt",
+      "util.clearBtn": "Xóa tất cả",
+      "util.downloadAllZip": "↓ Tải về toàn bộ .JPG (.ZIP)",
+      "util.downloadEach": "Tải rời từng ảnh .JPG",
+      "util.downloadOne": "Tải .jpg",
+      "util.overLimitErr": "Tổng dung lượng vượt quá giới hạn 100 MB/lần (đang là {total} MB). Hãy bỏ bớt ảnh hoặc chọn tệp nhẹ hơn.",
+      "util.noValidImages": "Không tìm thấy tệp ảnh hợp lệ để chuyển sang .JPG.",
+      "util.convertedDone": "Đã chuyển xong {ok}/{total} ảnh sang .JPG!",
+      "util.partialErr": "Đã chuyển {ok}/{total} ảnh sang .JPG ({fail} tệp không hỗ trợ giải mã trên trình duyệt này).",
+      "util.zipping": "Đang đóng gói tệp .ZIP để tải về toàn bộ...",
       "about.watermark": "GIỚI THIỆU",
       "about.cardRole": "Sinh viên CNTT & Web Developer",
       "about.stat1": "Dự án cá nhân",
@@ -363,6 +390,7 @@
       "nav.home": "HOME",
       "nav.planner": "CALENDAR",
       "nav.cashflow": "CASH FLOW",
+      "nav.utilities": "UTILITIES",
       "nav.about": "ABOUT",
       "nav.projects": "PROJECTS",
       "nav.services": "EXPERTISE",
@@ -381,6 +409,7 @@
       "hero.ctaPlanner": "Open Calendar",
       "hero.ctaToday": "Today's Tasks",
       "hero.ctaCashflow": "Cash Flow",
+      "hero.ctaUtilities": "Batch → .JPG",
       "hero.scroll": "SCROLL DOWN",
       "planner.eyebrow": "// PERSONALIZED WORKSPACE",
       "planner.title": "Desk Calendar & Daily Briefing",
@@ -504,6 +533,7 @@
       "dock.calendar": "Calendar",
       "dock.today": "Today",
       "dock.cashflow": "Cash Flow",
+      "dock.utilities": "To .JPG",
       "planner.focusBadge": "PERSONAL GOAL",
       "planner.editFocus": "Edit goal",
       "planner.statToday": "Today",
@@ -575,6 +605,30 @@
       "sync.roomPrompt": "Enter shared sync room code for Phone & Laptop (letters, numbers, dashes):",
       "sync.copiedLink": "Sync link copied! Open it on your phone to access the exact same data.",
       "sync.roomSwitched": "Switched sync room to \"{room}\" — syncing...",
+      "util.eyebrow": "// BATCH IMAGE UTILITIES",
+      "util.title": "Batch Convert Images to .JPG",
+      "util.subtitle":
+        "Upload multiple images at once (up to 100 MB per batch) from PNG, WEBP, BMP, GIF, SVG, AVIF... Converts everything to standard .JPG locally with one-click download all.",
+      "util.limitBadge": "UP TO 100 MB / BATCH · MULTI-IMAGE",
+      "util.dropTitle": "Drop or select multiple images here",
+      "util.dropHint": "Select many image files at once (PNG, WEBP, JPG, JPEG, BMP, GIF, SVG, AVIF...) · Max 100 MB per batch",
+      "util.pickBtn": "+ Select Images (≤ 100 MB)",
+      "util.qualityLabel": ".JPG Quality",
+      "util.bgLabel": "Background for transparent images",
+      "util.bgWhite": "Pure White (Default)",
+      "util.bgLight": "Soft Ivory / Light Gray",
+      "util.bgDark": "Dark Slate",
+      "util.bgBlack": "Pure Black",
+      "util.reconvertBtn": "Re-convert all",
+      "util.clearBtn": "Clear all",
+      "util.downloadAllZip": "↓ Download All .JPG (.ZIP)",
+      "util.downloadEach": "Download individually",
+      "util.downloadOne": "Download .jpg",
+      "util.overLimitErr": "Batch size exceeds 100 MB per upload ({total} MB). Please select fewer files.",
+      "util.noValidImages": "No valid image files found to convert to .JPG.",
+      "util.convertedDone": "Converted {ok}/{total} image(s) to .JPG!",
+      "util.partialErr": "Converted {ok}/{total} image(s) ({fail} file(s) could not be decoded by this browser).",
+      "util.zipping": "Packaging all .JPG files into .ZIP...",
       "about.watermark": "ABOUT ME",
       "about.cardRole": "IT Student & Web Developer",
       "about.stat1": "Personal projects",
@@ -6784,6 +6838,571 @@
     });
   }
 
+  /* =========================================================
+     BATCH IMAGE CONVERTER TO .JPG (MAX 100 MB / BATCH + ZIP)
+  ========================================================= */
+  const IMGC_MAX_BATCH_BYTES = 100 * 1024 * 1024;
+
+  function toUniqueJpgName(originalName, usedSet) {
+    const cleanBase = String(originalName || "image")
+      .replace(/[\\/:*?"<>|]/g, "_")
+      .replace(/\.[^.]+$/, "")
+      .trim() || "image";
+    let candidate = `${cleanBase}.jpg`;
+    let n = 2;
+    while (usedSet.has(candidate.toLowerCase())) {
+      candidate = `${cleanBase} (${n}).jpg`;
+      n += 1;
+    }
+    usedSet.add(candidate.toLowerCase());
+    return candidate;
+  }
+
+  function crc32Bytes(bytes) {
+    if (!crc32Bytes.table) {
+      const tbl = new Uint32Array(256);
+      for (let i = 0; i < 256; i += 1) {
+        let c = i;
+        for (let k = 0; k < 8; k += 1) {
+          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        }
+        tbl[i] = c >>> 0;
+      }
+      crc32Bytes.table = tbl;
+    }
+    const tbl = crc32Bytes.table;
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i += 1) {
+      crc = tbl[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  async function buildZipArchiveBlob(items) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime =
+      ((now.getHours() & 0x1f) << 11) |
+      ((now.getMinutes() & 0x3f) << 5) |
+      ((now.getSeconds() >> 1) & 0x1f);
+    const dosDate =
+      ((Math.max(1980, now.getFullYear()) - 1980) << 9) |
+      (((now.getMonth() + 1) & 0x0f) << 5) |
+      (now.getDate() & 0x1f);
+
+    for (const entry of items) {
+      const nameBytes = enc.encode(String(entry.name || "image.jpg"));
+      const dataBuf = entry.bytes instanceof Uint8Array
+        ? entry.bytes
+        : new Uint8Array(await entry.blob.arrayBuffer());
+      const crc = crc32Bytes(dataBuf);
+      const size = dataBuf.length;
+
+      const lfh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lfh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+      lv.setUint16(8, 0, true); // Store (no double compression on JPG)
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lfh.set(nameBytes, 30);
+
+      localParts.push(lfh, dataBuf);
+
+      const cdh = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cdh.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cdh.set(nameBytes, 46);
+
+      centralParts.push(cdh);
+      offset += lfh.length + size;
+    }
+
+    const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, items.length, true);
+    ev.setUint16(10, items.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+  }
+
+  function initBatchImageConverter() {
+    const dropzone = document.getElementById("imgc-dropzone");
+    const fileInput = document.getElementById("imgc-file-input");
+    const qualityInput = document.getElementById("imgc-quality");
+    const qualityVal = document.getElementById("imgc-quality-val");
+    const bgSelect = document.getElementById("imgc-bg-color");
+    const reconvertBtn = document.getElementById("imgc-reconvert-btn");
+    const clearBtn = document.getElementById("imgc-clear-btn");
+    const quotaText = document.getElementById("imgc-quota-text");
+    const quotaPct = document.getElementById("imgc-quota-pct");
+    const quotaFill = document.getElementById("imgc-quota-fill");
+    const progressWrap = document.getElementById("imgc-progress");
+    const progressStage = document.getElementById("imgc-progress-stage");
+    const progressPct = document.getElementById("imgc-progress-pct");
+    const progressFill = document.getElementById("imgc-progress-fill");
+    const statusEl = document.getElementById("imgc-status");
+    const downloadBar = document.getElementById("imgc-download-bar");
+    const summaryTitle = document.getElementById("imgc-summary-title");
+    const summarySub = document.getElementById("imgc-summary-sub");
+    const downloadAllBtn = document.getElementById("imgc-download-all-btn");
+    const downloadEachBtn = document.getElementById("imgc-download-each-btn");
+    const gridEl = document.getElementById("imgc-result-grid");
+
+    if (!fileInput || !gridEl) return;
+
+    let convertedItems = [];
+    let isBusy = false;
+
+    const formatBytes = (bytes) => {
+      const b = Number(bytes) || 0;
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const setStatus = (msg, isError = false) => {
+      if (!statusEl) return;
+      if (!msg) {
+        statusEl.hidden = true;
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("is-error", isError);
+    };
+
+    const setProgress = (visible, msg = "", pct = 0) => {
+      if (!progressWrap) return;
+      progressWrap.hidden = !visible;
+      if (!visible) return;
+      const safe = Math.max(0, Math.min(100, Math.round(pct)));
+      if (progressStage) progressStage.textContent = msg;
+      if (progressPct) progressPct.textContent = `${safe}%`;
+      if (progressFill) progressFill.style.width = `${safe}%`;
+    };
+
+    const isLikelyImageFile = (file) => {
+      if (!file) return false;
+      if (file.type && file.type.startsWith("image/")) return true;
+      const ext = (file.name || "").split(".").pop().toLowerCase();
+      return /^(png|jpg|jpeg|webp|bmp|gif|svg|avif|ico|jfif|tif|tiff)$/.test(ext);
+    };
+
+    const convertSingleImageToJpg = async (file, quality, bgColor) => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+
+      let width = 0;
+      let height = 0;
+      let sourceDrawable = null;
+      let objectUrl = "";
+
+      try {
+        objectUrl = URL.createObjectURL(file);
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("Image decode failed"));
+          el.src = objectUrl;
+        });
+        sourceDrawable = img;
+        width = img.naturalWidth || img.width || 1200;
+        height = img.naturalHeight || img.height || 1200;
+      } catch (err) {
+        if (typeof window.createImageBitmap === "function") {
+          const bmp = await window.createImageBitmap(file);
+          sourceDrawable = bmp;
+          width = bmp.width;
+          height = bmp.height;
+        } else {
+          throw err;
+        }
+      } finally {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      }
+
+      if (!width || !height) {
+        throw new Error("Empty image dimensions");
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = bgColor || "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(sourceDrawable, 0, 0, width, height);
+
+      if (sourceDrawable && typeof sourceDrawable.close === "function") {
+        sourceDrawable.close();
+      }
+
+      const jpgBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => {
+            if (b) resolve(b);
+            else reject(new Error("JPEG encode failed"));
+          },
+          "image/jpeg",
+          quality
+        );
+      });
+
+      canvas.width = 0;
+      canvas.height = 0;
+
+      const origExt = (file.name || "").includes(".")
+        ? (file.name.split(".").pop() || "IMG").toUpperCase()
+        : "IMG";
+
+      return {
+        sourceFile: file,
+        origName: file.name || "image",
+        origExt,
+        origSize: file.size || 0,
+        width,
+        height,
+        jpgBlob,
+        jpgSize: jpgBlob.size,
+        previewUrl: URL.createObjectURL(jpgBlob)
+      };
+    };
+
+    const triggerBlobDownload = (blobOrUrl, filename) => {
+      const isBlob = blobOrUrl instanceof Blob;
+      const url = isBlob ? URL.createObjectURL(blobOrUrl) : blobOrUrl;
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (isBlob) {
+        window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+    };
+
+    const renderConverterUI = () => {
+      const totalOrigBytes = convertedItems.reduce((s, it) => s + (it.origSize || 0), 0);
+      const totalJpgBytes = convertedItems.reduce((s, it) => s + (it.jpgSize || 0), 0);
+      const quotaRatio = Math.min(100, Math.round((totalOrigBytes / IMGC_MAX_BATCH_BYTES) * 100));
+
+      if (quotaText) {
+        quotaText.textContent =
+          currentLang === "en"
+            ? `Batch size: ${(totalOrigBytes / (1024 * 1024)).toFixed(2)} MB / 100 MB · ${convertedItems.length} image(s)`
+            : `Dung lượng đã dùng: ${(totalOrigBytes / (1024 * 1024)).toFixed(2)} MB / 100 MB · ${convertedItems.length} ảnh`;
+      }
+      if (quotaPct) quotaPct.textContent = `${quotaRatio}%`;
+      if (quotaFill) quotaFill.style.width = `${quotaRatio}%`;
+
+      if (reconvertBtn) reconvertBtn.disabled = !convertedItems.length || isBusy;
+      if (clearBtn) clearBtn.disabled = !convertedItems.length || isBusy;
+
+      if (downloadBar) {
+        downloadBar.hidden = convertedItems.length === 0;
+        if (downloadEachBtn) {
+          downloadEachBtn.hidden = convertedItems.length <= 1;
+        }
+        if (convertedItems.length) {
+          if (summaryTitle) {
+            summaryTitle.textContent =
+              currentLang === "en"
+                ? `Ready: ${convertedItems.length} .JPG image(s)`
+                : `Đã chuyển xong ${convertedItems.length} ảnh sang .JPG`;
+          }
+          if (summarySub) {
+            summarySub.textContent =
+              currentLang === "en"
+                ? `Total ${formatBytes(totalOrigBytes)} → ${formatBytes(totalJpgBytes)} (.JPG)`
+                : `Tổng gốc ${formatBytes(totalOrigBytes)} → Sau chuyển .JPG: ${formatBytes(totalJpgBytes)}`;
+          }
+        }
+      }
+
+      gridEl.innerHTML = "";
+      convertedItems.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "util-item-card";
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "util-item-thumb-wrap";
+
+        const img = document.createElement("img");
+        img.className = "util-item-thumb";
+        img.src = item.previewUrl;
+        img.alt = item.outName;
+        img.loading = "lazy";
+
+        const badge = document.createElement("span");
+        badge.className = "util-item-ext-badge";
+        badge.textContent = `${item.origExt} → .JPG`;
+
+        const rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "util-item-remove-btn";
+        rmBtn.setAttribute("aria-label", currentLang === "en" ? "Remove image" : "Xóa ảnh này");
+        rmBtn.textContent = "×";
+        rmBtn.addEventListener("click", () => {
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          convertedItems = convertedItems.filter((x) => x.id !== item.id);
+          renderConverterUI();
+        });
+
+        thumbWrap.appendChild(img);
+        thumbWrap.appendChild(badge);
+        thumbWrap.appendChild(rmBtn);
+
+        const meta = document.createElement("div");
+        meta.className = "util-item-meta";
+
+        const nameEl = document.createElement("strong");
+        nameEl.className = "util-item-name";
+        nameEl.textContent = item.outName;
+        nameEl.title = item.outName;
+
+        const dimsEl = document.createElement("span");
+        dimsEl.className = "util-item-dims";
+        dimsEl.textContent = `${item.width} × ${item.height} px`;
+
+        const sizeEl = document.createElement("span");
+        sizeEl.className = "util-item-size";
+        sizeEl.textContent = `${formatBytes(item.origSize)} → ${formatBytes(item.jpgSize)}`;
+
+        meta.appendChild(nameEl);
+        meta.appendChild(dimsEl);
+        meta.appendChild(sizeEl);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn-ghost-sm util-item-dl-btn";
+        dlBtn.textContent = `↓ ${t("util.downloadOne")}`;
+        dlBtn.addEventListener("click", () => {
+          triggerBlobDownload(item.previewUrl, item.outName);
+        });
+
+        card.appendChild(thumbWrap);
+        card.appendChild(meta);
+        card.appendChild(dlBtn);
+        gridEl.appendChild(card);
+      });
+    };
+
+    const handleBatchFiles = async (fileList, { replaceAll = false } = {}) => {
+      const candidates = Array.from(fileList || []).filter(isLikelyImageFile);
+      if (!candidates.length) {
+        setStatus(t("util.noValidImages"), true);
+        return;
+      }
+
+      const existingBytes = replaceAll
+        ? 0
+        : convertedItems.reduce((s, x) => s + (x.origSize || 0), 0);
+      const addedBytes = candidates.reduce((s, f) => s + (f.size || 0), 0);
+      const projectedTotal = existingBytes + addedBytes;
+
+      if (projectedTotal > IMGC_MAX_BATCH_BYTES) {
+        setStatus(
+          t("util.overLimitErr").replace("{total}", (projectedTotal / (1024 * 1024)).toFixed(2)),
+          true
+        );
+        return;
+      }
+
+      if (isBusy) return;
+      isBusy = true;
+      setStatus("");
+      renderConverterUI();
+
+      if (replaceAll) {
+        convertedItems.forEach((x) => {
+          if (x.previewUrl) URL.revokeObjectURL(x.previewUrl);
+        });
+        convertedItems = [];
+      }
+
+      const quality = Math.max(0.5, Math.min(1, Number(qualityInput?.value || 0.92)));
+      const bgColor = bgSelect?.value || "#ffffff";
+      const usedNames = new Set(convertedItems.map((x) => x.outName.toLowerCase()));
+
+      let okCount = 0;
+      let failCount = 0;
+
+      try {
+        for (let i = 0; i < candidates.length; i += 1) {
+          const f = candidates[i];
+          const pct = Math.round(((i + 0.5) / candidates.length) * 100);
+          setProgress(
+            true,
+            currentLang === "en"
+              ? `Converting ${i + 1}/${candidates.length}: ${f.name}`
+              : `Đang chuyển ảnh ${i + 1}/${candidates.length}: ${f.name}`,
+            pct
+          );
+          try {
+            const converted = await convertSingleImageToJpg(f, quality, bgColor);
+            converted.id = `imgc-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`;
+            converted.outName = toUniqueJpgName(f.name, usedNames);
+            convertedItems.push(converted);
+            okCount += 1;
+          } catch {
+            failCount += 1;
+          }
+        }
+      } finally {
+        isBusy = false;
+        setProgress(false);
+        fileInput.value = "";
+        renderConverterUI();
+      }
+
+      if (okCount === 0) {
+        setStatus(t("util.noValidImages"), true);
+      } else if (failCount > 0) {
+        setStatus(
+          t("util.partialErr")
+            .replace("{ok}", String(okCount))
+            .replace("{total}", String(candidates.length))
+            .replace("{fail}", String(failCount)),
+          true
+        );
+      } else {
+        setStatus(
+          t("util.convertedDone")
+            .replace("{ok}", String(okCount))
+            .replace("{total}", String(candidates.length)),
+          false
+        );
+      }
+    };
+
+    if (qualityInput && qualityVal) {
+      qualityInput.addEventListener("input", () => {
+        qualityVal.textContent = `${Math.round(Number(qualityInput.value) * 100)}%`;
+      });
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files?.length) {
+        handleBatchFiles(e.target.files, { replaceAll: false });
+      }
+    });
+
+    if (dropzone) {
+      ["dragenter", "dragover"].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("is-dragover");
+        });
+      });
+      dropzone.addEventListener("drop", (e) => {
+        const files = e.dataTransfer?.files;
+        if (files?.length) {
+          handleBatchFiles(files, { replaceAll: false });
+        }
+      });
+    }
+
+    if (reconvertBtn) {
+      reconvertBtn.addEventListener("click", () => {
+        if (!convertedItems.length || isBusy) return;
+        const rawFiles = convertedItems.map((x) => x.sourceFile).filter(Boolean);
+        if (rawFiles.length) {
+          handleBatchFiles(rawFiles, { replaceAll: true });
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        if (isBusy) return;
+        convertedItems.forEach((x) => {
+          if (x.previewUrl) URL.revokeObjectURL(x.previewUrl);
+        });
+        convertedItems = [];
+        setStatus("");
+        renderConverterUI();
+      });
+    }
+
+    if (downloadAllBtn) {
+      downloadAllBtn.addEventListener("click", async () => {
+        if (!convertedItems.length) return;
+        if (convertedItems.length === 1) {
+          triggerBlobDownload(convertedItems[0].previewUrl, convertedItems[0].outName);
+          return;
+        }
+        downloadAllBtn.disabled = true;
+        setProgress(true, t("util.zipping"), 60);
+        try {
+          const zipBlob = await buildZipArchiveBlob(
+            convertedItems.map((it) => ({ name: it.outName, blob: it.jpgBlob }))
+          );
+          const todayTag = formatDateYMD(new Date()).replace(/-/g, "");
+          triggerBlobDownload(zipBlob, `quockhang-anh-jpg-${todayTag}.zip`);
+        } finally {
+          downloadAllBtn.disabled = false;
+          setProgress(false);
+        }
+      });
+    }
+
+    if (downloadEachBtn) {
+      downloadEachBtn.addEventListener("click", () => {
+        convertedItems.forEach((it, idx) => {
+          window.setTimeout(() => {
+            triggerBlobDownload(it.previewUrl, it.outName);
+          }, idx * 180);
+        });
+      });
+    }
+
+    renderConverterUI();
+    onLanguageChangedCallbacks.push(() => {
+      renderConverterUI();
+    });
+  }
+
   function initStickyDeckAndParallax() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
@@ -6986,6 +7605,7 @@
     initMobileDrawer();
     initSchedulePlanner();
     initCashFlowManager();
+    initBatchImageConverter();
     initStickyDeckAndParallax();
     initProjectFilters();
     initPortfolioModals();

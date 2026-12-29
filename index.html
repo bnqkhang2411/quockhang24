@@ -35,7 +35,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261229c">
+  <link rel="stylesheet" href="styles.css?v=20261229d">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
@@ -61,6 +61,7 @@
         <a href="#hero" class="nav-pill active" data-section="hero" data-i18n="nav.home">TRANG CHỦ</a>
         <a href="#planner" class="nav-pill" data-section="planner" data-i18n="nav.planner">LỊCH BIỂU</a>
         <a href="#cashflow" class="nav-pill" data-section="cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
+        <a href="#utilities" class="nav-pill" data-section="utilities" data-i18n="nav.utilities">TIỆN ÍCH</a>
         <a href="#about" class="nav-pill" data-section="about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" class="nav-pill" data-section="projects" data-i18n="nav.projects">DỰ ÁN</a>
         <a href="#contact" class="nav-pill" data-section="contact" data-i18n="nav.contact">LIÊN HỆ</a>
@@ -143,6 +144,7 @@
         <a href="#hero" data-i18n="nav.home">TRANG CHỦ</a>
         <a href="#planner" data-i18n="nav.planner">LỊCH BIỂU</a>
         <a href="#cashflow" data-i18n="nav.cashflow">DÒNG TIỀN</a>
+        <a href="#utilities" data-i18n="nav.utilities">TIỆN ÍCH</a>
         <a href="#about" data-i18n="nav.about">GIỚI THIỆU</a>
         <a href="#projects" data-i18n="nav.projects">DỰ ÁN</a>
         <a href="#interests" data-i18n="nav.services">CHUYÊN MÔN</a>
@@ -255,6 +257,15 @@
                 <line x1="2" y1="10" x2="22" y2="10"></line>
               </svg>
               <span data-i18n="hero.ctaCashflow">Quản lý dòng tiền</span>
+            </a>
+
+            <a href="#utilities" class="hero-resume-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span data-i18n="hero.ctaUtilities">Đổi ảnh .JPG</span>
             </a>
           </div>
 
@@ -895,7 +906,119 @@
       </div>
     </section>
 
-    <!-- 04. ABOUT & JOURNEY SECTION -->
+    <!-- 04. UTILITIES — BATCH IMAGE TO .JPG CONVERTER (MAX 100MB) -->
+    <section class="workspace-section utilities-section" id="utilities">
+      <div class="parallax-text section-watermark" data-speed="0.06" aria-hidden="true">UTILITIES</div>
+
+      <div class="section-container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-tagline" data-i18n="util.eyebrow">// TIỆN ÍCH XỬ LÝ ẢNH</span>
+            <h2 class="section-title" data-i18n="util.title">Chuyển Đổi Ảnh Hàng Loạt Sang .JPG</h2>
+            <p class="section-lead" data-i18n="util.subtitle">
+              Tải lên nhiều ảnh hoặc chọn hàng loạt cùng lúc (tối đa 100 MB / lần) từ PNG, WEBP, BMP, GIF, SVG, AVIF... Hệ thống chuyển toàn bộ sang đuôi .JPG chuẩn ngay trên trình duyệt và cho phép tải về tất cả chỉ với 1 nút bấm.
+            </p>
+          </div>
+
+          <div class="util-quota-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="util.limitBadge">TỐI ĐA 100 MB / LẦN · NHIỀU ẢNH CÙNG LÚC</span>
+          </div>
+        </div>
+
+        <div class="util-studio-card" id="imgc-card">
+          <div class="util-dropzone" id="imgc-dropzone" tabindex="0" role="region" aria-label="Kéo thả hoặc chọn nhiều ảnh để chuyển sang JPG">
+            <input
+              type="file"
+              id="imgc-file-input"
+              accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif,.svg,.avif,.ico,.jfif"
+              multiple
+              hidden
+            >
+            <div class="util-drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div class="util-drop-copy">
+              <strong data-i18n="util.dropTitle">Chọn hoặc kéo thả hàng loạt ảnh vào đây</strong>
+              <span data-i18n="util.dropHint">Hỗ trợ chọn cùng lúc nhiều file ảnh (PNG, WEBP, JPG, JPEG, BMP, GIF, SVG, AVIF...) · Tổng tối đa 100 MB/lần</span>
+            </div>
+            <label for="imgc-file-input" class="btn-submit util-pick-btn" id="imgc-pick-btn" data-i18n="util.pickBtn">
+              + Chọn nhiều ảnh (≤ 100 MB)
+            </label>
+          </div>
+
+          <div class="util-settings-bar">
+            <div class="util-setting-item">
+              <div class="control-label-row">
+                <label for="imgc-quality" data-i18n="util.qualityLabel">Chất lượng ảnh .JPG</label>
+                <strong class="util-setting-val" id="imgc-quality-val">92%</strong>
+              </div>
+              <input type="range" id="imgc-quality" min="0.6" max="1" step="0.02" value="0.92">
+            </div>
+
+            <div class="util-setting-item">
+              <label for="imgc-bg-color" data-i18n="util.bgLabel">Nền cho ảnh trong suốt (PNG/WEBP)</label>
+              <select id="imgc-bg-color" class="planner-month-select">
+                <option value="#ffffff" selected data-i18n="util.bgWhite">Trắng tinh (Mặc định)</option>
+                <option value="#f8fafc" data-i18n="util.bgLight">Trắng ngà / Xám nhạt</option>
+                <option value="#0f172a" data-i18n="util.bgDark">Tối (Slate Đậm)</option>
+                <option value="#000000" data-i18n="util.bgBlack">Đen tuyền</option>
+              </select>
+            </div>
+
+            <div class="util-setting-actions">
+              <button type="button" class="btn-ghost-sm" id="imgc-reconvert-btn" disabled data-i18n="util.reconvertBtn">Chuyển lại hàng loạt</button>
+              <button type="button" class="btn-ghost-sm btn-danger-ghost" id="imgc-clear-btn" disabled data-i18n="util.clearBtn">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <div class="util-quota-row">
+            <div class="util-quota-head">
+              <span id="imgc-quota-text">Dung lượng đã dùng: 0.00 MB / 100 MB · 0 ảnh</span>
+              <strong id="imgc-quota-pct">0%</strong>
+            </div>
+            <div class="import-ocr-track">
+              <div class="import-ocr-fill" id="imgc-quota-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="import-ocr-progress" id="imgc-progress" hidden>
+            <div class="import-ocr-progress-top">
+              <span id="imgc-progress-stage">Đang chuyển đổi sang .JPG...</span>
+              <strong id="imgc-progress-pct">0%</strong>
+            </div>
+            <div class="import-ocr-track">
+              <div class="import-ocr-fill" id="imgc-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <p class="smart-import-status" id="imgc-status" hidden></p>
+
+          <div class="util-download-banner" id="imgc-download-bar" hidden>
+            <div class="util-download-info">
+              <strong id="imgc-summary-title">Đã chuyển xong 0 ảnh sang .JPG</strong>
+              <span id="imgc-summary-sub">Sẵn sàng tải về toàn bộ chỉ với một chạm.</span>
+            </div>
+            <div class="util-download-actions">
+              <button type="button" class="btn-submit util-dl-all-btn" id="imgc-download-all-btn" data-i18n="util.downloadAllZip">
+                ↓ Tải về toàn bộ .JPG (.ZIP)
+              </button>
+              <button type="button" class="btn-ghost-sm" id="imgc-download-each-btn" data-i18n="util.downloadEach">
+                Tải rời từng ảnh .JPG
+              </button>
+            </div>
+          </div>
+
+          <div class="util-result-grid" id="imgc-result-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ABOUT & JOURNEY SECTION -->
     <section class="about-section" id="about">
       <div class="about-bg-title parallax-text" data-speed="0.06" aria-hidden="true" data-i18n="about.watermark">GIỚI THIỆU</div>
 
@@ -1521,6 +1644,7 @@
       <nav class="footer-nav" aria-label="Điều hướng cuối trang">
         <a href="#planner" data-i18n="nav.planner">Lịch biểu</a>
         <a href="#cashflow" data-i18n="nav.cashflow">Dòng tiền</a>
+        <a href="#utilities" data-i18n="nav.utilities">Tiện ích .JPG</a>
         <a href="#about" data-i18n="nav.about">Giới thiệu</a>
         <a href="#projects" data-i18n="nav.projects">Dự án</a>
         <a href="#interests" data-i18n="nav.services">Chuyên môn</a>
@@ -1578,6 +1702,10 @@
     <a href="#cashflow" class="dock-btn" data-dock="cashflow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
       <span data-i18n="dock.cashflow">Dòng tiền</span>
+    </a>
+    <a href="#utilities" class="dock-btn" data-dock="utilities">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span data-i18n="dock.utilities">Ảnh .JPG</span>
     </a>
   </nav>
 
@@ -1676,6 +1804,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261229c"></script>
+  <script src="script.js?v=20261229d"></script>
 </body>
 </html>
