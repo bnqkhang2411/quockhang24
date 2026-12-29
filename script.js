@@ -85,27 +85,44 @@
       "import.appliedMsg": "Đã thêm mới {add} việc và cập nhật {upd} việc vào lịch!",
       "import.filledOneMsg": "Đã tự động nhận diện thông tin và điền ngày, giờ, nội dung công việc lên biểu mẫu!",
       "cf.eyebrow": "// TÀI CHÍNH CÁ NHÂN",
-      "cf.title": "Quản Lý Dòng Tiền & Chi Tiêu",
+      "cf.title": "Quản Lý Dòng Tiền Thu & Chi",
       "cf.subtitle":
-        "Ghi lại từng khoản đã chi trong ngày hoặc trong tháng — hệ thống tự động cộng tổng số tiền bạn đã sử dụng, phân loại theo danh mục và theo dõi hạn mức chi tiêu.",
+        "Ghi lại tiền nhận vào (lương, trợ cấp, thưởng...) và từng khoản đã chi trong ngày hoặc tháng — tự động tính tổng thu, tổng chi, số dư còn lại và đồng bộ hai chiều.",
       "cf.setBudgetBtn": "Đặt hạn mức tháng",
-      "cf.kpiToday": "Đã chi hôm nay",
-      "cf.kpiMonth": "Đã chi tháng này",
-      "cf.kpiAll": "Tổng tiền đã sử dụng",
+      "cf.kpiIncome": "Tổng tiền đã nhận (Tiền vào)",
+      "cf.kpiExpense": "Tổng tiền đã chi (Tiền ra)",
+      "cf.kpiNet": "Số dư hiện có (Thu − Chi)",
       "cf.kpiBudget": "Hạn mức & Còn lại tháng này",
+      "cf.typeIncome": "+ Tiền nhận vào",
+      "cf.typeExpense": "− Tiền đã chi",
       "cf.formTitle": "Ghi khoản chi tiêu mới",
+      "cf.formTitleIncome": "Ghi khoản tiền nhận vào",
       "cf.editFormTitle": "Chỉnh sửa khoản chi",
+      "cf.editFormTitleIncome": "Chỉnh sửa khoản tiền nhận",
       "cf.labelAmount": "Số tiền đã chi (VNĐ) *",
+      "cf.labelAmountIncome": "Số tiền nhận vào (VNĐ) *",
       "cf.amountPlaceholder": "Ví dụ: 50000, 150.000 hoặc 50k",
+      "cf.amountPlaceholderIncome": "Ví dụ: 500000, 2.000.000 hoặc 2tr",
       "cf.labelTitle": "Chi cho việc gì *",
+      "cf.labelTitleIncome": "Nhận tiền từ nguồn nào *",
       "cf.titlePlaceholder": "Ví dụ: Cơm trưa, Đổ xăng, Mua giáo trình...",
+      "cf.titlePlaceholderIncome": "Ví dụ: Lương tháng, Học bổng, Gia đình gửi, Freelance...",
       "cf.labelDate": "Ngày chi *",
+      "cf.labelDateIncome": "Ngày nhận *",
       "cf.labelCategory": "Danh mục",
       "cf.labelMethod": "Hình thức",
       "cf.labelNote": "Ghi chú (tuỳ chọn)",
       "cf.notePlaceholder": "Ví dụ: Tiền mặt, Momo...",
       "cf.addBtn": "+ Ghi khoản đã chi",
+      "cf.addBtnIncome": "+ Ghi khoản tiền nhận vào",
       "cf.updateBtn": "Cập nhật khoản chi",
+      "cf.updateBtnIncome": "Cập nhật khoản nhận",
+      "cf.catSalary": "Lương / Trợ cấp",
+      "cf.catFreelance": "Làm thêm / Freelance",
+      "cf.catBonus": "Thưởng / Học bổng",
+      "cf.catFamily": "Gia đình gửi",
+      "cf.catRefund": "Hoàn tiền / Bán đồ",
+      "cf.catOtherIn": "Thu khác",
       "cf.catFood": "Ăn uống",
       "cf.catTransport": "Di chuyển / Xăng",
       "cf.catStudy": "Học tập / Công việc",
@@ -113,24 +130,28 @@
       "cf.catBills": "Hóa đơn / Nhà ở",
       "cf.catHealth": "Sức khỏe",
       "cf.catFun": "Giải trí",
-      "cf.catOther": "Khác",
+      "cf.catOther": "Chi khác",
       "cf.mTransfer": "Chuyển khoản / QR",
       "cf.mCash": "Tiền mặt",
       "cf.mEwallet": "Ví điện tử",
       "cf.fAll": "Tất cả",
+      "cf.fIncome": "Tiền vào (+)",
+      "cf.fExpense": "Tiền chi (−)",
       "cf.fToday": "Hôm nay",
       "cf.fWeek": "Tuần này",
       "cf.fMonth": "Tháng này",
       "cf.allCats": "Mọi danh mục",
       "cf.exportCsv": "Xuất CSV (Excel)",
-      "cf.clearAll": "Xóa dữ liệu chi tiêu",
-      "cf.searchPlaceholder": "Tìm khoản chi...",
-      "cf.errRequired": "Vui lòng nhập số tiền hợp lệ (> 0), nội dung chi và ngày chi.",
+      "cf.clearAll": "Xóa dữ liệu dòng tiền",
+      "cf.searchPlaceholder": "Tìm khoản thu / chi...",
+      "cf.errRequired": "Vui lòng nhập số tiền hợp lệ (> 0), nội dung và ngày giao dịch.",
       "cf.savedMsg": "Đã ghi nhận khoản chi vào dòng tiền.",
+      "cf.savedMsgIncome": "Đã ghi nhận khoản tiền nhận vào.",
       "cf.updatedMsg": "Đã cập nhật khoản chi.",
-      "cf.emptyList": "Chưa có khoản chi nào trong mục này. Nhập số tiền và nội dung ở khung bên cạnh để bắt đầu tính tổng chi tiêu!",
+      "cf.updatedMsgIncome": "Đã cập nhật khoản tiền nhận.",
+      "cf.emptyList": "Chưa có giao dịch nào trong mục này. Chọn Tiền nhận vào hoặc Tiền đã chi ở khung bên cạnh để bắt đầu!",
       "cf.budgetPrompt": "Nhập hạn mức chi tiêu tháng này (VNĐ, nhập 0 để bỏ hạn mức):",
-      "cf.confirmClear": "Bạn có chắc muốn xóa toàn bộ danh sách khoản chi đã lưu?",
+      "cf.confirmClear": "Bạn có chắc muốn xóa toàn bộ dữ liệu thu & chi đã lưu?",
       "dock.home": "Trang chủ",
       "dock.calendar": "Lịch",
       "dock.today": "Hôm nay",
@@ -412,27 +433,44 @@
       "import.appliedMsg": "Added {add} new task(s) and updated {upd} existing task(s)!",
       "import.filledOneMsg": "Auto-detected date, time & task details and populated the form!",
       "cf.eyebrow": "// PERSONAL FINANCE",
-      "cf.title": "Cash Flow & Expense Tracker",
+      "cf.title": "Income & Expense Cash Flow",
       "cf.subtitle":
-        "Log every expense by day or month — automatically sums all spending, breaks down categories, and tracks your monthly budget.",
+        "Log money received (salary, allowance, freelance...) and expenses by day or month — automatically computes total inflow, outflow, net balance, and two-way sync.",
       "cf.setBudgetBtn": "Set Monthly Budget",
-      "cf.kpiToday": "Spent Today",
-      "cf.kpiMonth": "Spent This Month",
-      "cf.kpiAll": "Total Money Used",
+      "cf.kpiIncome": "Total Received (Income)",
+      "cf.kpiExpense": "Total Spent (Expense)",
+      "cf.kpiNet": "Net Balance (In − Out)",
       "cf.kpiBudget": "Monthly Budget & Left",
+      "cf.typeIncome": "+ Money Received",
+      "cf.typeExpense": "− Money Spent",
       "cf.formTitle": "Log New Expense",
+      "cf.formTitleIncome": "Log Money Received",
       "cf.editFormTitle": "Edit Expense",
+      "cf.editFormTitleIncome": "Edit Income Entry",
       "cf.labelAmount": "Amount Spent (VND) *",
+      "cf.labelAmountIncome": "Amount Received (VND) *",
       "cf.amountPlaceholder": "e.g. 50000, 150.000, or 50k",
+      "cf.amountPlaceholderIncome": "e.g. 500000, 2.000.000, or 2tr",
       "cf.labelTitle": "Expense Description *",
+      "cf.labelTitleIncome": "Income Source *",
       "cf.titlePlaceholder": "e.g. Lunch, Fuel, Textbook...",
+      "cf.titlePlaceholderIncome": "e.g. Salary, Scholarship, Family support, Freelance...",
       "cf.labelDate": "Date *",
+      "cf.labelDateIncome": "Received Date *",
       "cf.labelCategory": "Category",
       "cf.labelMethod": "Method",
       "cf.labelNote": "Note (optional)",
       "cf.notePlaceholder": "e.g. Cash, store name...",
       "cf.addBtn": "+ Add Expense",
+      "cf.addBtnIncome": "+ Add Income",
       "cf.updateBtn": "Update Expense",
+      "cf.updateBtnIncome": "Update Income",
+      "cf.catSalary": "Salary / Allowance",
+      "cf.catFreelance": "Part-time / Freelance",
+      "cf.catBonus": "Bonus / Scholarship",
+      "cf.catFamily": "Family Support",
+      "cf.catRefund": "Refund / Resale",
+      "cf.catOtherIn": "Other Income",
       "cf.catFood": "Food & Drinks",
       "cf.catTransport": "Transport / Fuel",
       "cf.catStudy": "Study / Work",
@@ -440,24 +478,28 @@
       "cf.catBills": "Bills / Housing",
       "cf.catHealth": "Health",
       "cf.catFun": "Entertainment",
-      "cf.catOther": "Other",
+      "cf.catOther": "Other Expense",
       "cf.mTransfer": "Bank Transfer / QR",
       "cf.mCash": "Cash",
       "cf.mEwallet": "E-Wallet",
       "cf.fAll": "All",
+      "cf.fIncome": "Income (+)",
+      "cf.fExpense": "Expense (−)",
       "cf.fToday": "Today",
       "cf.fWeek": "This Week",
       "cf.fMonth": "This Month",
       "cf.allCats": "All Categories",
       "cf.exportCsv": "Export CSV (Excel)",
-      "cf.clearAll": "Clear Expenses",
-      "cf.searchPlaceholder": "Search expenses...",
+      "cf.clearAll": "Clear Cash Flow",
+      "cf.searchPlaceholder": "Search income / expenses...",
       "cf.errRequired": "Please enter a valid amount (> 0), description, and date.",
       "cf.savedMsg": "Expense recorded in your cash flow.",
+      "cf.savedMsgIncome": "Income recorded in your cash flow.",
       "cf.updatedMsg": "Expense updated.",
-      "cf.emptyList": "No expenses recorded here yet. Enter an amount and item on the left to start totaling your spending!",
+      "cf.updatedMsgIncome": "Income entry updated.",
+      "cf.emptyList": "No transactions here yet. Pick Money Received or Money Spent on the left to start tracking!",
       "cf.budgetPrompt": "Enter monthly spending budget (VND, enter 0 to remove limit):",
-      "cf.confirmClear": "Are you sure you want to clear all recorded expenses?",
+      "cf.confirmClear": "Are you sure you want to clear all recorded income & expense entries?",
       "dock.home": "Home",
       "dock.calendar": "Calendar",
       "dock.today": "Today",
@@ -6000,9 +6042,13 @@
   ========================================================= */
   function initCashFlowManager() {
     const form = document.getElementById("cashflow-form");
+    const typeButtons = Array.from(document.querySelectorAll(".cf-type-btn"));
+    const amountLabel = document.getElementById("cf-amount-label");
     const amountInput = document.getElementById("cf-amount");
     const amountPreview = document.getElementById("cf-amount-preview");
+    const titleLabel = document.getElementById("cf-title-label");
     const titleInput = document.getElementById("cf-title");
+    const dateLabel = document.getElementById("cf-date-label");
     const dateInput = document.getElementById("cf-date");
     const categorySelect = document.getElementById("cf-category");
     const methodSelect = document.getElementById("cf-method");
@@ -6012,12 +6058,13 @@
     const formHeading = document.getElementById("cf-form-heading");
     const feedback = document.getElementById("cf-feedback");
 
-    const kpiTodayTotal = document.getElementById("cf-today-total");
-    const kpiTodayCount = document.getElementById("cf-today-count");
-    const kpiMonthTotal = document.getElementById("cf-month-total");
-    const kpiMonthCount = document.getElementById("cf-month-count");
+    const kpiIncomeTotal = document.getElementById("cf-income-total");
+    const kpiIncomeCount = document.getElementById("cf-income-count");
     const kpiAllTotal = document.getElementById("cf-all-total");
     const kpiAllCount = document.getElementById("cf-all-count");
+    const kpiNetCard = document.getElementById("cf-net-card");
+    const kpiNetTotal = document.getElementById("cf-net-total");
+    const kpiNetCount = document.getElementById("cf-net-count");
     const kpiBudgetCard = document.querySelector(".kpi-budget");
     const kpiBudgetVal = document.getElementById("cf-budget-remaining");
     const kpiBudgetCaption = document.getElementById("cf-budget-caption");
@@ -6038,16 +6085,54 @@
 
     if (!form || !amountInput || !titleInput || !dateInput || !listEl) return;
 
+    const INCOME_CATEGORIES = [
+      ["salary", "cf.catSalary"],
+      ["freelance", "cf.catFreelance"],
+      ["bonus", "cf.catBonus"],
+      ["family", "cf.catFamily"],
+      ["refund", "cf.catRefund"],
+      ["other_in", "cf.catOtherIn"]
+    ];
+    const EXPENSE_CATEGORIES = [
+      ["food", "cf.catFood"],
+      ["transport", "cf.catTransport"],
+      ["study", "cf.catStudy"],
+      ["shopping", "cf.catShopping"],
+      ["bills", "cf.catBills"],
+      ["health", "cf.catHealth"],
+      ["fun", "cf.catFun"],
+      ["other", "cf.catOther"]
+    ];
+    const INCOME_CHIPS = [
+      [200000, "200.000₫"],
+      [500000, "500.000₫"],
+      [1000000, "1tr₫"],
+      [2000000, "2tr₫"],
+      [5000000, "5tr₫"]
+    ];
+    const EXPENSE_CHIPS = [
+      [20000, "20.000₫"],
+      [50000, "50.000₫"],
+      [100000, "100.000₫"],
+      [200000, "200.000₫"],
+      [500000, "500.000₫"]
+    ];
+
     let expenses = [];
     let monthlyBudget = 0;
     let activeFilter = "all";
+    let flowType = "expense";
     let editingId = null;
+
+    const getEntryType = (item) => (item && item.type === "income" ? "income" : "expense");
 
     const loadCashflow = () => {
       try {
         const raw = localStorage.getItem(CASHFLOW_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        expenses = Array.isArray(parsed) ? parsed : [];
+        expenses = Array.isArray(parsed)
+          ? parsed.map((x) => ({ ...x, type: getEntryType(x) }))
+          : [];
       } catch {
         expenses = [];
       }
@@ -6102,6 +6187,12 @@
 
     const getCatLabel = (c) => {
       const map = {
+        salary: t("cf.catSalary"),
+        freelance: t("cf.catFreelance"),
+        bonus: t("cf.catBonus"),
+        family: t("cf.catFamily"),
+        refund: t("cf.catRefund"),
+        other_in: t("cf.catOtherIn"),
         food: t("cf.catFood"),
         transport: t("cf.catTransport"),
         study: t("cf.catStudy"),
@@ -6125,7 +6216,63 @@
 
     const updateAmountPreview = () => {
       if (!amountPreview) return;
-      amountPreview.textContent = formatMoney(parseMoneyInput(amountInput.value));
+      const val = parseMoneyInput(amountInput.value);
+      amountPreview.textContent = val > 0 ? `${flowType === "income" ? "+" : "−"}${formatMoney(val)}` : formatMoney(0);
+      amountPreview.classList.toggle("is-income", flowType === "income");
+    };
+
+    const applyFlowMode = (nextType = "expense", { preserveCategory = false } = {}) => {
+      flowType = nextType === "income" ? "income" : "expense";
+      const isIncome = flowType === "income";
+
+      typeButtons.forEach((btn) => {
+        const active = (btn.dataset.cfType || "expense") === flowType;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      if (formHeading) {
+        formHeading.textContent = editingId
+          ? t(isIncome ? "cf.editFormTitleIncome" : "cf.editFormTitle")
+          : t(isIncome ? "cf.formTitleIncome" : "cf.formTitle");
+      }
+      if (amountLabel) amountLabel.textContent = t(isIncome ? "cf.labelAmountIncome" : "cf.labelAmount");
+      if (titleLabel) titleLabel.textContent = t(isIncome ? "cf.labelTitleIncome" : "cf.labelTitle");
+      if (dateLabel) dateLabel.textContent = t(isIncome ? "cf.labelDateIncome" : "cf.labelDate");
+      if (amountInput) amountInput.placeholder = t(isIncome ? "cf.amountPlaceholderIncome" : "cf.amountPlaceholder");
+      if (titleInput) titleInput.placeholder = t(isIncome ? "cf.titlePlaceholderIncome" : "cf.titlePlaceholder");
+      if (submitBtn) {
+        submitBtn.classList.toggle("is-income-submit", isIncome);
+        submitBtn.textContent = editingId
+          ? t(isIncome ? "cf.updateBtnIncome" : "cf.updateBtn")
+          : t(isIncome ? "cf.addBtnIncome" : "cf.addBtn");
+      }
+
+      if (categorySelect) {
+        const prevCat = categorySelect.value;
+        const list = isIncome ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+        categorySelect.innerHTML = "";
+        list.forEach(([val, key]) => {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = t(key);
+          categorySelect.appendChild(opt);
+        });
+        if (preserveCategory && list.some(([val]) => val === prevCat)) {
+          categorySelect.value = prevCat;
+        }
+      }
+
+      const chipPresets = isIncome ? INCOME_CHIPS : EXPENSE_CHIPS;
+      quickChips.forEach((chip, idx) => {
+        const preset = chipPresets[idx];
+        if (!preset) return;
+        chip.dataset.cfAmount = String(preset[0]);
+        chip.textContent = preset[1];
+        chip.classList.remove("active");
+      });
+
+      updateAmountPreview();
     };
 
     const setFeedback = (msg, isError = false) => {
@@ -6136,14 +6283,12 @@
     };
 
     const resetFormMode = (preserveDate = true) => {
+      const keepType = flowType;
       editingId = null;
       const keepDate = preserveDate && dateInput.value ? dateInput.value : formatDateYMD(new Date());
       form.reset();
       dateInput.value = keepDate;
-      quickChips.forEach((c) => c.classList.remove("active"));
-      updateAmountPreview();
-      if (formHeading) formHeading.textContent = t("cf.formTitle");
-      if (submitBtn) submitBtn.textContent = t("cf.addBtn");
+      applyFlowMode(keepType, { preserveCategory: false });
       if (cancelEditBtn) cancelEditBtn.hidden = true;
     };
 
@@ -6176,29 +6321,48 @@
       const todayYMD = formatDateYMD(now);
       const thisYM = todayYMD.slice(0, 7);
 
-      const todayItems = expenses.filter((x) => x.date === todayYMD);
-      const monthItems = expenses.filter((x) => x.date && x.date.startsWith(thisYM));
+      const incomeItems = expenses.filter((x) => getEntryType(x) === "income");
+      const expenseItems = expenses.filter((x) => getEntryType(x) === "expense");
 
-      const todaySum = todayItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
-      const monthSum = monthItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
-      const allSum = expenses.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const monthIncomeItems = incomeItems.filter((x) => x.date && x.date.startsWith(thisYM));
+      const todayExpItems = expenseItems.filter((x) => x.date === todayYMD);
+      const monthExpItems = expenseItems.filter((x) => x.date && x.date.startsWith(thisYM));
 
-      if (kpiTodayTotal) kpiTodayTotal.textContent = formatMoney(todaySum);
-      if (kpiTodayCount) {
-        kpiTodayCount.textContent =
-          currentLang === "en" ? `${todayItems.length} item(s)` : `${todayItems.length} khoản chi`;
+      const totalIncome = incomeItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const monthIncome = monthIncomeItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      const totalExpense = expenseItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const todayExpense = todayExpItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const monthExpense = monthExpItems.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      const netBalance = totalIncome - totalExpense;
+
+      if (kpiIncomeTotal) kpiIncomeTotal.textContent = `+${formatMoney(totalIncome)}`;
+      if (kpiIncomeCount) {
+        kpiIncomeCount.textContent =
+          currentLang === "en"
+            ? `This month +${formatMoney(monthIncome)} · ${incomeItems.length} in`
+            : `Tháng này +${formatMoney(monthIncome)} · ${incomeItems.length} khoản thu`;
       }
 
-      if (kpiMonthTotal) kpiMonthTotal.textContent = formatMoney(monthSum);
-      if (kpiMonthCount) {
-        kpiMonthCount.textContent =
-          currentLang === "en" ? `${monthItems.length} item(s) this month` : `${monthItems.length} khoản trong tháng`;
-      }
-
-      if (kpiAllTotal) kpiAllTotal.textContent = formatMoney(allSum);
+      if (kpiAllTotal) kpiAllTotal.textContent = totalExpense > 0 ? `−${formatMoney(totalExpense)}` : formatMoney(0);
       if (kpiAllCount) {
         kpiAllCount.textContent =
-          currentLang === "en" ? `${expenses.length} total recorded` : `Tổng ${expenses.length} khoản đã ghi`;
+          currentLang === "en"
+            ? `Today ${formatMoney(todayExpense)} · Month ${formatMoney(monthExpense)}`
+            : `Hôm nay ${formatMoney(todayExpense)} · Tháng này ${formatMoney(monthExpense)}`;
+      }
+
+      if (kpiNetCard) kpiNetCard.classList.toggle("is-over", netBalance < 0);
+      if (kpiNetTotal) {
+        kpiNetTotal.textContent =
+          netBalance < 0 ? `−${formatMoney(Math.abs(netBalance))}` : netBalance > 0 ? `+${formatMoney(netBalance)}` : formatMoney(0);
+      }
+      if (kpiNetCount) {
+        kpiNetCount.textContent =
+          currentLang === "en"
+            ? `${expenses.length} total (${incomeItems.length} in · ${expenseItems.length} out)`
+            : `${expenses.length} giao dịch (${incomeItems.length} thu · ${expenseItems.length} chi)`;
       }
 
       if (kpiBudgetVal && kpiBudgetCaption && kpiBudgetFill) {
@@ -6209,8 +6373,8 @@
             currentLang === "en" ? 'Click "Set Monthly Budget" to track' : 'Bấm "Đặt hạn mức tháng" để theo dõi';
           kpiBudgetFill.style.width = "0%";
         } else {
-          const remaining = monthlyBudget - monthSum;
-          const pct = Math.min(100, Math.round((monthSum / monthlyBudget) * 100));
+          const remaining = monthlyBudget - monthExpense;
+          const pct = Math.min(100, Math.round((monthExpense / monthlyBudget) * 100));
           const isOver = remaining < 0;
           if (kpiBudgetCard) kpiBudgetCard.classList.toggle("is-over", isOver);
           kpiBudgetVal.textContent = isOver
@@ -6221,8 +6385,8 @@
               ? `Exceeded budget of ${formatMoney(monthlyBudget)}`
               : `Vượt hạn mức ${formatMoney(monthlyBudget)}`
             : currentLang === "en"
-              ? `Used ${pct}% of ${formatMoney(monthlyBudget)}`
-              : `Đã dùng ${pct}% / ${formatMoney(monthlyBudget)}`;
+              ? `Spent ${pct}% of ${formatMoney(monthlyBudget)}`
+              : `Đã chi ${pct}% / ${formatMoney(monthlyBudget)}`;
           kpiBudgetFill.style.width = `${pct}%`;
         }
       }
@@ -6241,6 +6405,9 @@
 
       const filtered = expenses
         .filter((item) => {
+          const flow = getEntryType(item);
+          if (activeFilter === "income") return flow === "income";
+          if (activeFilter === "expense") return flow === "expense";
           if (activeFilter === "today") return item.date === todayYMD;
           if (activeFilter === "week") return item.date >= weekStart && item.date <= weekEnd;
           if (activeFilter === "month") return item.date && item.date.startsWith(thisYM);
@@ -6250,7 +6417,8 @@
         .filter((item) => (monthVal === "all" ? true : item.date && item.date.startsWith(monthVal)))
         .filter((item) => {
           if (!query) return true;
-          const hay = `${item.title} ${item.note || ""} ${getCatLabel(item.category)}`.toLowerCase();
+          const flowTxt = getEntryType(item) === "income" ? "thu nhận vào income" : "chi ra expense";
+          const hay = `${item.title} ${item.note || ""} ${getCatLabel(item.category)} ${flowTxt}`.toLowerCase();
           return hay.includes(query);
         })
         .sort((a, b) => {
@@ -6259,45 +6427,62 @@
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
-      const filteredTotal = filtered.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const filteredIn = filtered
+        .filter((x) => getEntryType(x) === "income")
+        .reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const filteredOut = filtered
+        .filter((x) => getEntryType(x) === "expense")
+        .reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const filteredNet = filteredIn - filteredOut;
+      const filteredGross = filteredIn + filteredOut;
+
       if (filteredSummary) {
-        filteredSummary.textContent =
-          currentLang === "en"
-            ? `Showing ${filtered.length} expense(s) · Total used: ${formatMoney(filteredTotal)}`
-            : `Đang tổng hợp ${filtered.length} khoản · Tổng đã sử dụng: ${formatMoney(filteredTotal)}`;
+        if (currentLang === "en") {
+          filteredSummary.textContent =
+            `Showing ${filtered.length} item(s) · In: +${formatMoney(filteredIn)} · Out: −${formatMoney(filteredOut)} · Net: ${filteredNet >= 0 ? "+" : "−"}${formatMoney(Math.abs(filteredNet))}`;
+        } else {
+          filteredSummary.textContent =
+            `Đang xem ${filtered.length} giao dịch · Nhận vào: +${formatMoney(filteredIn)} · Đã chi: −${formatMoney(filteredOut)} · Còn lại: ${filteredNet >= 0 ? "+" : "−"}${formatMoney(Math.abs(filteredNet))}`;
+        }
       }
 
       if (categoryBarsEl) {
-        if (!filtered.length || filteredTotal <= 0) {
+        if (!filtered.length || filteredGross <= 0) {
           categoryBarsEl.hidden = true;
           categoryBarsEl.innerHTML = "";
         } else {
           categoryBarsEl.hidden = false;
-          const totalsByCat = new Map();
+          const totalsByKey = new Map();
           filtered.forEach((item) => {
-            const c = item.category || "other";
-            totalsByCat.set(c, (totalsByCat.get(c) || 0) + (Number(item.amount) || 0));
+            const flow = getEntryType(item);
+            const c = item.category || (flow === "income" ? "other_in" : "other");
+            const k = `${flow}|${c}`;
+            const cur = totalsByKey.get(k) || { flow, cat: c, amt: 0 };
+            cur.amt += Number(item.amount) || 0;
+            totalsByKey.set(k, cur);
           });
-          const sortedCats = Array.from(totalsByCat.entries()).sort((a, b) => b[1] - a[1]);
+          const sortedCats = Array.from(totalsByKey.values()).sort((a, b) => b.amt - a.amt);
           categoryBarsEl.innerHTML = "";
-          sortedCats.slice(0, 5).forEach(([cat, amt]) => {
-            const pct = Math.max(1, Math.round((amt / filteredTotal) * 100));
+          sortedCats.slice(0, 5).forEach(({ flow, cat, amt }) => {
+            const denom = flow === "income" ? Math.max(filteredIn, 1) : Math.max(filteredOut, 1);
+            const pct = Math.max(1, Math.round((amt / denom) * 100));
             const row = document.createElement("div");
             row.className = "cf-bar-row";
 
             const head = document.createElement("div");
             head.className = "cf-bar-head";
             const left = document.createElement("span");
-            left.textContent = `${getCatLabel(cat)} (${pct}%)`;
+            const flowTag = flow === "income" ? (currentLang === "en" ? "[In]" : "[Thu]") : (currentLang === "en" ? "[Out]" : "[Chi]");
+            left.textContent = `${flowTag} ${getCatLabel(cat)} (${pct}%)`;
             const right = document.createElement("span");
-            right.textContent = formatMoney(amt);
+            right.textContent = `${flow === "income" ? "+" : "−"}${formatMoney(amt)}`;
             head.appendChild(left);
             head.appendChild(right);
 
             const track = document.createElement("div");
             track.className = "cf-bar-track";
             const fill = document.createElement("div");
-            fill.className = "cf-bar-fill";
+            fill.className = `cf-bar-fill${flow === "income" ? " is-income" : ""}`;
             fill.style.width = `${pct}%`;
             track.appendChild(fill);
 
@@ -6318,8 +6503,9 @@
       }
 
       filtered.forEach((item) => {
+        const isIncome = getEntryType(item) === "income";
         const card = document.createElement("article");
-        card.className = "cf-expense-item";
+        card.className = `cf-expense-item ${isIncome ? "is-income" : "is-expense"}`;
 
         const main = document.createElement("div");
         main.className = "cf-expense-main";
@@ -6338,6 +6524,13 @@
 
         const badges = document.createElement("div");
         badges.className = "task-badges";
+
+        const flowBadge = document.createElement("span");
+        flowBadge.className = `task-badge ${isIncome ? "badge-flow-income" : "badge-flow-expense"}`;
+        flowBadge.textContent = isIncome
+          ? currentLang === "en" ? "+ Income" : "+ Tiền vào"
+          : currentLang === "en" ? "− Expense" : "− Tiền chi";
+        badges.appendChild(flowBadge);
 
         const dBadge = document.createElement("span");
         dBadge.className = "task-badge badge-date";
@@ -6367,8 +6560,8 @@
         right.className = "cf-expense-right";
 
         const amtSpan = document.createElement("strong");
-        amtSpan.className = "cf-expense-amount";
-        amtSpan.textContent = `-${formatMoney(item.amount)}`;
+        amtSpan.className = `cf-expense-amount${isIncome ? " is-income" : ""}`;
+        amtSpan.textContent = `${isIncome ? "+" : "−"}${formatMoney(item.amount)}`;
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
@@ -6376,20 +6569,21 @@
         const editBtn = document.createElement("button");
         editBtn.type = "button";
         editBtn.className = "task-icon-btn";
-        editBtn.setAttribute("aria-label", currentLang === "en" ? "Edit expense" : "Sửa khoản chi");
+        editBtn.setAttribute("aria-label", currentLang === "en" ? "Edit transaction" : "Sửa giao dịch");
         editBtn.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
         editBtn.addEventListener("click", () => {
           editingId = item.id;
+          applyFlowMode(isIncome ? "income" : "expense", { preserveCategory: false });
           amountInput.value = String(item.amount);
           updateAmountPreview();
           titleInput.value = item.title;
           dateInput.value = item.date;
-          categorySelect.value = item.category || "other";
+          if (categorySelect && Array.from(categorySelect.options || []).some((o) => o.value === item.category)) {
+            categorySelect.value = item.category;
+          }
           methodSelect.value = item.method || "transfer";
           noteInput.value = item.note || "";
-          if (formHeading) formHeading.textContent = t("cf.editFormTitle");
-          if (submitBtn) submitBtn.textContent = t("cf.updateBtn");
           if (cancelEditBtn) cancelEditBtn.hidden = false;
           setFeedback("");
           form.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -6399,7 +6593,7 @@
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "task-icon-btn delete";
-        delBtn.setAttribute("aria-label", currentLang === "en" ? "Delete expense" : "Xóa khoản chi");
+        delBtn.setAttribute("aria-label", currentLang === "en" ? "Delete transaction" : "Xóa giao dịch");
         delBtn.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
         delBtn.addEventListener("click", () => {
@@ -6426,6 +6620,12 @@
       refreshMonthOptions();
       renderCashflowList();
     };
+
+    typeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFlowMode(btn.dataset.cfType || "expense", { preserveCategory: true });
+      });
+    });
 
     amountInput.addEventListener("input", () => {
       quickChips.forEach((c) => c.classList.remove("active"));
@@ -6456,10 +6656,11 @@
       }
 
       const payload = {
+        type: flowType,
         amount,
         title,
         date,
-        category: categorySelect.value || "other",
+        category: categorySelect.value || (flowType === "income" ? "other_in" : "other"),
         method: methodSelect.value || "transfer",
         note: noteInput.value.trim()
       };
@@ -6467,7 +6668,7 @@
       const nowTs = Date.now();
       if (editingId) {
         expenses = expenses.map((x) => (x.id === editingId ? { ...x, ...payload, updatedAt: nowTs } : x));
-        setFeedback(t("cf.updatedMsg"));
+        setFeedback(t(flowType === "income" ? "cf.updatedMsgIncome" : "cf.updatedMsg"));
       } else {
         expenses.unshift({
           id: `cf-${nowTs}-${Math.random().toString(36).slice(2, 7)}`,
@@ -6475,7 +6676,7 @@
           createdAt: nowTs,
           updatedAt: nowTs
         });
-        setFeedback(t("cf.savedMsg"));
+        setFeedback(t(flowType === "income" ? "cf.savedMsgIncome" : "cf.savedMsg"));
       }
 
       saveCashflow();
@@ -6515,9 +6716,10 @@
 
     if (exportCsvBtn) {
       exportCsvBtn.addEventListener("click", () => {
-        const headers = ["Ngày", "Khoản chi", "Số tiền (VNĐ)", "Danh mục", "Hình thức", "Ghi chú"];
+        const headers = ["Ngày", "Loại", "Nội dung", "Số tiền (VNĐ)", "Danh mục", "Hình thức", "Ghi chú"];
         const rows = expenses.map((x) => [
           x.date,
+          getEntryType(x) === "income" ? "Tiền vào (+)" : "Tiền chi (-)",
           `"${String(x.title || "").replace(/"/g, '""')}"`,
           x.amount,
           `"${getCatLabel(x.category)}"`,
@@ -6565,11 +6767,11 @@
 
     loadCashflow();
     dateInput.value = formatDateYMD(new Date());
-    updateAmountPreview();
+    applyFlowMode("expense", { preserveCategory: false });
     renderCashflowAll();
 
     workspaceSync.onCashflowUpdate(({ expenses: nextExpenses, monthlyBudget: nextBudget, hasBudget }) => {
-      expenses = Array.isArray(nextExpenses) ? nextExpenses : [];
+      expenses = Array.isArray(nextExpenses) ? nextExpenses.map((x) => ({ ...x, type: getEntryType(x) })) : [];
       if (hasBudget) {
         monthlyBudget = nextBudget;
       }
@@ -6577,9 +6779,7 @@
     });
 
     onLanguageChangedCallbacks.push(() => {
-      if (formHeading) formHeading.textContent = editingId ? t("cf.editFormTitle") : t("cf.formTitle");
-      if (submitBtn) submitBtn.textContent = editingId ? t("cf.updateBtn") : t("cf.addBtn");
-      updateAmountPreview();
+      applyFlowMode(flowType, { preserveCategory: true });
       renderCashflowAll();
     });
   }

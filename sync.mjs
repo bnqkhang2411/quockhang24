@@ -78,6 +78,7 @@ export function sanitizeExpense(raw) {
   const updatedAt = toTimestamp(raw.updatedAt) || createdAt;
   return {
     id,
+    type: raw.type === "income" ? "income" : "expense",
     amount,
     title,
     date: String(raw.date || "").slice(0, 20),

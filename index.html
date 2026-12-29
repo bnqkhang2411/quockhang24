@@ -35,7 +35,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261229b">
+  <link rel="stylesheet" href="styles.css?v=20261229c">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
@@ -709,9 +709,9 @@
         <div class="section-head-split">
           <div>
             <span class="section-tagline" data-i18n="cf.eyebrow">// TÀI CHÍNH CÁ NHÂN</span>
-            <h2 class="section-title" data-i18n="cf.title">Quản Lý Dòng Tiền &amp; Chi Tiêu</h2>
+            <h2 class="section-title" data-i18n="cf.title">Quản Lý Dòng Tiền Thu &amp; Chi</h2>
             <p class="section-lead" data-i18n="cf.subtitle">
-              Ghi lại từng khoản đã chi trong ngày hoặc trong tháng — hệ thống tự động cộng tổng số tiền bạn đã sử dụng, phân loại theo danh mục và theo dõi hạn mức chi tiêu.
+              Ghi lại tiền nhận vào (lương, trợ cấp, thưởng...) và từng khoản đã chi trong ngày hoặc tháng — tự động tính tổng thu, tổng chi, số dư còn lại và đồng bộ hai chiều.
             </p>
           </div>
 
@@ -720,24 +720,24 @@
           </div>
         </div>
 
-        <!-- 4 KPI cards tổng hợp dòng tiền -->
+        <!-- 4 KPI cards tổng hợp dòng tiền Thu - Chi - Số dư -->
         <div class="cashflow-kpis">
-          <article class="cf-kpi-card kpi-today">
-            <span class="cf-kpi-label" data-i18n="cf.kpiToday">Đã chi hôm nay</span>
-            <strong class="cf-kpi-val" id="cf-today-total">0 ₫</strong>
-            <span class="cf-kpi-sub" id="cf-today-count">0 khoản chi</span>
+          <article class="cf-kpi-card kpi-income">
+            <span class="cf-kpi-label" data-i18n="cf.kpiIncome">Tổng tiền đã nhận (Tiền vào)</span>
+            <strong class="cf-kpi-val" id="cf-income-total">+0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-income-count">Tháng này +0 ₫ · 0 khoản thu</span>
           </article>
 
-          <article class="cf-kpi-card kpi-month">
-            <span class="cf-kpi-label" data-i18n="cf.kpiMonth">Đã chi tháng này</span>
-            <strong class="cf-kpi-val" id="cf-month-total">0 ₫</strong>
-            <span class="cf-kpi-sub" id="cf-month-count">0 khoản trong tháng</span>
+          <article class="cf-kpi-card kpi-expense">
+            <span class="cf-kpi-label" data-i18n="cf.kpiExpense">Tổng tiền đã chi (Tiền ra)</span>
+            <strong class="cf-kpi-val" id="cf-all-total">-0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-all-count">Hôm nay 0 ₫ · Tháng này 0 ₫</span>
           </article>
 
-          <article class="cf-kpi-card kpi-all">
-            <span class="cf-kpi-label" data-i18n="cf.kpiAll">Tổng tiền đã sử dụng</span>
-            <strong class="cf-kpi-val" id="cf-all-total">0 ₫</strong>
-            <span class="cf-kpi-sub" id="cf-all-count">Tổng 0 khoản đã ghi</span>
+          <article class="cf-kpi-card kpi-net" id="cf-net-card">
+            <span class="cf-kpi-label" data-i18n="cf.kpiNet">Số dư hiện có (Thu − Chi)</span>
+            <strong class="cf-kpi-val" id="cf-net-total">0 ₫</strong>
+            <span class="cf-kpi-sub" id="cf-net-count">0 giao dịch (0 thu · 0 chi)</span>
           </article>
 
           <article class="cf-kpi-card kpi-budget">
@@ -751,16 +751,25 @@
         </div>
 
         <div class="cashflow-grid">
-          <!-- Form nhập khoản chi -->
+          <!-- Form nhập khoản nhận vào / khoản chi -->
           <form class="cashflow-form-card" id="cashflow-form" novalidate>
             <div class="planner-form-head">
               <h3 id="cf-form-heading" data-i18n="cf.formTitle">Ghi khoản chi tiêu mới</h3>
               <span class="planner-auto-badge" data-i18n="planner.autoSaved">Tự động lưu</span>
             </div>
 
+            <div class="cf-type-switch" role="group" aria-label="Chọn loại giao dịch dòng tiền">
+              <button type="button" class="cf-type-btn" data-cf-type="income" aria-pressed="false" data-i18n="cf.typeIncome">
+                + Tiền nhận vào
+              </button>
+              <button type="button" class="cf-type-btn active" data-cf-type="expense" aria-pressed="true" data-i18n="cf.typeExpense">
+                − Tiền đã chi
+              </button>
+            </div>
+
             <div class="form-field">
               <div class="cf-amount-label-row">
-                <label for="cf-amount" data-i18n="cf.labelAmount">Số tiền đã chi (VNĐ) *</label>
+                <label for="cf-amount" id="cf-amount-label" data-i18n="cf.labelAmount">Số tiền đã chi (VNĐ) *</label>
                 <span class="cf-amount-preview" id="cf-amount-preview">0 ₫</span>
               </div>
               <input
@@ -768,10 +777,10 @@
                 inputmode="numeric"
                 id="cf-amount"
                 name="amount"
-                placeholder="Ví dụ: 50000 hoặc 150.000"
+                placeholder="Ví dụ: 50000, 150.000 hoặc 50k"
                 required
               >
-              <div class="cf-amount-chips" aria-label="Chọn nhanh số tiền">
+              <div class="cf-amount-chips" id="cf-amount-chips" aria-label="Chọn nhanh số tiền">
                 <button type="button" class="quick-chip cf-chip" data-cf-amount="20000">20.000₫</button>
                 <button type="button" class="quick-chip cf-chip" data-cf-amount="50000">50.000₫</button>
                 <button type="button" class="quick-chip cf-chip" data-cf-amount="100000">100.000₫</button>
@@ -781,13 +790,13 @@
             </div>
 
             <div class="form-field">
-              <label for="cf-title" data-i18n="cf.labelTitle">Chi cho việc gì *</label>
+              <label for="cf-title" id="cf-title-label" data-i18n="cf.labelTitle">Chi cho việc gì *</label>
               <input type="text" id="cf-title" name="title" placeholder="Ví dụ: Cơm trưa, Đổ xăng, Mua giáo trình..." required>
             </div>
 
             <div class="form-row">
               <div class="form-field">
-                <label for="cf-date" data-i18n="cf.labelDate">Ngày chi *</label>
+                <label for="cf-date" id="cf-date-label" data-i18n="cf.labelDate">Ngày chi *</label>
                 <input type="date" id="cf-date" name="date" required>
               </div>
 
@@ -829,20 +838,28 @@
             <p class="form-feedback" id="cf-feedback" role="status" aria-live="polite"></p>
           </form>
 
-          <!-- Bảng thống kê & danh sách chi tiêu -->
+          <!-- Bảng thống kê & danh sách dòng tiền -->
           <div class="cashflow-board-card">
             <div class="planner-toolbar">
               <div class="planner-filter-tabs" role="tablist" aria-label="Lọc dòng tiền">
                 <button type="button" class="p-filter-btn cf-filter-btn active" data-cfilter="all" data-i18n="cf.fAll">Tất cả</button>
+                <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="income" data-i18n="cf.fIncome">Tiền vào (+)</button>
+                <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="expense" data-i18n="cf.fExpense">Tiền chi (−)</button>
                 <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="today" data-i18n="cf.fToday">Hôm nay</button>
                 <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="week" data-i18n="cf.fWeek">Tuần này</button>
                 <button type="button" class="p-filter-btn cf-filter-btn" data-cfilter="month" data-i18n="cf.fMonth">Tháng này</button>
               </div>
 
               <div class="cf-search-grid">
-                <input type="search" id="cf-search" class="planner-search-input" placeholder="Tìm khoản chi..." aria-label="Tìm khoản chi">
+                <input type="search" id="cf-search" class="planner-search-input" placeholder="Tìm khoản thu / chi..." aria-label="Tìm khoản thu hoặc chi">
                 <select id="cf-cat-filter" class="planner-month-select" aria-label="Lọc theo danh mục">
                   <option value="all" data-i18n="cf.allCats">Mọi danh mục</option>
+                  <option value="salary" data-i18n="cf.catSalary">Lương / Trợ cấp</option>
+                  <option value="freelance" data-i18n="cf.catFreelance">Làm thêm / Freelance</option>
+                  <option value="bonus" data-i18n="cf.catBonus">Thưởng / Học bổng</option>
+                  <option value="family" data-i18n="cf.catFamily">Gia đình gửi</option>
+                  <option value="refund" data-i18n="cf.catRefund">Hoàn tiền / Bán đồ</option>
+                  <option value="other_in" data-i18n="cf.catOtherIn">Thu khác</option>
                   <option value="food" data-i18n="cf.catFood">Ăn uống</option>
                   <option value="transport" data-i18n="cf.catTransport">Di chuyển / Xăng</option>
                   <option value="study" data-i18n="cf.catStudy">Học tập / Công việc</option>
@@ -850,7 +867,7 @@
                   <option value="bills" data-i18n="cf.catBills">Hóa đơn / Nhà ở</option>
                   <option value="health" data-i18n="cf.catHealth">Sức khỏe</option>
                   <option value="fun" data-i18n="cf.catFun">Giải trí</option>
-                  <option value="other" data-i18n="cf.catOther">Khác</option>
+                  <option value="other" data-i18n="cf.catOther">Chi khác</option>
                 </select>
                 <select id="cf-month-filter" class="planner-month-select" aria-label="Lọc theo tháng">
                   <option value="all" data-i18n="planner.allMonths">Mọi tháng</option>
@@ -859,7 +876,7 @@
             </div>
 
             <div class="cf-summary-strip" id="cf-filtered-summary" aria-live="polite">
-              Đang tổng hợp: 0 khoản · Đã sử dụng 0 ₫
+              Đang tổng hợp: 0 giao dịch · Thu +0 ₫ · Chi −0 ₫
             </div>
 
             <div class="cf-breakdown" id="cf-category-bars" hidden></div>
@@ -1659,6 +1676,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261229b"></script>
+  <script src="script.js?v=20261229c"></script>
 </body>
 </html>

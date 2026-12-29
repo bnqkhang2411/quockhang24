@@ -2810,6 +2810,20 @@ select {
   letter-spacing: -0.02em;
 }
 
+.cf-kpi-card.kpi-income {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.04));
+  border-color: rgba(16, 185, 129, 0.34);
+}
+
+.cf-kpi-card.kpi-net {
+  background: var(--bg-card-tint);
+  border-color: var(--border-strong);
+}
+
+.cf-kpi-card.kpi-income .cf-kpi-val { color: var(--color-emerald); }
+.cf-kpi-card.kpi-expense .cf-kpi-val { color: var(--color-coral); }
+.cf-kpi-card.kpi-net .cf-kpi-val { color: var(--color-ocean); }
+.cf-kpi-card.kpi-net.is-over .cf-kpi-val { color: var(--color-coral); }
 .cf-kpi-card.kpi-today .cf-kpi-val { color: var(--color-sky); }
 .cf-kpi-card.kpi-month .cf-kpi-val { color: var(--color-cobalt); }
 .cf-kpi-card.kpi-budget .cf-kpi-val { color: var(--color-emerald); }
@@ -2862,6 +2876,56 @@ select {
   display: flex;
   flex-direction: column;
   gap: 15px;
+}
+
+.cf-type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-strong);
+}
+
+.cf-type-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.cf-type-btn:hover {
+  color: var(--text-primary);
+}
+
+.cf-type-btn[data-cf-type="income"].active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+}
+
+.cf-type-btn[data-cf-type="expense"].active {
+  background: var(--accent-grad);
+  color: var(--text-on-solid);
+  box-shadow: var(--glow-ocean);
+}
+
+.btn-submit.is-income-submit {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+}
+
+.cf-amount-preview.is-income {
+  color: var(--color-emerald);
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
 }
 
 .cf-amount-label-row {
@@ -2949,6 +3013,10 @@ select {
   background: var(--accent-grad);
 }
 
+.cf-bar-fill.is-income {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
 .cf-list {
   display: flex;
   flex-direction: column;
@@ -2967,8 +3035,22 @@ select {
   border-radius: 18px;
   background: var(--bg-card-solid);
   border: 1px solid var(--border-glass);
-  border-left: 4px solid var(--color-ocean);
+  border-left: 4px solid var(--color-coral);
   box-shadow: var(--shadow-card);
+}
+
+.cf-expense-item.is-income {
+  border-left-color: var(--color-emerald);
+}
+
+.badge-flow-income {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--color-emerald);
+}
+
+.badge-flow-expense {
+  background: rgba(225, 29, 72, 0.14);
+  color: var(--color-coral);
 }
 
 .cf-expense-main {
@@ -2998,6 +3080,10 @@ select {
   font-weight: 800;
   color: var(--color-coral);
   white-space: nowrap;
+}
+
+.cf-expense-amount.is-income {
+  color: var(--color-emerald);
 }
 
 .pulse-dot {
