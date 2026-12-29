@@ -233,13 +233,13 @@
       "util.eyebrow": "// TIỆN ÍCH XỬ LÝ ẢNH",
       "util.title": "Chuyển Đổi Ảnh Hàng Loạt Sang .JPG",
       "util.subtitle":
-        "Tải lên nhiều ảnh hoặc chọn hàng loạt cùng lúc (tối đa 100 MB / lần) từ PNG, WEBP, BMP, GIF, SVG, AVIF... Hệ thống chuyển toàn bộ sang đuôi .JPG chuẩn ngay trên trình duyệt và cho phép tải về tất cả chỉ với 1 nút bấm.",
+        "Tải lên nhiều ảnh hoặc chọn hàng loạt cùng lúc (tối đa 100 MB / lần) từ mọi định dạng (HEIC/HEIF iPhone, TIFF, RAW, TGA, PNG, WEBP, BMP, GIF, SVG, AVIF, ICO...). Hệ thống tự chuyển sang .JPG chuẩn trên trình duyệt và tải về tất cả chỉ với 1 nút bấm.",
       "util.limitBadge": "TỐI ĐA 100 MB / LẦN · NHIỀU ẢNH CÙNG LÚC",
       "util.dropTitle": "Chọn hoặc kéo thả hàng loạt ảnh vào đây",
-      "util.dropHint": "Hỗ trợ chọn cùng lúc nhiều file ảnh (PNG, WEBP, JPG, JPEG, BMP, GIF, SVG, AVIF...) · Tổng tối đa 100 MB/lần",
+      "util.dropHint": "Hỗ trợ mọi đuôi ảnh (HEIC/HEIF iPhone, TIFF, PNG, WEBP, JPG, BMP, GIF, SVG, AVIF, TGA, ICO, RAW...) · Tổng tối đa 100 MB/lần",
       "util.pickBtn": "+ Chọn nhiều ảnh (≤ 100 MB)",
       "util.qualityLabel": "Chất lượng ảnh .JPG",
-      "util.bgLabel": "Nền cho ảnh trong suốt (PNG/WEBP)",
+      "util.bgLabel": "Nền cho ảnh trong suốt (PNG/WEBP/SVG/TIFF)",
       "util.bgWhite": "Trắng tinh (Mặc định)",
       "util.bgLight": "Trắng ngà / Xám nhạt",
       "util.bgDark": "Tối (Slate Đậm)",
@@ -608,13 +608,13 @@
       "util.eyebrow": "// BATCH IMAGE UTILITIES",
       "util.title": "Batch Convert Images to .JPG",
       "util.subtitle":
-        "Upload multiple images at once (up to 100 MB per batch) from PNG, WEBP, BMP, GIF, SVG, AVIF... Converts everything to standard .JPG locally with one-click download all.",
+        "Upload multiple images at once (up to 100 MB per batch) in any format (HEIC/HEIF, TIFF, RAW, TGA, PNG, WEBP, BMP, GIF, SVG, AVIF, ICO...). Converts everything to standard .JPG locally with one-click download all.",
       "util.limitBadge": "UP TO 100 MB / BATCH · MULTI-IMAGE",
       "util.dropTitle": "Drop or select multiple images here",
-      "util.dropHint": "Select many image files at once (PNG, WEBP, JPG, JPEG, BMP, GIF, SVG, AVIF...) · Max 100 MB per batch",
+      "util.dropHint": "Supports all image extensions (HEIC/HEIF, TIFF, PNG, WEBP, JPG, BMP, GIF, SVG, AVIF, TGA, ICO, RAW...) · Max 100 MB per batch",
       "util.pickBtn": "+ Select Images (≤ 100 MB)",
       "util.qualityLabel": ".JPG Quality",
-      "util.bgLabel": "Background for transparent images",
+      "util.bgLabel": "Background for transparent images (PNG/WEBP/SVG/TIFF)",
       "util.bgWhite": "Pure White (Default)",
       "util.bgLight": "Soft Ivory / Light Gray",
       "util.bgDark": "Dark Slate",
@@ -1803,6 +1803,9 @@
   let pdfJsScriptPromise = null;
   let mammothScriptPromise = null;
   let xlsxScriptPromise = null;
+  let heicScriptPromise = null;
+  let pakoScriptPromise = null;
+  let tiffScriptPromise = null;
 
   async function loadScriptLibrary(checkFn, sources, errorMsg) {
     if (checkFn()) return checkFn();
@@ -1885,6 +1888,59 @@
       });
     }
     return xlsxScriptPromise;
+  }
+
+  async function ensureHeicDecoderLoaded() {
+    if (typeof window.heic2any === "function") {
+      return window.heic2any;
+    }
+    if (!heicScriptPromise) {
+      heicScriptPromise = loadScriptLibrary(
+        () => (typeof window.heic2any === "function" ? window.heic2any : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/img/heic2any.min.js"), useCors: false, timeoutMs: 18000 },
+          { url: "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js", useCors: true, timeoutMs: 25000 }
+        ],
+        "HEIC/HEIF decoder library unavailable"
+      ).catch((err) => {
+        heicScriptPromise = null;
+        throw err;
+      });
+    }
+    return heicScriptPromise;
+  }
+
+  async function ensureTiffDecoderLoaded() {
+    if (window.UTIF && typeof window.UTIF.decode === "function") {
+      return window.UTIF;
+    }
+    if (!pakoScriptPromise && !(window.pako && typeof window.pako.inflate === "function")) {
+      pakoScriptPromise = loadScriptLibrary(
+        () => (window.pako && typeof window.pako.inflate === "function" ? window.pako : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/img/pako_inflate.min.js"), useCors: false, timeoutMs: 10000 },
+          { url: "https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js", useCors: true, timeoutMs: 15000 }
+        ],
+        "Pako inflate optional"
+      ).catch(() => null);
+    }
+    if (pakoScriptPromise) {
+      await pakoScriptPromise.catch(() => null);
+    }
+    if (!tiffScriptPromise) {
+      tiffScriptPromise = loadScriptLibrary(
+        () => (window.UTIF && typeof window.UTIF.decode === "function" ? window.UTIF : null),
+        [
+          { url: resolveLocalAssetUrl("vendor/img/UTIF.js"), useCors: false, timeoutMs: 12000 },
+          { url: "https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js", useCors: true, timeoutMs: 20000 }
+        ],
+        "TIFF/UTIF decoder library unavailable"
+      ).catch((err) => {
+        tiffScriptPromise = null;
+        throw err;
+      });
+    }
+    return tiffScriptPromise;
   }
 
   async function readFileAsUtf8(file) {
@@ -7016,14 +7072,370 @@
       if (progressFill) progressFill.style.width = `${safe}%`;
     };
 
-    const isLikelyImageFile = (file) => {
-      if (!file) return false;
-      if (file.type && file.type.startsWith("image/")) return true;
-      const ext = (file.name || "").split(".").pop().toLowerCase();
-      return /^(png|jpg|jpeg|webp|bmp|gif|svg|avif|ico|jfif|tif|tiff)$/.test(ext);
+    const KNOWN_IMAGE_EXTENSIONS =
+      /^(png|jpg|jpeg|jpe|jfif|pjpeg|pjp|webp|gif|bmp|dib|svg|svgz|ico|cur|apng|avif|heic|heif|hif|tif|tiff|tga|icb|vda|vst|jxl|jp2|j2k|jpf|jpx|psd|dng|cr2|cr3|nef|arw|orf|rw2|raf|srw|pef|kdc|ppm|pgm|pbm|pnm|xbm|wbmp|raw|pic)$/;
+    const NON_IMAGE_EXTENSIONS =
+      /^(pdf|doc|docx|xls|xlsx|csv|txt|md|ics|zip|rar|7z|tar|gz|mp3|wav|ogg|m4a|flac|mp4|mov|mkv|avi|webm|exe|msi|dmg|apk|ipa|js|mjs|ts|css|html|htm|json|xml)$/;
+    const CAMERA_RAW_EXTENSIONS = /^(dng|cr2|cr3|nef|arw|orf|rw2|raf|srw|pef|kdc|raw)$/;
+
+    const readFileBytes = async (file, maxBytes) => {
+      if (!file) return new Uint8Array(0);
+      try {
+        const slice = typeof maxBytes === "number" && typeof file.slice === "function"
+          ? file.slice(0, maxBytes)
+          : file;
+        if (typeof slice.arrayBuffer === "function") {
+          return new Uint8Array(await slice.arrayBuffer());
+        }
+      } catch {}
+      return new Uint8Array(0);
     };
 
-    const convertSingleImageToJpg = async (file, quality, bgColor) => {
+    const sniffImageKindFromBytes = (bytes) => {
+      if (!bytes || bytes.length < 2) return "";
+      const ascii = (start, len) => {
+        if (start + len > bytes.length) return "";
+        let s = "";
+        for (let i = start; i < start + len; i += 1) s += String.fromCharCode(bytes[i]);
+        return s;
+      };
+      if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
+      if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "png";
+      if (bytes.length >= 6 && (ascii(0, 6) === "GIF87a" || ascii(0, 6) === "GIF89a")) return "gif";
+      if (bytes.length >= 2 && bytes[0] === 0x42 && bytes[1] === 0x4d) return "bmp";
+      if (bytes.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 4) === "WEBP") return "webp";
+      if (bytes.length >= 4 && ascii(0, 4) === "8BPS") return "psd";
+      if (bytes.length >= 12 && ascii(4, 4) === "ftyp") {
+        const scanEnd = Math.min(bytes.length - 4, 48);
+        for (let off = 8; off <= scanEnd; off += 4) {
+          const brand = ascii(off, 4);
+          if (/^(heic|heix|hevc|hevx|mif1|msf1)$/.test(brand)) return "heic";
+          if (/^(avif|avis)$/.test(brand)) return "avif";
+          if (brand === "jxl ") return "jxl";
+        }
+        return "heic";
+      }
+      if ((bytes[0] === 0xff && bytes[1] === 0x0a) || (bytes.length >= 12 && ascii(4, 8) === "JXL \r\n\x87\n")) {
+        return "jxl";
+      }
+      if (
+        bytes.length >= 4 &&
+        ((bytes[0] === 0x49 && bytes[1] === 0x49 && (bytes[2] === 0x2a || bytes[2] === 0x52)) ||
+          (bytes[0] === 0x4d && bytes[1] === 0x4d && bytes[2] === 0x00 && bytes[3] === 0x2a))
+      ) {
+        return "tiff";
+      }
+      if (
+        bytes.length >= 22 &&
+        bytes[0] === 0x00 &&
+        bytes[1] === 0x00 &&
+        (bytes[2] === 0x01 || bytes[2] === 0x02) &&
+        bytes[3] === 0x00
+      ) {
+        const icoCount = bytes[4] | (bytes[5] << 8);
+        const firstImgOffset = bytes[18] | (bytes[19] << 8) | (bytes[20] << 16) | (bytes[21] << 24);
+        if (icoCount >= 1 && icoCount <= 64 && firstImgOffset === 6 + icoCount * 16) {
+          return "ico";
+        }
+      }
+      if (bytes.length >= 3 && bytes[0] === 0x50 && bytes[1] >= 0x31 && bytes[1] <= 0x36 && bytes[2] <= 0x20) {
+        return "netpbm";
+      }
+      const headText = ascii(0, Math.min(bytes.length, 64)).trimStart().toLowerCase();
+      if (headText.startsWith("<svg") || (headText.startsWith("<?xml") && headText.includes("<svg"))) {
+        return "svg";
+      }
+      if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+        return "gzip";
+      }
+      return "";
+    };
+
+    const detectImageFormat = async (file) => {
+      if (!file) return { accepted: false, kind: "", ext: "" };
+      const rawName = String(file.name || "");
+      const ext = rawName.includes(".") ? rawName.split(".").pop().toLowerCase() : "";
+      const mime = String(file.type || "").toLowerCase();
+
+      const headerBytes = await readFileBytes(file, 64);
+      const byteKind = sniffImageKindFromBytes(headerBytes);
+      if (byteKind === "gzip") {
+        if (ext === "svgz" || mime.includes("svg")) {
+          return { accepted: true, kind: "svgz", ext: ext || "svgz" };
+        }
+        return { accepted: false, kind: "", ext };
+      }
+      if (byteKind) {
+        return { accepted: true, kind: byteKind, ext: ext || byteKind };
+      }
+
+      if (mime === "image/heic" || mime === "image/heif" || mime === "image/heic-sequence" || mime === "image/heif-sequence" || mime === "application/heic" || /^(heic|heif|hif)$/.test(ext)) {
+        return { accepted: true, kind: "heic", ext: ext || "heic" };
+      }
+      if (mime === "image/tiff" || /^(tif|tiff)$/.test(ext)) {
+        return { accepted: true, kind: "tiff", ext: ext || "tiff" };
+      }
+      if (mime === "image/x-tga" || mime === "image/tga" || /^(tga|icb|vda|vst)$/.test(ext)) {
+        return { accepted: true, kind: "tga", ext: ext || "tga" };
+      }
+      if (/^(ppm|pgm|pbm|pnm)$/.test(ext)) {
+        return { accepted: true, kind: "netpbm", ext };
+      }
+      if (CAMERA_RAW_EXTENSIONS.test(ext)) {
+        return { accepted: true, kind: "raw", ext };
+      }
+      if (mime.startsWith("image/") || (ext && KNOWN_IMAGE_EXTENSIONS.test(ext))) {
+        return { accepted: true, kind: ext || mime.split("/")[1] || "img", ext: ext || mime.split("/")[1] || "img" };
+      }
+      if (ext && NON_IMAGE_EXTENSIONS.test(ext)) {
+        return { accepted: false, kind: "", ext };
+      }
+      return { accepted: false, kind: "", ext };
+    };
+
+    const encodeRgbaToJpgBlob = async (rgba, width, height, quality, bgColor) => {
+      if (!width || !height || !rgba || rgba.length < width * height * 4) {
+        throw new Error("Empty RGBA raster");
+      }
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = bgColor || "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      const srcCanvas = document.createElement("canvas");
+      srcCanvas.width = width;
+      srcCanvas.height = height;
+      const srcCtx = srcCanvas.getContext("2d");
+      if (srcCtx && typeof srcCtx.createImageData === "function" && typeof srcCtx.putImageData === "function") {
+        const imgData = srcCtx.createImageData(width, height);
+        imgData.data.set(rgba.subarray ? rgba.subarray(0, width * height * 4) : rgba);
+        srcCtx.putImageData(imgData, 0, 0);
+        ctx.drawImage(srcCanvas, 0, 0, width, height);
+      } else {
+        ctx.drawImage(srcCanvas, 0, 0, width, height);
+      }
+
+      const jpgBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => {
+            if (b) resolve(b);
+            else reject(new Error("JPEG encode failed"));
+          },
+          "image/jpeg",
+          quality
+        );
+      });
+
+      srcCanvas.width = 0;
+      srcCanvas.height = 0;
+      canvas.width = 0;
+      canvas.height = 0;
+      return { width, height, jpgBlob };
+    };
+
+    const extractEmbeddedJpegBlob = (bytes) => {
+      let bestStart = -1;
+      let bestEnd = -1;
+      let bestLen = 0;
+      for (let i = 0; i < bytes.length - 4; i += 1) {
+        if (bytes[i] === 0xff && bytes[i + 1] === 0xd8 && bytes[i + 2] === 0xff) {
+          for (let j = bytes.length - 2; j > i + 64; j -= 1) {
+            if (bytes[j] === 0xff && bytes[j + 1] === 0xd9) {
+              const len = j + 2 - i;
+              if (len > bestLen) {
+                bestLen = len;
+                bestStart = i;
+                bestEnd = j + 2;
+              }
+              break;
+            }
+          }
+          if (bestLen >= 64 * 1024) break;
+        }
+      }
+      if (bestStart >= 0 && bestLen >= 512) {
+        return new Blob([bytes.subarray(bestStart, bestEnd)], { type: "image/jpeg" });
+      }
+      return null;
+    };
+
+    const decodeTgaBufferToRgba = (arrayBuffer) => {
+      const bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 18) throw new Error("Invalid TGA header");
+      const idLen = bytes[0];
+      const colorMapType = bytes[1];
+      const imageType = bytes[2];
+      const cmLen = bytes[5] | (bytes[6] << 8);
+      const cmDepth = bytes[7];
+      const width = bytes[12] | (bytes[13] << 8);
+      const height = bytes[14] | (bytes[15] << 8);
+      const bpp = bytes[16];
+      const descriptor = bytes[17];
+      const topToBottom = (descriptor & 0x20) !== 0;
+
+      if (!width || !height || width > 16384 || height > 16384) {
+        throw new Error("Unsupported TGA dimensions");
+      }
+      if (![2, 3, 10, 11].includes(imageType) || colorMapType > 1) {
+        throw new Error("Unsupported TGA image type");
+      }
+
+      let offset = 18 + idLen + (colorMapType ? cmLen * Math.ceil(cmDepth / 8) : 0);
+      const bytesPerPx = Math.ceil(bpp / 8);
+      if (![1, 2, 3, 4].includes(bytesPerPx)) throw new Error("Unsupported TGA depth");
+
+      const totalPixels = width * height;
+      const rgba = new Uint8ClampedArray(totalPixels * 4);
+      const writePixel = (pxIndex, p) => {
+        const x = pxIndex % width;
+        const yRaw = Math.floor(pxIndex / width);
+        const y = topToBottom ? yRaw : height - 1 - yRaw;
+        const outOff = (y * width + x) * 4;
+        if (bytesPerPx === 1) {
+          rgba[outOff] = bytes[p];
+          rgba[outOff + 1] = bytes[p];
+          rgba[outOff + 2] = bytes[p];
+          rgba[outOff + 3] = 255;
+        } else if (bytesPerPx === 2) {
+          const v = bytes[p] | (bytes[p + 1] << 8);
+          rgba[outOff] = ((v >> 10) & 0x1f) * 8;
+          rgba[outOff + 1] = ((v >> 5) & 0x1f) * 8;
+          rgba[outOff + 2] = (v & 0x1f) * 8;
+          rgba[outOff + 3] = 255;
+        } else {
+          rgba[outOff] = bytes[p + 2];
+          rgba[outOff + 1] = bytes[p + 1];
+          rgba[outOff + 2] = bytes[p];
+          rgba[outOff + 3] = bytesPerPx === 4 ? bytes[p + 3] : 255;
+        }
+      };
+
+      const isRle = imageType === 10 || imageType === 11;
+      if (!isRle) {
+        if (offset + totalPixels * bytesPerPx > bytes.length) throw new Error("Truncated TGA");
+        for (let px = 0; px < totalPixels; px += 1) {
+          writePixel(px, offset + px * bytesPerPx);
+        }
+      } else {
+        let px = 0;
+        while (px < totalPixels && offset < bytes.length) {
+          const pkt = bytes[offset];
+          offset += 1;
+          const count = (pkt & 0x7f) + 1;
+          if (pkt & 0x80) {
+            if (offset + bytesPerPx > bytes.length) break;
+            for (let k = 0; k < count && px < totalPixels; k += 1) {
+              writePixel(px, offset);
+              px += 1;
+            }
+            offset += bytesPerPx;
+          } else {
+            for (let k = 0; k < count && px < totalPixels && offset + bytesPerPx <= bytes.length; k += 1) {
+              writePixel(px, offset);
+              offset += bytesPerPx;
+              px += 1;
+            }
+          }
+        }
+      }
+      return { width, height, rgba };
+    };
+
+    const decodeNetpbmBufferToRgba = (arrayBuffer) => {
+      const bytes = new Uint8Array(arrayBuffer);
+      let pos = 0;
+      const nextToken = () => {
+        while (pos < bytes.length) {
+          const c = bytes[pos];
+          if (c === 35) {
+            while (pos < bytes.length && bytes[pos] !== 10) pos += 1;
+          } else if (c <= 32) {
+            pos += 1;
+          } else {
+            break;
+          }
+        }
+        const start = pos;
+        while (pos < bytes.length && bytes[pos] > 32 && bytes[pos] !== 35) pos += 1;
+        return String.fromCharCode(...bytes.subarray(start, pos));
+      };
+
+      const magic = nextToken();
+      if (!/^P[1-6]$/.test(magic)) throw new Error("Invalid Netpbm header");
+      const width = Number(nextToken());
+      const height = Number(nextToken());
+      const maxVal = magic === "P1" || magic === "P4" ? 1 : Number(nextToken());
+      if (!width || !height || width > 16384 || height > 16384 || !maxVal) {
+        throw new Error("Invalid Netpbm dimensions");
+      }
+      if (pos < bytes.length && bytes[pos] <= 32) pos += 1;
+
+      const total = width * height;
+      const rgba = new Uint8ClampedArray(total * 4);
+      const scale = maxVal === 255 ? 1 : 255 / maxVal;
+
+      if (magic === "P6") {
+        for (let i = 0; i < total && pos + 2 < bytes.length; i += 1) {
+          rgba[i * 4] = Math.round(bytes[pos] * scale);
+          rgba[i * 4 + 1] = Math.round(bytes[pos + 1] * scale);
+          rgba[i * 4 + 2] = Math.round(bytes[pos + 2] * scale);
+          rgba[i * 4 + 3] = 255;
+          pos += 3;
+        }
+      } else if (magic === "P5") {
+        for (let i = 0; i < total && pos < bytes.length; i += 1) {
+          const v = Math.round(bytes[pos] * scale);
+          rgba[i * 4] = v;
+          rgba[i * 4 + 1] = v;
+          rgba[i * 4 + 2] = v;
+          rgba[i * 4 + 3] = 255;
+          pos += 1;
+        }
+      } else if (magic === "P3") {
+        for (let i = 0; i < total; i += 1) {
+          rgba[i * 4] = Math.round(Number(nextToken() || 0) * scale);
+          rgba[i * 4 + 1] = Math.round(Number(nextToken() || 0) * scale);
+          rgba[i * 4 + 2] = Math.round(Number(nextToken() || 0) * scale);
+          rgba[i * 4 + 3] = 255;
+        }
+      } else if (magic === "P2") {
+        for (let i = 0; i < total; i += 1) {
+          const v = Math.round(Number(nextToken() || 0) * scale);
+          rgba[i * 4] = v;
+          rgba[i * 4 + 1] = v;
+          rgba[i * 4 + 2] = v;
+          rgba[i * 4 + 3] = 255;
+        }
+      } else if (magic === "P4") {
+        const rowBytes = Math.ceil(width / 8);
+        for (let y = 0; y < height; y += 1) {
+          for (let x = 0; x < width; x += 1) {
+            const b = bytes[pos + y * rowBytes + (x >> 3)] || 0;
+            const v = b & (0x80 >> (x & 7)) ? 0 : 255;
+            const idx = (y * width + x) * 4;
+            rgba[idx] = v;
+            rgba[idx + 1] = v;
+            rgba[idx + 2] = v;
+            rgba[idx + 3] = 255;
+          }
+        }
+      } else {
+        for (let i = 0; i < total; i += 1) {
+          const v = Number(nextToken() || 0) ? 0 : 255;
+          rgba[i * 4] = v;
+          rgba[i * 4 + 1] = v;
+          rgba[i * 4 + 2] = v;
+          rgba[i * 4 + 3] = 255;
+        }
+      }
+      return { width, height, rgba };
+    };
+
+    const decodeNativeBlobToJpg = async (blob, quality, bgColor) => {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas unavailable");
@@ -7034,7 +7446,7 @@
       let objectUrl = "";
 
       try {
-        objectUrl = URL.createObjectURL(file);
+        objectUrl = URL.createObjectURL(blob);
         const img = await new Promise((resolve, reject) => {
           const el = new Image();
           el.onload = () => resolve(el);
@@ -7046,7 +7458,7 @@
         height = img.naturalHeight || img.height || 1200;
       } catch (err) {
         if (typeof window.createImageBitmap === "function") {
-          const bmp = await window.createImageBitmap(file);
+          const bmp = await window.createImageBitmap(blob);
           sourceDrawable = bmp;
           width = bmp.width;
           height = bmp.height;
@@ -7084,21 +7496,113 @@
 
       canvas.width = 0;
       canvas.height = 0;
+      return { width, height, jpgBlob };
+    };
 
-      const origExt = (file.name || "").includes(".")
-        ? (file.name.split(".").pop() || "IMG").toUpperCase()
-        : "IMG";
+    const convertSingleImageToJpg = async (file, quality, bgColor, preDetected) => {
+      const detected = preDetected || (await detectImageFormat(file));
+      const kind = detected.kind;
+      let result = null;
+
+      if (kind === "heic") {
+        try {
+          const heic2anyFn = await ensureHeicDecoderLoaded();
+          const decoded = await heic2anyFn({
+            blob: file,
+            toType: "image/jpeg",
+            quality
+          });
+          const outBlob = Array.isArray(decoded) ? decoded[0] : decoded;
+          if (!outBlob) throw new Error("Empty HEIC output");
+          result = await decodeNativeBlobToJpg(outBlob, quality, bgColor);
+        } catch (heicErr) {
+          result = await decodeNativeBlobToJpg(file, quality, bgColor);
+        }
+      } else if (kind === "tiff" || kind === "raw") {
+        const buf = await file.arrayBuffer();
+        let decodedOk = false;
+        try {
+          const UTIFLib = await ensureTiffDecoderLoaded();
+          const ifds = UTIFLib.decode(buf);
+          const getArea = (d) => (Number(d?.t256?.[0] || d?.width || 0) * Number(d?.t257?.[0] || d?.height || 0));
+          const sorted = (ifds || [])
+            .filter((d) => d && (d.t256?.[0] > 0 || d.width > 0))
+            .sort((a, b) => getArea(b) - getArea(a));
+          for (const ifd of sorted) {
+            try {
+              UTIFLib.decodeImage(buf, ifd, ifds);
+              const rgba = UTIFLib.toRGBA8(ifd);
+              if (rgba && ifd.width > 0 && ifd.height > 0) {
+                result = await encodeRgbaToJpgBlob(rgba, ifd.width, ifd.height, quality, bgColor);
+                decodedOk = true;
+                break;
+              }
+            } catch {}
+          }
+        } catch {}
+
+        if (!decodedOk) {
+          const embeddedJpg = extractEmbeddedJpegBlob(new Uint8Array(buf));
+          if (embeddedJpg) {
+            result = await decodeNativeBlobToJpg(embeddedJpg, quality, bgColor);
+          } else {
+            result = await decodeNativeBlobToJpg(file, quality, bgColor);
+          }
+        }
+      } else if (kind === "svgz") {
+        await ensureTiffDecoderLoaded().catch(() => null);
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (window.pako && typeof window.pako.inflate === "function") {
+          const svgText = window.pako.inflate(bytes, { to: "string" });
+          const svgBlob = new Blob([svgText], { type: "image/svg+xml" });
+          result = await decodeNativeBlobToJpg(svgBlob, quality, bgColor);
+        } else {
+          result = await decodeNativeBlobToJpg(file, quality, bgColor);
+        }
+      } else if (kind === "tga") {
+        const buf = await file.arrayBuffer();
+        const { width, height, rgba } = decodeTgaBufferToRgba(buf);
+        result = await encodeRgbaToJpgBlob(rgba, width, height, quality, bgColor);
+      } else if (kind === "netpbm") {
+        const buf = await file.arrayBuffer();
+        const { width, height, rgba } = decodeNetpbmBufferToRgba(buf);
+        result = await encodeRgbaToJpgBlob(rgba, width, height, quality, bgColor);
+      } else if (kind === "psd") {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const embeddedJpg = extractEmbeddedJpegBlob(bytes);
+        if (!embeddedJpg) throw new Error("PSD has no embedded composite preview");
+        result = await decodeNativeBlobToJpg(embeddedJpg, quality, bgColor);
+      } else {
+        try {
+          result = await decodeNativeBlobToJpg(file, quality, bgColor);
+        } catch (nativeErr) {
+          if (typeof file.arrayBuffer === "function") {
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            const embeddedJpg = extractEmbeddedJpegBlob(bytes);
+            if (embeddedJpg) {
+              result = await decodeNativeBlobToJpg(embeddedJpg, quality, bgColor);
+            } else {
+              throw nativeErr;
+            }
+          } else {
+            throw nativeErr;
+          }
+        }
+      }
+
+      const origExt = (detected.ext || kind || "IMG").toUpperCase();
 
       return {
         sourceFile: file,
+        detectedFormat: detected,
         origName: file.name || "image",
         origExt,
         origSize: file.size || 0,
-        width,
-        height,
-        jpgBlob,
-        jpgSize: jpgBlob.size,
-        previewUrl: URL.createObjectURL(jpgBlob)
+        width: result.width,
+        height: result.height,
+        jpgBlob: result.jpgBlob,
+        jpgSize: result.jpgBlob.size,
+        previewUrl: URL.createObjectURL(result.jpgBlob)
       };
     };
 
@@ -7223,7 +7727,14 @@
     };
 
     const handleBatchFiles = async (fileList, { replaceAll = false } = {}) => {
-      const candidates = Array.from(fileList || []).filter(isLikelyImageFile);
+      const rawFiles = Array.from(fileList || []);
+      const inspected = await Promise.all(
+        rawFiles.map(async (file) => ({
+          file,
+          detected: await detectImageFormat(file)
+        }))
+      );
+      const candidates = inspected.filter((entry) => entry.detected.accepted);
       if (!candidates.length) {
         setStatus(t("util.noValidImages"), true);
         return;
@@ -7232,7 +7743,7 @@
       const existingBytes = replaceAll
         ? 0
         : convertedItems.reduce((s, x) => s + (x.origSize || 0), 0);
-      const addedBytes = candidates.reduce((s, f) => s + (f.size || 0), 0);
+      const addedBytes = candidates.reduce((s, entry) => s + (entry.file.size || 0), 0);
       const projectedTotal = existingBytes + addedBytes;
 
       if (projectedTotal > IMGC_MAX_BATCH_BYTES) {
@@ -7264,7 +7775,7 @@
 
       try {
         for (let i = 0; i < candidates.length; i += 1) {
-          const f = candidates[i];
+          const { file: f, detected } = candidates[i];
           const pct = Math.round(((i + 0.5) / candidates.length) * 100);
           setProgress(
             true,
@@ -7274,7 +7785,7 @@
             pct
           );
           try {
-            const converted = await convertSingleImageToJpg(f, quality, bgColor);
+            const converted = await convertSingleImageToJpg(f, quality, bgColor, detected);
             converted.id = `imgc-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`;
             converted.outName = toUniqueJpgName(f.name, usedNames);
             convertedItems.push(converted);
