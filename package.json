@@ -1,6 +1,9 @@
 {
   "name": "quockhang-portfolio",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@vercel/blob": "^2.3.1"
   }

@@ -1185,7 +1185,8 @@ select {
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 
-.workspace-sync-bar[data-sync="error"] .sync-dot {
+.workspace-sync-bar[data-sync="error"] .sync-dot,
+.workspace-sync-bar[data-sync="needs_deploy"] .sync-dot {
   background: #f43f5e;
   box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.22);
 }

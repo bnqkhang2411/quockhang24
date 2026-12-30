@@ -8,6 +8,7 @@
   const CASHFLOW_BUDGET_KEY = "quockhang-cashflow-budget-v1";
   const SYNC_META_STORAGE_KEY = "quockhang-sync-meta-v1";
   const DEFAULT_SYNC_ROOM = "quockhang-workspace";
+  const CLOUD_SYNC_FALLBACK_ENDPOINT = "https://quockhang-portfolio.vercel.app/api/sync";
 
   const TRANSLATIONS = {
     vi: {
@@ -225,6 +226,7 @@
       "sync.statusSynced": "Đã tự động đồng bộ hai chiều · lúc {time}",
       "sync.statusSyncing": "Đang đồng bộ dữ liệu hai chiều...",
       "sync.statusLocalOnly": "Đã lưu trên máy này (bật Vercel Cloud Storage để đồng bộ ĐT ⇄ Laptop)",
+      "sync.statusNeedsDeploy": "Chưa tìm thấy /api/sync trên web — hãy up thêm thư mục api/ + package.json lên Vercel",
       "sync.statusOffline": "Chưa có mạng — tạm lưu trên thiết bị, sẽ tự đồng bộ khi có mạng",
       "sync.statusError": "Chưa kết nối được máy chủ đồng bộ — dữ liệu vẫn an toàn trên máy",
       "sync.roomPrompt": "Nhập mã phòng đồng bộ chung giữa Điện thoại và Laptop (viết liền không dấu, ví dụ: quockhang-workspace):",
@@ -600,6 +602,7 @@
       "sync.statusSynced": "Two-way auto-synced · at {time}",
       "sync.statusSyncing": "Syncing data across devices...",
       "sync.statusLocalOnly": "Saved locally (connect Vercel Cloud Storage to enable Phone ⇄ Laptop sync)",
+      "sync.statusNeedsDeploy": "Missing /api/sync on server — upload the api/ folder + package.json to Vercel",
       "sync.statusOffline": "Offline — saved locally, will auto-sync when back online",
       "sync.statusError": "Sync server unreachable right now — data remains saved locally",
       "sync.roomPrompt": "Enter shared sync room code for Phone & Laptop (letters, numbers, dashes):",
@@ -828,6 +831,19 @@
     let initialPullDone = false;
     let lastStatusMode = "syncing";
     let lastStatusCustom = "";
+    let preferredSyncEndpoint = (() => {
+      try {
+        const proto = String(window.location?.protocol || "").toLowerCase();
+        if (proto === "file:") return CLOUD_SYNC_FALLBACK_ENDPOINT;
+      } catch {}
+      return "/api/sync";
+    })();
+    let syncChannel = null;
+    try {
+      if (typeof window.BroadcastChannel === "function") {
+        syncChannel = new window.BroadcastChannel("quockhang-sync-v1");
+      }
+    } catch {}
 
     const sanitizeDeletedMapClient = (raw) => {
       if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -915,6 +931,8 @@
         statusTextEl.textContent = t("sync.statusSyncing");
       } else if (mode === "local") {
         statusTextEl.textContent = navigator?.onLine === false ? t("sync.statusOffline") : t("sync.statusLocalOnly");
+      } else if (mode === "needs_deploy") {
+        statusTextEl.textContent = t("sync.statusNeedsDeploy");
       } else {
         statusTextEl.textContent = t("sync.statusError");
       }
@@ -1061,7 +1079,7 @@
       };
     };
 
-    const applyStateAndRefresh = (merged) => {
+    const applyStateAndRefresh = (merged, { fromBroadcast = false } = {}) => {
       if (!merged) return;
       try {
         localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(merged.tasks || []));
@@ -1082,6 +1100,12 @@
       meta.budgetUpdatedAt = Math.max(0, Math.round(Number(merged.budgetUpdatedAt) || 0));
       meta.lastSyncedAt = Date.now();
       saveMeta();
+
+      if (!fromBroadcast && syncChannel) {
+        try {
+          syncChannel.postMessage({ room: meta.room, state: merged });
+        } catch {}
+      }
 
       plannerListeners.forEach((fn) => {
         try {
@@ -1106,10 +1130,81 @@
 
     const canUseCloudEndpoint = () => {
       try {
-        return typeof fetch === "function" && /^https?:$/i.test(window.location?.protocol || "");
+        return typeof fetch === "function" && /^(https?|file):$/i.test(window.location?.protocol || "");
       } catch {
         return false;
       }
+    };
+
+    const isFallbackOrigin = () => {
+      try {
+        const origin = String(window.location?.origin || "").toLowerCase();
+        return origin && origin === new URL(CLOUD_SYNC_FALLBACK_ENDPOINT).origin.toLowerCase();
+      } catch {
+        return false;
+      }
+    };
+
+    const parseJsonResponseSafe = async (res) => {
+      const text = await res.text();
+      if (!text) return null;
+      const trimmed = text.trim();
+      const ch0 = trimmed.charCodeAt(0);
+      if (ch0 !== 123 && ch0 !== 91) return null;
+      return JSON.parse(trimmed);
+    };
+
+    const fetchSyncJson = async (method, { query = "", payload = null } = {}) => {
+      const candidates = [];
+      if (preferredSyncEndpoint === "/api/sync") {
+        candidates.push("/api/sync");
+        if (!isFallbackOrigin()) {
+          candidates.push(CLOUD_SYNC_FALLBACK_ENDPOINT);
+        }
+      } else {
+        candidates.push(preferredSyncEndpoint);
+      }
+
+      let lastErr = null;
+      let saw404OrMissingApi = false;
+      for (const endpoint of candidates) {
+        const url = method === "GET" && query ? `${endpoint}?${query}` : endpoint;
+        const init =
+          method === "POST"
+            ? {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload || {}),
+                cache: "no-store"
+              }
+            : { method: "GET", cache: "no-store" };
+        try {
+          const res = await fetch(url, init);
+          if (res.status === 404 || res.status === 405 || res.status === 501) {
+            saw404OrMissingApi = true;
+            continue;
+          }
+          if (!res.ok) {
+            lastErr = new Error(`HTTP ${res.status}`);
+            continue;
+          }
+          const json = await parseJsonResponseSafe(res);
+          if (!json || typeof json !== "object") {
+            saw404OrMissingApi = true;
+            continue;
+          }
+          preferredSyncEndpoint = endpoint;
+          return json;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      if (saw404OrMissingApi && !lastErr) {
+        const missingErr = new Error("MISSING_API_SYNC");
+        missingErr.code = "MISSING_API_SYNC";
+        throw missingErr;
+      }
+      throw lastErr || new Error("Sync endpoint unavailable");
     };
 
     const syncNow = async ({ pushLocal = false, reason = "poll" } = {}) => {
@@ -1136,12 +1231,9 @@
         pendingPush = false;
 
         if (!initialPullDone && !shouldPush) {
-          const getRes = await fetch(`/api/sync?room=${encodeURIComponent(meta.room)}&_=${Date.now()}`, {
-            method: "GET",
-            cache: "no-store"
+          const getJson = await fetchSyncJson("GET", {
+            query: `room=${encodeURIComponent(meta.room)}&_=${Date.now()}`
           });
-          if (!getRes.ok) throw new Error(`HTTP ${getRes.status}`);
-          const getJson = await getRes.json();
           if (!getJson?.configured) {
             initialPullDone = true;
             updateSyncBarUI("local");
@@ -1155,7 +1247,6 @@
             const remoteJsonStr = JSON.stringify(getJson.state);
             const merged = mergeStatesClient(localState, getJson.state);
             applyStateAndRefresh(merged);
-            // Push back if local device has items/deletions newer than remote
             const localHasNewer =
               JSON.stringify(merged.tasks) !== JSON.stringify(getJson.state.tasks || []) ||
               JSON.stringify(merged.expenses) !== JSON.stringify(getJson.state.expenses || []) ||
@@ -1173,14 +1264,9 @@
 
         if (shouldPush) {
           const localState = collectLocalState();
-          const postRes = await fetch("/api/sync", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ room: meta.room, state: localState }),
-            cache: "no-store"
+          const postJson = await fetchSyncJson("POST", {
+            payload: { room: meta.room, state: localState }
           });
-          if (!postRes.ok) throw new Error(`HTTP ${postRes.status}`);
-          const postJson = await postRes.json();
           initialPullDone = true;
           if (!postJson?.configured) {
             updateSyncBarUI("local");
@@ -1193,13 +1279,9 @@
           return postJson;
         }
 
-        // Background poll (cheap GET unless local is dirty)
-        const pollRes = await fetch(`/api/sync?room=${encodeURIComponent(meta.room)}&_=${Date.now()}`, {
-          method: "GET",
-          cache: "no-store"
+        const pollJson = await fetchSyncJson("GET", {
+          query: `room=${encodeURIComponent(meta.room)}&_=${Date.now()}`
         });
-        if (!pollRes.ok) throw new Error(`HTTP ${pollRes.status}`);
-        const pollJson = await pollRes.json();
         if (!pollJson?.configured) {
           updateSyncBarUI("local");
           return pollJson;
@@ -1212,8 +1294,8 @@
         saveMeta();
         updateSyncBarUI("synced");
         return pollJson;
-      } catch {
-        updateSyncBarUI("error");
+      } catch (err) {
+        updateSyncBarUI(err?.code === "MISSING_API_SYNC" ? "needs_deploy" : "error");
         return null;
       } finally {
         isSyncing = false;
@@ -1243,7 +1325,7 @@
       }
       pendingPush = false;
       try {
-        fetch("/api/sync", {
+        fetch(preferredSyncEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ room: meta.room, state: collectLocalState() }),
@@ -1392,6 +1474,16 @@
 
       window.addEventListener("pagehide", flushPushBeacon);
 
+      if (syncChannel) {
+        syncChannel.addEventListener("message", (evt) => {
+          const data = evt?.data;
+          if (data && data.room === meta.room && data.state) {
+            const merged = mergeStatesClient(collectLocalState(), data.state);
+            applyStateAndRefresh(merged, { fromBroadcast: true });
+          }
+        });
+      }
+
       window.addEventListener("storage", (e) => {
         if (
           e.key === PLANNER_STORAGE_KEY ||
@@ -1400,7 +1492,7 @@
           e.key === CASHFLOW_BUDGET_KEY
         ) {
           meta = loadMeta();
-          applyStateAndRefresh(collectLocalState());
+          applyStateAndRefresh(collectLocalState(), { fromBroadcast: true });
         }
       });
     };
