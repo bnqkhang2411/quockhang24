@@ -17,7 +17,7 @@
   <link rel="shortcut icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;1,500;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
   <script>
     (() => {
       try {
@@ -35,17 +35,19 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261230a">
+  <link rel="stylesheet" href="styles.css?v=20261231a">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
 
-  <!-- Lớp nền đại dương nổi bật (Ocean Blue Ambient Background) -->
+  <!-- Lớp nền đại dương thủ công kết hợp ánh studio (Human Craft Ocean Studio) -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-blob blob-ocean"></div>
     <div class="ambient-blob blob-azure"></div>
     <div class="ambient-blob blob-deep"></div>
+    <div class="ambient-blob blob-coral"></div>
     <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
     <div class="ambient-vignette"></div>
   </div>
 
@@ -199,6 +201,7 @@
   <main id="main-content">
     <!-- 01. HERO SECTION -->
     <section class="hero-section" id="hero">
+      <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
       <div class="hero-bg-heading parallax-text" data-speed="0.08" aria-hidden="true">QUOCKHANG</div>
 
       <div class="hero-container">
@@ -219,13 +222,31 @@
               </svg>
               <span data-i18n="hero.badge2">Không gian cá nhân &amp; Công cụ</span>
             </span>
+            <span class="hero-eyebrow-pill hero-eyebrow-studio">
+              <span class="studio-pulse-dot" aria-hidden="true"></span>
+              <span id="hero-live-mood" data-i18n="hero.liveMood">Sài Gòn · Thủ công từng dòng code</span>
+            </span>
           </div>
 
           <h1 class="hero-greeting">
             <span class="greeting-strong" data-i18n="hero.greeting1">Xin chào,</span>
             <span class="greeting-muted" data-i18n="hero.greeting2">tôi là</span>
           </h1>
-          <h2 class="hero-name">Bùi Nguyễn Quốc Khang</h2>
+          <div class="hero-name-wrap">
+            <h2 class="hero-name">Bùi Nguyễn Quốc Khang</h2>
+            <svg class="hero-name-swash" viewBox="0 0 360 18" fill="none" aria-hidden="true">
+              <path d="M4 12C82 4 198 3 356 11" stroke="url(#heroSwashGrad)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 15C110 11 218 11 320 15" stroke="#ea580c" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="heroSwashGrad" x1="4" y1="10" x2="356" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7"/>
+                  <stop offset="0.55" stop-color="#0d9488"/>
+                  <stop offset="1" stop-color="#ea580c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <p class="hero-handnote" data-i18n="hero.handnote">✦ Làm web bằng gu riêng — gọn gàng, có chiều sâu &amp; dùng thật hằng ngày</p>
 
           <p class="hero-description-text" data-i18n="hero.bio">
             Sinh viên Công nghệ Thông tin &amp; Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và theo dõi dòng tiền mỗi ngày.
@@ -297,9 +318,24 @@
           </div>
         </div>
 
-        <div class="hero-portrait-layer">
+        <div class="hero-portrait-layer" id="hero-portrait-stage">
           <div class="portrait-glow" aria-hidden="true"></div>
           <div class="portrait-ring" aria-hidden="true"></div>
+          <div class="portrait-orbit-3d orbit-primary" aria-hidden="true"></div>
+          <div class="portrait-orbit-3d orbit-secondary" aria-hidden="true"></div>
+
+          <div class="hero-float-card hero-float-top" aria-hidden="true">
+            <span class="float-card-kicker">CRAFTED BY HAND</span>
+            <strong data-i18n="hero.floatCraft">UI Có Hồn · 3D Mượt</strong>
+          </div>
+
+          <div class="hero-float-card hero-float-bottom" aria-hidden="true">
+            <span class="float-card-dot"></span>
+            <div>
+              <span class="float-card-kicker">WORKFLOW</span>
+              <strong data-i18n="hero.floatFlow">Lịch · Dòng tiền · Ảnh .JPG</strong>
+            </div>
+          </div>
 
           <figure class="hero-portrait-figure">
             <img src="hero-portrait.png?v=4" alt="Bùi Nguyễn Quốc Khang" class="hero-portrait-img" decoding="async" fetchpriority="high">
@@ -320,6 +356,38 @@
         <span class="scroll-label" data-i18n="hero.scroll">CUỘN XUỐNG</span>
       </a>
     </section>
+
+    <!-- 3D KINETIC STUDIO RIBBON -->
+    <div class="kinetic-ribbon-section" aria-hidden="true">
+      <div class="kinetic-ribbon-stage">
+        <div class="kinetic-track track-forward">
+          <span>BÙI NGUYỄN QUỐC KHANG</span>
+          <i class="ribbon-sep">✦</i>
+          <span>HANDCRAFTED WEB STUDIO</span>
+          <i class="ribbon-sep">✦</i>
+          <span>QUYỂN LỊCH VẬT LÝ 3D</span>
+          <i class="ribbon-sep">✦</i>
+          <span>ĐỒNG BỘ ĐIỆN THOẠI ⇄ LAPTOP</span>
+          <i class="ribbon-sep">✦</i>
+          <span>QUẢN LÝ DÒNG TIỀN</span>
+          <i class="ribbon-sep">✦</i>
+          <span>ĐỔI ẢNH .JPG ĐA ĐỊNH DẠNG</span>
+          <i class="ribbon-sep">✦</i>
+          <span>BÙI NGUYỄN QUỐC KHANG</span>
+          <i class="ribbon-sep">✦</i>
+          <span>HANDCRAFTED WEB STUDIO</span>
+          <i class="ribbon-sep">✦</i>
+          <span>QUYỂN LỊCH VẬT LÝ 3D</span>
+          <i class="ribbon-sep">✦</i>
+          <span>ĐỒNG BỘ ĐIỆN THOẠI ⇄ LAPTOP</span>
+          <i class="ribbon-sep">✦</i>
+          <span>QUẢN LÝ DÒNG TIỀN</span>
+          <i class="ribbon-sep">✦</i>
+          <span>ĐỔI ẢNH .JPG ĐA ĐỊNH DẠNG</span>
+          <i class="ribbon-sep">✦</i>
+        </div>
+      </div>
+    </div>
 
     <!-- 02. PHYSICAL CALENDAR BOOK & PERSONAL SCHEDULE PLANNER -->
     <section class="workspace-section planner-section" id="planner">
@@ -1804,6 +1872,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261230a"></script>
+  <script src="script.js?v=20261231a"></script>
 </body>
 </html>

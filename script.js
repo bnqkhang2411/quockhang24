@@ -28,8 +28,12 @@
       "device.mobile": "Điện thoại",
       "hero.badge1": "2+ năm thực hành Web",
       "hero.badge2": "Không gian cá nhân & Công cụ",
+      "hero.liveMood": "Sài Gòn · Thủ công từng dòng code",
       "hero.greeting1": "Xin chào,",
       "hero.greeting2": "tôi là",
+      "hero.handnote": "✦ Làm web bằng gu riêng — gọn gàng, có chiều sâu & dùng thật hằng ngày",
+      "hero.floatCraft": "UI Có Hồn · 3D Mượt",
+      "hero.floatFlow": "Lịch · Dòng tiền · Ảnh .JPG",
       "hero.bio":
         "Sinh viên Công nghệ Thông tin & Web Developer tại TP. Hồ Chí Minh. Yêu thích xây dựng giao diện xanh đại dương nổi bật, quản lý quyển lịch cá nhân thông minh và theo dõi dòng tiền mỗi ngày.",
       "hero.ctaPlanner": "Mở quyển lịch",
@@ -404,8 +408,12 @@
       "device.mobile": "Phone",
       "hero.badge1": "2+ years Web practice",
       "hero.badge2": "Personal Workspace & Tools",
+      "hero.liveMood": "Saigon Studio · Crafted by Hand",
       "hero.greeting1": "Hello,",
       "hero.greeting2": "I am",
+      "hero.handnote": "✦ Designed with human warmth, tactile depth & everyday utility",
+      "hero.floatCraft": "Human UI · Fluid 3D",
+      "hero.floatFlow": "Calendar · Cash · .JPG",
       "hero.bio":
         "IT Student & Web Developer based in Ho Chi Minh City. Focused on vibrant Ocean Blue Light & Dark UI, an interactive physical desk calendar, and daily cash flow tracking.",
       "hero.ctaPlanner": "Open Calendar",
@@ -3951,6 +3959,28 @@
       });
     });
 
+    const triggerCalendarFlip = (direction) => {
+      if (document.documentElement.getAttribute("data-device") === "mobile") return;
+      const pane = document.querySelector(".calendar-month-pane");
+      if (pane && pane.classList) {
+        pane.classList.remove("is-flipping-next", "is-flipping-prev", "is-flipping-today");
+        void pane.offsetWidth;
+        const cls =
+          direction === "prev"
+            ? "is-flipping-prev"
+            : direction === "today"
+              ? "is-flipping-today"
+              : "is-flipping-next";
+        pane.classList.add(cls);
+      }
+      const tearoff = document.querySelector(".day-sheet-tearoff");
+      if (tearoff && tearoff.classList) {
+        tearoff.classList.remove("is-turning");
+        void tearoff.offsetWidth;
+        tearoff.classList.add("is-turning");
+      }
+    };
+
     // Calendar navigation
     if (calPrevBtn) {
       calPrevBtn.addEventListener("click", () => {
@@ -3960,6 +3990,7 @@
           viewYear -= 1;
         }
         renderCalendarMonth();
+        triggerCalendarFlip("prev");
       });
     }
 
@@ -3971,6 +4002,7 @@
           viewYear += 1;
         }
         renderCalendarMonth();
+        triggerCalendarFlip("next");
       });
     }
 
@@ -3985,6 +4017,7 @@
           horizonSelect.value = "this-week";
         }
         renderAll();
+        triggerCalendarFlip("today");
       });
     }
 
@@ -8295,6 +8328,364 @@
     });
   }
 
+  function initHeroLiveMood() {
+    const moodEl = document.getElementById("hero-live-mood");
+    if (!moodEl) return;
+
+    const updateMood = () => {
+      const now = new Date();
+      const hour = now.getHours();
+      const hhmm = `${String(hour).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      if (currentLang === "en") {
+        const slot =
+          hour < 12 ? "Morning sketch & coffee" : hour < 18 ? "Building clean UI in Saigon" : "Late-night craft mode";
+        moodEl.textContent = `${hhmm} · ${slot}`;
+      } else {
+        const slot =
+          hour < 12
+            ? "Sáng cà phê & lên ý tưởng mới"
+            : hour < 18
+              ? "Đang tinh chỉnh giao diện tại Sài Gòn"
+              : "Góc tối tập trung · Code thủ công";
+        moodEl.textContent = `${hhmm} · ${slot}`;
+      }
+    };
+
+    updateMood();
+    if (typeof window.setInterval === "function") {
+      window.setInterval(updateMood, 60000);
+    }
+    onLanguageChangedCallbacks.push(updateMood);
+  }
+
+  function initCreative3DEffects() {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileView = () =>
+      document.documentElement.getAttribute("data-device") === "mobile" || window.innerWidth <= 820;
+
+    // 1. Scroll 3D Unfold Reveals
+    const revealSelectors =
+      ".section-head-split, .section-header-center, .today-alert-banner, .calendar-book-card, .planner-form-card, .planner-board-card, .cashflow-form-card, .cashflow-board-card, .util-studio-card, .about-profile-card, .about-skill-card, .journey-card, .app-card, .interest-accordion-item, .contact-form-container";
+    const revealNodes = Array.from(document.querySelectorAll(revealSelectors));
+    revealNodes.forEach((node) => {
+      if (node && node.setAttribute) node.setAttribute("data-reveal-3d", "1");
+    });
+
+    if (!prefersReduced && typeof window.IntersectionObserver === "function" && !isMobileView()) {
+      const observer = new window.IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              if (typeof observer.unobserve === "function") {
+                observer.unobserve(entry.target);
+              }
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+      );
+      revealNodes.forEach((node) => observer.observe(node));
+    } else {
+      revealNodes.forEach((node) => node.classList && node.classList.add("is-revealed"));
+    }
+
+    if (prefersReduced) return;
+
+    // 2. Hero Interactive 3D Depth Stage (Portrait + Orbiting Studio Cards)
+    const heroSection = document.getElementById("hero");
+    const portraitStage = document.getElementById("hero-portrait-stage");
+    if (heroSection && portraitStage && portraitStage.style) {
+      let targetRx = 0;
+      let targetRy = 0;
+      let curRx = 0;
+      let curRy = 0;
+      let stageRaf = 0;
+
+      const tickStage = () => {
+        stageRaf = 0;
+        if (isMobileView()) {
+          portraitStage.style.setProperty("--stage-rx", "0deg");
+          portraitStage.style.setProperty("--stage-ry", "0deg");
+          return;
+        }
+        curRx += (targetRx - curRx) * 0.12;
+        curRy += (targetRy - curRy) * 0.12;
+        portraitStage.style.setProperty("--stage-rx", `${curRx.toFixed(2)}deg`);
+        portraitStage.style.setProperty("--stage-ry", `${curRy.toFixed(2)}deg`);
+        if (Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
+          stageRaf = window.requestAnimationFrame(tickStage);
+        }
+      };
+
+      heroSection.addEventListener("pointermove", (e) => {
+        if (isMobileView()) return;
+        const rect = heroSection.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetRx = -ny * 10;
+        targetRy = nx * 13;
+        if (!stageRaf) stageRaf = window.requestAnimationFrame(tickStage);
+      });
+
+      heroSection.addEventListener("pointerleave", () => {
+        targetRx = 0;
+        targetRy = 0;
+        if (!stageRaf) stageRaf = window.requestAnimationFrame(tickStage);
+      });
+    }
+
+    // 3. Interactive 3D Pointer Tilt + Specular Light Glint on Showcase Cards
+    const tiltTargets = Array.from(
+      document.querySelectorAll(
+        ".about-profile-card, .pst-img, .app-card, .p-stat-card, .cf-kpi-card, .journey-card, .about-skill-card, .util-studio-card"
+      )
+    );
+    tiltTargets.forEach((card) => {
+      if (!card || !card.setAttribute) return;
+      const isLarge = card.classList.contains("util-studio-card") || card.classList.contains("about-profile-card");
+      const maxDeg = isLarge ? 4.5 : 8;
+      card.setAttribute("data-tilt-3d", "1");
+
+      card.addEventListener("pointermove", (e) => {
+        if (isMobileView() || e.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * maxDeg * 2;
+        const ry = (px - 0.5) * maxDeg * 2;
+        card.classList.add("is-tilting");
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`;
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+      });
+    });
+
+    // 4. Lightweight 3D Ocean Wave Grid + Rotating Geometric Polyhedron Canvas
+    const canvas = document.getElementById("hero-3d-canvas");
+    if (!canvas || typeof canvas.getContext !== "function") return;
+    const ctx = canvas.getContext("2d");
+    if (
+      !ctx ||
+      typeof ctx.save !== "function" ||
+      typeof ctx.beginPath !== "function" ||
+      typeof ctx.arc !== "function" ||
+      typeof canvas.getBoundingClientRect !== "function"
+    ) {
+      return;
+    }
+
+    let canvasVisible = true;
+    if (typeof window.IntersectionObserver === "function" && heroSection) {
+      const heroVisObs = new window.IntersectionObserver(
+        (entries) => {
+          canvasVisible = Boolean(entries[0]?.isIntersecting);
+        },
+        { threshold: 0.02 }
+      );
+      heroVisObs.observe(heroSection);
+    }
+
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    const resizeCanvas = () => {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      cw = Math.max(320, Math.round(rect.width || window.innerWidth || 1280));
+      ch = Math.max(420, Math.round(rect.height || window.innerHeight || 720));
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+    };
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let pointerX = 0;
+    let pointerY = 0;
+    if (heroSection) {
+      heroSection.addEventListener("pointermove", (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+    }
+
+    // Build 3D icosahedral-like crystal vertices (octahedron + inner diamond prism)
+    const octVerts = [
+      [0, -1.25, 0],
+      [1.05, 0, 0],
+      [0, 0, 1.05],
+      [-1.05, 0, 0],
+      [0, 0, -1.05],
+      [0, 1.25, 0]
+    ];
+    const octEdges = [
+      [0, 1], [0, 2], [0, 3], [0, 4],
+      [5, 1], [5, 2], [5, 3], [5, 4],
+      [1, 2], [2, 3], [3, 4], [4, 1]
+    ];
+
+    let startTs = Date.now();
+    let lastDrawTs = 0;
+
+    const draw3DFrame = (nowTs) => {
+      window.requestAnimationFrame(draw3DFrame);
+      if (isMobileView() || !canvasVisible || document.hidden) return;
+      if (nowTs - lastDrawTs < 28) return; // Smooth ~35fps cap for low CPU/GPU overhead
+      lastDrawTs = nowTs;
+
+      const tSec = (Date.now() - startTs) * 0.001;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Part A: Undulating 3D Ocean Wave Lattice at bottom half
+      const cols = 22;
+      const rows = 11;
+      const fov = 560;
+      const camYaw = pointerX * 0.14;
+      const camPitch = 0.42 + pointerY * 0.08;
+      const cosY = Math.cos(camYaw);
+      const sinY = Math.sin(camYaw);
+      const cosP = Math.cos(camPitch);
+      const sinP = Math.sin(camPitch);
+
+      const projectedRows = [];
+      for (let r = 0; r < rows; r += 1) {
+        const linePts = [];
+        const zWorld = 240 + r * 68;
+        for (let c = 0; c < cols; c += 1) {
+          const xWorld = (c - (cols - 1) / 2) * 86;
+          const waveY =
+            Math.sin(c * 0.45 + tSec * 1.45) * 26 +
+            Math.cos(r * 0.62 - tSec * 1.15) * 18;
+          const yWorld = 185 + waveY;
+
+          // Rotate Y then X
+          const rx = xWorld * cosY - zWorld * sinY;
+          const rz1 = xWorld * sinY + zWorld * cosY;
+          const ry = yWorld * cosP - rz1 * sinP;
+          const rz = yWorld * sinP + rz1 * cosP + 160;
+
+          if (rz > 40) {
+            const scale = fov / rz;
+            linePts.push({
+              sx: cw * 0.52 + rx * scale,
+              sy: ch * 0.52 + ry * scale,
+              depth: 1 - Math.min(0.85, r / rows),
+              crest: waveY
+            });
+          } else {
+            linePts.push(null);
+          }
+        }
+        projectedRows.push(linePts);
+      }
+
+      ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r += 1) {
+        const rowPts = projectedRows[r];
+        ctx.beginPath();
+        let started = false;
+        for (let c = 0; c < cols; c += 1) {
+          const p = rowPts[c];
+          if (!p) {
+            started = false;
+            continue;
+          }
+          if (!started) {
+            ctx.moveTo(p.sx, p.sy);
+            started = true;
+          } else {
+            ctx.lineTo(p.sx, p.sy);
+          }
+        }
+        const alpha = (0.045 + (1 - r / rows) * 0.14).toFixed(3);
+        ctx.strokeStyle = isDark
+          ? `rgba(56, 189, 248, ${alpha})`
+          : `rgba(3, 105, 161, ${alpha})`;
+        ctx.stroke();
+
+        for (let c = 0; c < cols; c += 1) {
+          const p = rowPts[c];
+          if (!p) continue;
+          const isWarm = (c + r) % 7 === 0 && p.crest > 10;
+          const dotAlpha = Math.min(0.75, 0.16 + p.depth * 0.45);
+          ctx.fillStyle = isWarm
+            ? isDark
+              ? `rgba(251, 146, 60, ${dotAlpha})`
+              : `rgba(234, 88, 12, ${dotAlpha})`
+            : isDark
+              ? `rgba(45, 212, 191, ${dotAlpha * 0.85})`
+              : `rgba(14, 165, 233, ${dotAlpha * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, isWarm ? 2.4 : 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Part B: 3D Rotating Crystal Wireframe floating behind Hero Right
+      const cx = cw * 0.82 - pointerX * 22;
+      const cy = ch * 0.25 - pointerY * 14 + Math.sin(tSec * 1.4) * 10;
+      const rotA = tSec * 0.55 + pointerX * 0.4;
+      const rotB = tSec * 0.38 + pointerY * 0.3;
+      const crystalSize = Math.min(cw, ch) * 0.13;
+      const projV = octVerts.map(([vx, vy, vz]) => {
+        const x1 = vx * Math.cos(rotA) - vz * Math.sin(rotA);
+        const z1 = vx * Math.sin(rotA) + vz * Math.cos(rotA);
+        const y2 = vy * Math.cos(rotB) - z1 * Math.sin(rotB);
+        const z2 = vy * Math.sin(rotB) + z1 * Math.cos(rotB) + 4.2;
+        const sc = (crystalSize * 3.6) / z2;
+        return [cx + x1 * sc, cy + y2 * sc, z2];
+      });
+
+      ctx.lineWidth = 1.35;
+      octEdges.forEach(([i, j], idx) => {
+        const a = projV[i];
+        const b = projV[j];
+        ctx.strokeStyle = idx % 3 === 0
+          ? isDark
+            ? "rgba(251, 146, 60, 0.34)"
+            : "rgba(234, 88, 12, 0.28)"
+          : isDark
+            ? "rgba(56, 189, 248, 0.36)"
+            : "rgba(3, 105, 161, 0.26)";
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.stroke();
+      });
+
+      projV.forEach(([vx, vy], idx) => {
+        ctx.fillStyle = idx === 0 || idx === 5
+          ? isDark
+            ? "rgba(251, 146, 60, 0.72)"
+            : "rgba(234, 88, 12, 0.68)"
+          : isDark
+            ? "rgba(125, 211, 252, 0.72)"
+            : "rgba(2, 132, 199, 0.65)";
+        ctx.beginPath();
+        ctx.arc(vx, vy, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    };
+
+    window.requestAnimationFrame(draw3DFrame);
+  }
+
   function initStickyDeckAndParallax() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
@@ -8495,10 +8886,12 @@
     initLanguageSwitch();
     initHeaderAndNav();
     initMobileDrawer();
+    initHeroLiveMood();
     initSchedulePlanner();
     initCashFlowManager();
     initBatchImageConverter();
     initStickyDeckAndParallax();
+    initCreative3DEffects();
     initProjectFilters();
     initPortfolioModals();
     initCopyEmail();
